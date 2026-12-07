@@ -8,8 +8,6 @@ import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { MoneyProvider, useMoney } from '../data/money-provider';
 import { DatabaseGate } from '../db/database-gate';
 import { BackupHost } from '../features/backup/backup-host';
-import { closeFollowUpSettled } from '../features/close/close-follow-up';
-import { CloseNudge } from '../features/companion/close-nudge';
 import { DevCommands } from '../features/dev/dev-commands';
 import { CloseReminderSync } from '../features/reminders/close-reminder-sync';
 import { ReminderTap } from '../features/reminders/reminder-tap';
@@ -74,17 +72,11 @@ function Screens() {
           headerShown: false,
           contentStyle: { backgroundColor: palette.sheetSolid },
         }}
-        // A screen finished appearing, with no transition under way: the moment a good close,
-        // just faded out, may bring up Max or, from a closed week on, the store's rating prompt.
-        screenListeners={{
-          transitionEnd: (event) => {
-            if (!event.data.closing) closeFollowUpSettled();
-          },
-        }}
       >
         <Stack.Screen name="index" />
         <Stack.Screen name="onboarding" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="settings" options={sheet} />
+        <Stack.Screen name="budget-plan" options={takeover} />
         <Stack.Screen name="capture-guide" options={sheet} />
         <Stack.Screen name="categories" options={sheet} />
         <Stack.Screen name="banks" options={sheet} />
@@ -112,7 +104,7 @@ function Screens() {
         <Stack.Screen name="receiving-account" options={edgeSheet} />
         <Stack.Screen name="missed-day" options={drawnSheet} />
         <Stack.Screen name="money-diary" options={sheet} />
-        <Stack.Screen name="day" options={edgeSheet} />
+        <Stack.Screen name="day" options={takeover} />
         <Stack.Screen name="share-card" options={sheet} />
         <Stack.Screen name="new-pot" options={edgeSheet} />
         <Stack.Screen name="new-year-jar" options={edgeSheet} />
@@ -190,7 +182,6 @@ function RootLayout() {
                                   <Screens />
                                 </UndoHost>
                               </TogetherProvider>
-                              <CloseNudge />
                               <CloseReminderSync />
                               <ReminderTap />
                               <BackupHost />

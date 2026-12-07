@@ -20,6 +20,7 @@ import { channelNames } from '../onboarding/close-reminder';
 import { useNewYear } from '../pots/use-new-year';
 import { nativeReach } from '../surfaces/native-reach';
 import { setCloseAlert } from './close-alert';
+import { billReminderRequests } from './bill-reminders';
 import { memoryAfter, paydayOf, plannedNotifications, quietWaysOf } from './notification-inputs';
 import { useNotificationSettings } from './notification-prefs';
 import { scheduleNotifications, type NotificationRequest } from './notification-schedule';
@@ -55,7 +56,18 @@ function keyOf(snapshot: MoneySnapshot, settings: NotificationSettings, extra: s
     snapshot.owed.map((o) => [o.id, o.amount, o.remindAt, o.settledAt]),
     snapshot.cycleSpends.filter((s) => s.direction === 'in').map((s) => [s.id, s.status]),
     snapshot.waitingBefore.filter((s) => s.direction === 'in').map((s) => [s.id, s.status]),
-    snapshot.bills.map((b) => [b.amount, b.lastMonth]),
+    snapshot.cycle.start,
+    snapshot.cycle.payday,
+    snapshot.bills.map((b) => [
+      b.id,
+      b.name,
+      b.amount,
+      b.dueDay,
+      b.kind,
+      b.lastMonth,
+      b.paidCycle,
+      b.archivedAt,
+    ]),
     settings,
     extra,
   ]);
@@ -180,6 +192,16 @@ async function rebuild(
       ...(data ? { data } : {}),
     };
   });
+  requests.push(
+    ...billReminderRequests({
+      now,
+      snapshot,
+      settings,
+      language: i18n.language,
+      formatAmount: (amount) => money.short(amount),
+    }),
+  );
+
   setCloseAlert(null);
 
   if (!live()) return;

@@ -4,6 +4,10 @@ import { remindAtFor, splitEqually, VND } from '@6pm/domain';
 
 import { openMemoryDb } from '../backup/test/memory-db';
 import { moneyActions } from '../../data/money-actions';
+import { planActions } from '../../data/plan-actions';
+import { billReminderRequests } from './bill-reminders';
+import { kindOfNotification } from './notification-schedule';
+import { routeForTappedNotification } from './reminder-route';
 import { createMoneyStore, type MoneyStore } from '../../data/money-store';
 import { DEFAULT_NOTIFICATION_SETTINGS } from '../../data/notification-settings';
 import { owedActions } from '../../data/owed-actions';
@@ -125,5 +129,104 @@ describe('a way gone quiet', () => {
       NOON,
     );
     expect(after).toEqual({ quietTold: { alert: at.toISOString() } });
+  });
+});
+
+
+describe('recurring bill reminders', () => {
+  const requests = (
+    store: MoneyStore,
+    settings = DEFAULT_NOTIFICATION_SETTINGS,
+  ) =>
+    billReminderRequests({
+      now: NOON,
+      snapshot: store.getSnapshot(),
+      settings,
+      language: 'vi',
+      formatAmount: (amount) => String(amount),
+    });
+
+  async function openBill() {
+    const { store } = await open();
+    const actions = planActions(store);
+    const id = await actions.addBill({
+      name: 'Tiền điện',
+      icon: 'bolt',
+      hue: 40,
+      amount: 500_000,
+      dueDay: 28,
+    });
+    return { store, actions, id };
+  }
+
+  it('schedules the day before and the due day at 09:00', async () => {
+    const { store, id } = await openBill();
+    expect(requests(store)).toEqual([
+      expect.objectContaining({
+        id: `bill-remind:${id}:2026-11-27`,
+        kind: 'reminders',
+        at: new Date(2026, 10, 27, 9),
+        body: 'Tiền điện đến hạn ngày mai',
+      }),
+      expect.objectContaining({
+        id: `bill-remind:${id}:2026-11-28`,
+        kind: 'reminders',
+        at: new Date(2026, 10, 28, 9),
+        body: 'Tiền điện đến hạn hôm nay',
+      }),
+    ]);
+  });
+
+  it('cancels reminders when paid and restores them when unpaid', async () => {
+    const { store, actions, id } = await openBill();
+    await actions.setBillPaid(id, true);
+    expect(requests(store)).toEqual([]);
+    await actions.setBillPaid(id, false);
+    expect(requests(store)).toHaveLength(2);
+  });
+
+  it('reschedules when the due day changes', async () => {
+    const { store, actions, id } = await openBill();
+    await actions.updateBill(id, { dueDay: 29 });
+    expect(requests(store).map((r) => r.at)).toEqual([
+      new Date(2026, 10, 28, 9),
+      new Date(2026, 10, 29, 9),
+    ]);
+  });
+
+  it('does not remind expired or archived bills', async () => {
+    const { store, actions, id } = await openBill();
+    await actions.updateBill(id, { lastMonth: '2026-10' });
+    expect(requests(store)).toEqual([]);
+    await actions.updateBill(id, { lastMonth: null });
+    await actions.removeBill(id);
+    expect(requests(store)).toEqual([]);
+  });
+
+  it('respects notification settings and amount privacy', async () => {
+    const { store } = await openBill();
+    expect(requests(store, {
+      ...DEFAULT_NOTIFICATION_SETTINGS,
+      on: {
+        ...DEFAULT_NOTIFICATION_SETTINGS.on,
+        reminders: false,
+      },
+    })).toEqual([]);
+
+    expect(requests(store)[0]?.body).not.toContain('500000');
+
+    expect(requests(store, {
+      ...DEFAULT_NOTIFICATION_SETTINGS,
+      amounts: true,
+    })[0]?.body).toContain('500000');
+  });
+
+  it('recognises bill reminders and opens budget management', async () => {
+    const { store } = await openBill();
+    const id = requests(store)[0]!.id;
+    expect(kindOfNotification(id)).toBe('reminders');
+    expect(
+      routeForTappedNotification(id, NOON, store.getSnapshot()),
+    ).toBe('/budget-plan');
   });
 });

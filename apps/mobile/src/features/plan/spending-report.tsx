@@ -1,3 +1,5 @@
+import { ReportDonut } from './report-donut';
+import { useI18n } from '../../i18n/i18n';
 import { useCallback, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { readSpendsBetween, useStoreQuery } from '../../data/diary-queries';
@@ -42,6 +44,8 @@ function range(today: string, period: Period, offset: number) {
 
 export function SpendingReport() {
   const { palette } = useTheme();
+  const { language } = useI18n();
+  const tr = (vi: string, en: string) => language === 'vi' ? vi : en;
   const snap = useMoney();
   const money = useMoneyFormat();
   const [period, setPeriod] = useState<Period>('month');
@@ -71,6 +75,16 @@ export function SpendingReport() {
     .filter(s => s.direction !== 'in')
     .reduce((sum, s) => sum + s.amount, 0);
 
+  const oldIncome = (data?.before ?? [])
+    .filter(s => s.direction === 'in')
+    .reduce((sum, s) => sum + s.amount, 0);
+
+  const change = (amount: number, before: number) => {
+    if (before <= 0) return tr('Chưa có dữ liệu kỳ trước', 'No previous data');
+    const percent = Math.round((amount - before) / before * 100);
+    return `${percent > 0 ? '+' : ''}${percent}% ${tr('so với kỳ trước', 'vs previous period')}`;
+  };
+
   const grouped = new Map<string, number>();
   for (const row of rows) {
     if (row.direction === 'in') continue;
@@ -83,7 +97,7 @@ export function SpendingReport() {
   return (
     <View style={{ gap: 12 }}>
       <Text style={{ color: palette.ink, fontSize: 32, fontWeight: '700' }}>
-        Báo cáo
+        {tr('Báo cáo', 'Reports')}
       </Text>
 
       <View style={{ flexDirection: 'row', gap: 4, padding: 4,
@@ -96,7 +110,7 @@ export function SpendingReport() {
               alignItems: 'center' }}>
             <Text style={{ color: palette.ink,
               fontWeight: period === item ? '700' : '400' }}>
-              {['Tuần', 'Tháng', 'Năm'][i]}
+              {[tr('Tuần', 'Week'), tr('Tháng', 'Month'), tr('Năm', 'Year')][i]}
             </Text>
           </Pressable>
         ))}
@@ -118,51 +132,61 @@ export function SpendingReport() {
       </View>
 
       <View style={{ flexDirection: 'row', gap: 10 }}>
-        {[['Tổng thu', income, GREEN], ['Tổng chi', expense, RED]].map(([label, amount, color]) => (
+        {[
+          [tr('Tổng thu', 'Income'), income, GREEN, oldIncome],
+          [tr('Tổng chi', 'Expenses'), expense, RED, oldExpense],
+        ].map(([label, amount, color, before]) => (
           <View key={String(label)} style={{ ...card, flex: 1, gap: 8 }}>
             <Text style={{ color: palette.inkSoft }}>{label}</Text>
             <Text numberOfLines={1} adjustsFontSizeToFit
               style={{ color: String(color), fontSize: 23, fontWeight: '700' }}>
               {money.full(Number(amount))}
             </Text>
+            <Text style={{ color: palette.inkSoft, fontSize: 11 }}>
+              {change(Number(amount), Number(before))}
+            </Text>
           </View>
         ))}
       </View>
 
       <View style={{ ...card, gap: 8 }}>
-        <Text style={{ color: palette.inkSoft }}>Thu trừ chi</Text>
+        <Text style={{ color: palette.inkSoft }}>{tr('Thu trừ chi', 'Income minus expenses')}</Text>
         <Text style={{ fontSize: 28, fontWeight: '700',
           color: income >= expense ? GREEN : RED }}>
           {money.full(income - expense)}
         </Text>
         <Text style={{ color: palette.inkSoft }}>
           {income > 0
-            ? 'Tỷ lệ thu còn lại: ' + Math.round((income - expense) / income * 100) + '%'
-            : 'Chưa có khoản thu trong kỳ'}
+            ? tr('Tỷ lệ tiết kiệm: ', 'Savings rate: ') + Math.round((income - expense) / income * 100) + '%'
+            : tr('Chưa có khoản thu trong kỳ', 'No income this period')}
         </Text>
-        <Text style={{ color: palette.inkSoft }}>
-          {oldExpense > 0
-            ? 'Chi tiêu so với kỳ trước: ' + Math.round((expense - oldExpense) / oldExpense * 100) + '%'
-            : 'Chưa có dữ liệu chi kỳ trước'}
-        </Text>
+
       </View>
 
       <View style={{ ...card, gap: 16 }}>
         <Text style={{ color: palette.ink, fontSize: 19, fontWeight: '700' }}>
-          Chi tiêu theo danh mục
+          {tr('Chi tiêu theo danh mục', 'Expenses by category')}
         </Text>
 
         {expense > 0 ? (
-          <View style={{ height: 16, borderRadius: 8,
-            overflow: 'hidden', flexDirection: 'row' }}>
-            {categories.map(([id, amount], i) => (
-              <View key={id} style={{ flex: amount,
-                backgroundColor: COLORS[i % COLORS.length] }} />
-            ))}
-          </View>
+          <ReportDonut
+            total={expense}
+            label={tr('Tổng chi', 'Expenses')}
+            formatted={money.short(expense)}
+            slices={categories.map(([, amount], i) => ({
+              amount,
+              color: COLORS[i % COLORS.length]!,
+            }))}
+          />
         ) : (
-          <Text style={{ color: palette.inkSoft, textAlign: 'center', padding: 20 }}>
-            Chưa có khoản chi
+          <Text style={{
+            color: palette.inkSoft,
+            textAlign: 'center',
+            padding: 20,
+          }}>
+            {data === undefined
+              ? tr('Đang tải...', 'Loading...')
+              : tr('Chưa có khoản chi', 'No expenses')}
           </Text>
         )}
 
@@ -172,7 +196,7 @@ export function SpendingReport() {
               backgroundColor: COLORS[i % COLORS.length] }} />
             <View style={{ flex: 1 }}>
               <Text style={{ color: palette.ink }}>
-                {snap.categories.find(c => c.id === id)?.name ?? 'Khác'}
+                {snap.categories.find(c => c.id === id)?.name ?? tr('Khác', 'Other')}
               </Text>
               <Text style={{ color: palette.inkSoft, fontSize: 12 }}>
                 {expense ? Math.round(amount / expense * 100) : 0}%

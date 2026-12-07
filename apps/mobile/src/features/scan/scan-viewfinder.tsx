@@ -326,8 +326,7 @@ export function ScanViewfinder({
             alignItems: 'center',
           }}
         >
-          <ModeSegment icon="qr_code_2" label={labels.qr} lit={seeing === 'code'} />
-          <ModeSegment icon="receipt_long" label={labels.receipt} lit={seeing === 'receipt'} />
+          <ModeSegment icon="qr_code_2" label={labels.qr} lit />
         </View>
         {onTorch ? (
           <GlassButton icon="flashlight_on" label={labels.light} on={torch} onPress={onTorch} />
@@ -371,7 +370,6 @@ export function ScanViewfinder({
           }}
         >
           <GlassButton icon="image" label={labels.photos} onPress={onPhotos} size={52} />
-          <Shutter label={labels.shutter} steady={steady} enabled={canShoot} onPress={onShutter} />
           <GlassButton icon="keyboard" label={labels.type} onPress={onType} size={52} />
         </Animated.View>
       ) : null}

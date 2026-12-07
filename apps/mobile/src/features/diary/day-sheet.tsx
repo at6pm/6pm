@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
-import { useCallback, useMemo } from 'react';
-import { Text, View } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import { Image, Pressable, Text, View } from 'react-native';
 import Animated, {
   FadeIn,
   FadeOut,
@@ -11,6 +11,8 @@ import Animated, {
 import type { LocalDate } from '@6pm/domain';
 
 import { notDailyOf, readDayRecords, useStoreQuery } from '../../data/diary-queries';
+import { photoUri } from '../../data/device-photo-files';
+import { CategoryTile } from '../../ui/category-tile';
 import { useMoneyActions, useMoneySelector } from '../../data/money-provider';
 import type { MoneySnapshot, MoneyStore } from '../../data/money-store';
 import { useI18n } from '../../i18n/i18n';
@@ -18,7 +20,7 @@ import { useMoneyFormat } from '../../money/use-money-format';
 import { easeInOut } from '../../ui/motion/curves';
 import { SheetScreen } from '../../ui/navigation/sheet-screen';
 import { useTheme } from '../../ui/theme/theme';
-import { body, mono, tabular } from '../../ui/type/fonts';
+import { body, tabular } from '../../ui/type/fonts';
 import { useOfferUndo } from '../../ui/undo/undo-host';
 import { useRunAction } from '../companion/use-run-action';
 import { SpendRow } from '../today/spend-row';
@@ -32,7 +34,6 @@ const rowLayout = LinearTransition.duration(200).easing(easeInOut);
 const cardLayout = LinearTransition.springify().damping(22).stiffness(240);
 const rowExit = FadeOut.duration(150);
 const lineEnter = FadeIn.duration(200);
-const totalIn = FadeIn.duration(200);
 /** The jar lines sit under the rows' text: 16 pt inset, a 38 pt tile, a 12 pt gap. */
 const TEXT_INSET = 66;
 
@@ -47,7 +48,9 @@ const categoriesOf = (snap: MoneySnapshot) => snap.categories;
 export function DaySheet({ day }: { readonly day: LocalDate }) {
   const router = useRouter();
   const { palette } = useTheme();
-  const { t } = useI18n();
+  const { t, language } = useI18n();
+  const [grid, setGrid] = useState(true);
+  const today = useMoneySelector(snap => snap.today);
   const money = useMoneyFormat();
   const dates = useDiaryDates();
   const labels = useSpendLabels();
@@ -71,6 +74,15 @@ export function DaySheet({ day }: { readonly day: LocalDate }) {
       : null;
   const jarLines = records ? jarLinesOf(records.kept, notDaily, fromJar) : [];
 
+  const totalSpent = records?.kept
+    .filter(row => row.direction !== 'in')
+    .reduce((sum, row) => sum + row.amount, 0) ?? 0;
+
+  const add = () => router.push({
+    pathname: '/quick-add',
+    params: { day, face: 'out' },
+  });
+
   const open = (id: string) => router.push(`/spend/${id}`);
   const remove = (id: string) => {
     const name = records?.records.find((s) => s.id === id)?.merchant ?? '';
@@ -86,38 +98,167 @@ export function DaySheet({ day }: { readonly day: LocalDate }) {
   const confirm = (id: string) => void run(() => actions.setStatus(id, 'kept'));
 
   return (
-    <SheetScreen title={t('diary.day.title')} gap={10} fit>
+    <SheetScreen title={dates.stamp(day)} gap={10}>
       {records && views && data ? (
         // Rows fade in only when they come later, never as the sheet opens.
         <LayoutAnimationConfig skipEntering>
-          <View style={{ paddingHorizontal: 6, gap: 4 }}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <Text style={{ ...mono(12, 600, 0.12), color: palette.inkSoft }}>
-                {dates.stamp(day)}
-              </Text>
-              {data.closed ? (
-                <Text style={{ ...mono(12, 600, 0.12), color: palette.inkSoft, opacity: 0.55 }}>
-                  {t('diary.receipt.no', { no: data.no })}
-                </Text>
-              ) : null}
-            </View>
-            <View
-              accessible
-              accessibilityLabel={`${t('close.receipt.total')} ${money.full(records.total)}`}
-              style={{ flexDirection: 'row', alignItems: 'baseline' }}
-            >
-              <Text style={{ ...mono(14, 600, 0.12), color: palette.ink, flex: 1 }}>
-                {t('close.receipt.total')}
-              </Text>
-              <Animated.Text
-                key={records.total}
-                entering={totalIn}
-                style={{ ...mono(14, 600), ...tabular, color: palette.ink }}
-              >
-                {money.full(records.total)}
-              </Animated.Text>
+          <View style={{ alignItems: 'center', gap: 8, paddingVertical: 12 }}>
+            <Text style={{ ...body(14), color: palette.inkSoft }}>
+              {language === 'vi' ? 'Tổng chi trong ngày' : 'Daily expenses'}
+            </Text>
+            <Text style={{
+              ...body(34, 700),
+              ...tabular,
+              color: palette.dark ? '#ff8585' : '#d74747',
+            }}>
+              {money.full(totalSpent)}
+            </Text>
+
+            <View style={{
+              flexDirection: 'row',
+              backgroundColor: palette.chipBg,
+              borderRadius: 14,
+              padding: 4,
+              gap: 4,
+            }}>
+              {[true, false].map(value => (
+                <Pressable
+                  key={String(value)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: grid === value }}
+                  onPress={() => setGrid(value)}
+                  style={{
+                    paddingVertical: 9,
+                    paddingHorizontal: 18,
+                    borderRadius: 11,
+                    backgroundColor: grid === value
+                      ? palette.btnBg
+                      : 'transparent',
+                  }}
+                >
+                  <Text style={{
+                    ...body(14, 600),
+                    color: grid === value ? palette.btnFg : palette.ink,
+                  }}>
+                    {value
+                      ? (language === 'vi' ? '▦  Lưới ảnh' : '▦  Grid')
+                      : (language === 'vi' ? '☰  Danh sách' : '☰  List')}
+                  </Text>
+                </Pressable>
+              ))}
             </View>
           </View>
+
+          {grid ? (
+            <View style={{
+              flexDirection: 'row',
+              flexWrap: 'wrap',
+              gap: '2%',
+            }}>
+              {views.rows.map(row => {
+                const spend = records.records.find(item => item.id === row.id);
+                const category = categories.find(item => item.id === spend?.categoryId);
+                return (
+                  <Pressable
+                    key={row.id}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${row.name}, ${row.amount}`}
+                    onPress={() => open(row.id)}
+                    style={{
+                      width: '32%',
+                      aspectRatio: 1,
+                      borderRadius: 15,
+                      overflow: 'hidden',
+                      backgroundColor: palette.cell,
+                      opacity: row.skipped ? 0.5 : 1,
+                    }}
+                  >
+                    {row.photo ? (
+                      <Image
+                        source={{ uri: photoUri(row.photo) }}
+                        resizeMode="cover"
+                        style={{
+                          position: 'absolute',
+                          width: '100%',
+                          height: '100%',
+                        }}
+                      />
+                    ) : (
+                      <View style={{
+                        flex: 1,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}>
+                        <CategoryTile
+                          icon={row.icon}
+                          hue={row.hue}
+                          size={44}
+                          radius={14}
+                          glyph={24}
+                        />
+                      </View>
+                    )}
+
+                    <View style={{
+                      position: 'absolute',
+                      top: 6,
+                      left: 6,
+                      right: 6,
+                      alignItems: 'flex-start',
+                    }}>
+                      <Text numberOfLines={1} style={{
+                        ...body(10, 650),
+                        color: row.photo ? '#fff' : palette.ink,
+                        backgroundColor: row.photo
+                          ? 'rgba(0,0,0,.65)'
+                          : palette.chipBg,
+                        paddingHorizontal: 6,
+                        paddingVertical: 4,
+                        borderRadius: 7,
+                        maxWidth: '100%',
+                      }}>
+                        {category?.name ?? row.name}
+                      </Text>
+                    </View>
+
+                    <View style={{
+                      position: 'absolute',
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      padding: 7,
+                      backgroundColor: row.photo
+                        ? 'rgba(0,0,0,.65)'
+                        : palette.chipBg,
+                    }}>
+                      <Text
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                        style={{
+                          ...body(14, 700),
+                          ...tabular,
+                          textAlign: 'center',
+                          color: row.photo ? '#fff' : palette.ink,
+                        }}
+                      >
+                        {row.amount}
+                      </Text>
+                      {row.tag ? (
+                        <Text numberOfLines={1} style={{
+                          fontSize: 9,
+                          textAlign: 'center',
+                          color: row.photo ? '#fff' : palette.inkSoft,
+                        }}>
+                          {row.tag}
+                        </Text>
+                      ) : null}
+                    </View>
+                  </Pressable>
+                );
+              })}
+            </View>
+          ) : null}
+
           <Animated.View
             layout={cardLayout}
             style={{
@@ -135,7 +276,7 @@ export function DaySheet({ day }: { readonly day: LocalDate }) {
                 {t('diary.day.empty')}
               </Animated.Text>
             ) : null}
-            {views.rows.map((row) => (
+            {!grid ? views.rows.map((row) => (
               <Animated.View key={row.id} layout={rowLayout} exiting={rowExit}>
                 <SpendRow
                   row={row}
@@ -148,7 +289,7 @@ export function DaySheet({ day }: { readonly day: LocalDate }) {
                   onOpen={open}
                 />
               </Animated.View>
-            ))}
+            )) : null}
             {/* Under every spend: the lines add up to what the day counted, as on the receipt. */}
             {jarLines.map((line) => (
               <Animated.View
@@ -194,7 +335,30 @@ export function DaySheet({ day }: { readonly day: LocalDate }) {
               </Animated.View>
             ))}
           </Animated.View>
-          {views.rows.length > 0 ? (
+
+          {day <= today ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={language === 'vi' ? 'Thêm giao dịch' : 'Add transaction'}
+              onPress={add}
+              style={{
+                alignSelf: 'flex-end',
+                width: 56,
+                height: 56,
+                borderRadius: 28,
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: palette.btnBg,
+                marginVertical: 10,
+              }}
+            >
+              <Text style={{ fontSize: 32, color: palette.btnFg }}>
+                +
+              </Text>
+            </Pressable>
+          ) : null}
+
+          {!grid && views.rows.length > 0 ? (
             <Animated.Text
               layout={rowLayout}
               style={{ ...body(13), color: palette.inkSoft, textAlign: 'center', paddingTop: 4 }}

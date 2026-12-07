@@ -1,5 +1,5 @@
 import { useEffect, type ComponentRef, type ReactNode, type RefObject } from 'react';
-import { Text, TextInput, View } from 'react-native';
+import { Pressable, Text, TextInput, View } from 'react-native';
 import Animated, {
   ReduceMotion,
   useAnimatedStyle,
@@ -38,6 +38,7 @@ export interface TicketLineMenu {
 export function QuickTicket({
   heading,
   stamp,
+  onStamp,
   amount,
   typed,
   hint,
@@ -51,11 +52,14 @@ export function QuickTicket({
   badge = null,
   lineMenu,
   inputRef,
+  onPhoto = false,
 }: {
   /** The field the ticket's words are typed in, to focus it from outside. */
   readonly inputRef?: RefObject<ComponentRef<typeof TextInput> | null>;
+  readonly onPhoto?: boolean;
   readonly heading: string;
   readonly stamp: string;
+  readonly onStamp?: () => void;
   readonly amount: number;
   /** The amount as typed: "45.000₫", "$12.5", or abroad "฿640" with home in the line. */
   readonly typed: MoneyParts;
@@ -76,9 +80,9 @@ export function QuickTicket({
   readonly lineMenu?: TicketLineMenu;
 }) {
   const { palette } = useTheme();
-  const INK = palette.ink;
-  const SOFT = palette.inkSoft;
-  const LINE = palette.inkSoft;
+  const INK = onPhoto ? '#ffffff' : palette.ink;
+  const SOFT = onPhoto ? '#ffffffbb' : palette.inkSoft;
+  const LINE = SOFT;
   const typing = amount > 0;
   const hinted = useSharedValue(typing ? 0 : 1);
   useEffect(() => {
@@ -104,7 +108,7 @@ export function QuickTicket({
         style={{
           // The paper casts the shadow, not its torn edges, which would show it between the teeth.
 
-          backgroundColor: palette.chipBg,
+          backgroundColor: onPhoto ? 'transparent' : palette.chipBg,
           borderRadius: 20,
           paddingTop: 14,
           paddingHorizontal: 18,
@@ -124,6 +128,11 @@ export function QuickTicket({
           >
             {heading}
           </Text>
+          <Pressable
+            accessibilityRole="button"
+            onPress={onStamp}
+            hitSlop={8}
+          >
           <Text
             numberOfLines={1}
             style={{
@@ -134,8 +143,9 @@ export function QuickTicket({
               textAlign: 'right',
             }}
           >
-            {stamp}
+            {stamp} ▾
           </Text>
+          </Pressable>
         </View>
         <View style={{ alignItems: 'center', gap: 3, paddingVertical: 2 }}>
           <FitWidth height={60} align="center">
@@ -145,7 +155,7 @@ export function QuickTicket({
               style={{
                 ...leading(display(60 * palette.numK, 500, -0.02), 60, true),
                 ...tabular,
-                color: incoming ? moneyInInk.paper : INK,
+                color: onPhoto ? INK : incoming ? moneyInInk.paper : INK,
                 opacity: amount > 0 ? 1 : 0.35,
               }}
             />
@@ -165,7 +175,7 @@ export function QuickTicket({
             </Animated.View>
           </View>
         </View>
-        <DashedRule color="rgba(35,26,36,.18)" width={1.5} />
+        <DashedRule color={onPhoto ? "#ffffff44" : "rgba(35,26,36,.18)"} width={1.5} />
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52 }}>
           {tile}
           <View style={{ flex: 1, minWidth: 0, gap: 1 }}>

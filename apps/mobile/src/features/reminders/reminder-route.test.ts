@@ -26,8 +26,8 @@ const sixToday = new Date(2026, 9, 11, 18, 0);
 const sixYesterday = new Date(2026, 9, 10, 18, 0);
 
 describe('where the close reminder leads', () => {
-  it('opens the close when there is a plan and today is not closed', () => {
-    expect(routeForTappedNotification(tonight, sixToday, open)).toBe('/close');
+  it('ignores legacy close reminders', () => {
+    expect(routeForTappedNotification(tonight, sixToday, open)).toBeNull();
   });
 
   it('stays on the app when today is already closed', () => {
@@ -35,10 +35,8 @@ describe('where the close reminder leads', () => {
     expect(routeForTappedNotification(tonight, sixToday, done)).toBeNull();
   });
 
-  it("opens last night's day, not today's close, when its reminder is tapped the next morning", () => {
-    expect(routeForTappedNotification(lastNight, sixYesterday, open)).toBe(
-      '/missed-day?day=2026-10-10',
-    );
+  it("ignores legacy reminders from earlier days", () => {
+    expect(routeForTappedNotification(lastNight, sixYesterday, open)).toBeNull();
   });
 
   it("stays on the app when last night's reminder is tapped after that day was closed", () => {
@@ -46,11 +44,9 @@ describe('where the close reminder leads', () => {
     expect(routeForTappedNotification(lastNight, sixYesterday, done)).toBeNull();
   });
 
-  it('reads the day from when an older repeating reminder was delivered', () => {
-    expect(routeForTappedNotification('close-reminder', sixYesterday, open)).toBe(
-      '/missed-day?day=2026-10-10',
-    );
-    expect(routeForTappedNotification('close-reminder', sixToday, open)).toBe('/close');
+  it('ignores older repeating close reminders', () => {
+    expect(routeForTappedNotification('close-reminder', sixYesterday, open)).toBeNull();
+    expect(routeForTappedNotification('close-reminder', sixToday, open)).toBeNull();
   });
 
   it('stays on the app before a plan exists', () => {
@@ -91,8 +87,8 @@ describe('where the other notifications lead', () => {
 });
 
 describe('when the close reminder arrives with 6pm open', () => {
-  it('nudges on a day still open', () => {
-    expect(closeReminderStaysQuiet(tonight, open, '/')).toBe(false);
+  it('suppresses legacy close reminders', () => {
+    expect(closeReminderStaysQuiet(tonight, open, '/')).toBe(true);
   });
 
   it('says nothing once the day is closed', () => {

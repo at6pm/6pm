@@ -13,9 +13,6 @@ import { useI18n } from '../../i18n/i18n';
 import { useMoneyFormat } from '../../money/use-money-format';
 import { AmountText } from '../quick-add/amount-text';
 import { shortParts } from '../quick-add/typed-amount';
-import { useDesignInsets } from '../../ui/layout/design-insets';
-import { Symbol } from '../../ui/icons/symbol';
-import { PressScale } from '../../ui/primitives/press-scale';
 import { useClock } from '../../ui/theme/clock';
 import { useTheme } from '../../ui/theme/theme';
 import { body, display, leading, tabular } from '../../ui/type/fonts';
@@ -31,14 +28,12 @@ export const HomeTopNav = memo(function HomeTopNav({
   tab,
   day,
   onPressTop,
-  onQuickAdd,
 }: {
   /** What the bar leaves clear on the right (see `TopNav`). */
   readonly edge: number;
   readonly tab: HomeTab;
   readonly day: DailyNumber;
   readonly onPressTop: () => void;
-  readonly onQuickAdd: () => void;
 }) {
   const { palette } = useTheme();
   const { t, language } = useI18n();
@@ -46,7 +41,6 @@ export const HomeTopNav = memo(function HomeTopNav({
   const { dayDate, today } = useClock();
   const format = usePlanFormat(today);
   // On the iPhone Duo, Add lives in the side rail.
-  const { rail } = useDesignInsets();
   // The days the daily number divides by: to the next pay for a plan paid by the week.
   const daysLeft = useMoneySelector(daysLeftOf);
   // Money that only lands has no number until it does, as Today's hero says.
@@ -98,24 +92,7 @@ export const HomeTopNav = memo(function HomeTopNav({
               </View>
             )}
           </View>
-          {rail > 0 ? null : (
-            <PressScale
-              onPress={onQuickAdd}
-              accessibilityRole="button"
-              accessibilityLabel={t('home.quickAdd')}
-              hitSlop={4}
-              style={{
-                width: 36,
-                height: 36,
-                borderRadius: 18,
-                backgroundColor: palette.glass,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Symbol name="add" size={22} color={palette.ink} />
-            </PressScale>
-          )}
+
         </View>
         <View
           style={{ height: 3, borderRadius: 3, backgroundColor: meterTrack, overflow: 'hidden' }}

@@ -103,60 +103,112 @@ export function TicketWithPrint({
   readonly children: ReactNode;
 }) {
   const { palette } = useTheme();
+  const { t } = useI18n();
+  const [index, setIndex] = useState(0);
+  const current = Math.min(index, Math.max(0, photos.length - 1));
+  const uri = photos[current];
 
   return (
-    <View style={{ gap: 10 }}>
+    <View style={{ gap: 8 }}>
       <View style={{
-        borderRadius: 20,
+        borderRadius: 22,
         overflow: 'hidden',
         backgroundColor: palette.chipBg,
-        padding: 10,
-        gap: 10,
       }}>
-        {photos.length > 0 ? (
-          <View style={{ height: 140, flexDirection: 'row', gap: 6 }}>
-            {photos.map(uri => (
-              <View key={uri} style={{
-                flex: 1,
-                borderRadius: 12,
-                overflow: 'hidden',
-              }}>
-                <Image source={{ uri }} style={{ width: '100%', height: '100%' }} />
-                <Pressable
-                  accessibilityLabel="Xóa ảnh"
-                  onPress={() => onDrop(uri)}
-                  hitSlop={8}
-                  style={{
-                    position: 'absolute', right: 5, top: 5,
-                    width: 26, height: 26, borderRadius: 13,
-                    backgroundColor: 'rgba(0,0,0,.65)',
-                    alignItems: 'center', justifyContent: 'center',
-                  }}>
-                  <Text style={{ color: '#fff', fontSize: 18 }}>×</Text>
-                </Pressable>
-              </View>
-            ))}
-          </View>
+        {uri ? (
+          <>
+            <Image
+              source={{ uri }}
+              resizeMode="cover"
+              style={{
+                position: 'absolute',
+                width: '100%',
+                height: '100%',
+              }}
+            />
+            <View pointerEvents="none" style={{
+              position: 'absolute',
+              inset: 0,
+              backgroundColor: 'rgba(0,0,0,.55)',
+            }} />
+          </>
         ) : null}
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          {photos.length < 3 ? (
-            <>
-              <Pressable onPress={() => onPick('camera')}
-                style={{ flex: 1, padding: 10, alignItems: 'center',
-                  backgroundColor: palette.sheet, borderRadius: 12 }}>
-                <Text style={{ color: palette.ink, fontWeight: '600' }}>Chụp ảnh</Text>
-              </Pressable>
-              <Pressable onPress={() => onPick('photos')}
-                style={{ flex: 1, padding: 10, alignItems: 'center',
-                  backgroundColor: palette.sheet, borderRadius: 12 }}>
-                <Text style={{ color: palette.ink, fontWeight: '600' }}>Thư viện</Text>
-              </Pressable>
-            </>
-          ) : null}
-          <Text style={{ color: palette.inkSoft }}>{photos.length}/3</Text>
+
+        <View style={{
+          minHeight: uri ? 220 : 0,
+          justifyContent: 'space-between',
+        }}>
+          <View style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: 10,
+          }}>
+            <View style={{ flexDirection: 'row', gap: 6 }}>
+              {photos.length < 3 ? (
+                <>
+                  <Pressable onPress={() => onPick('camera')}
+                    style={{
+                      padding: 9,
+                      borderRadius: 12,
+                      backgroundColor: uri ? '#0008' : palette.sheet,
+                    }}>
+                    <Text style={{ color: uri ? '#fff' : palette.ink }}>
+                      {t('photo.take')}
+                    </Text>
+                  </Pressable>
+                  <Pressable onPress={() => onPick('photos')}
+                    style={{
+                      padding: 9,
+                      borderRadius: 12,
+                      backgroundColor: uri ? '#0008' : palette.sheet,
+                    }}>
+                    <Text style={{ color: uri ? '#fff' : palette.ink }}>
+                      {t('photo.choose')}
+                    </Text>
+                  </Pressable>
+                </>
+              ) : null}
+            </View>
+            <Text style={{
+              color: uri ? '#fff' : palette.inkSoft,
+              fontWeight: '600',
+            }}>
+              {photos.length ? current + 1 : 0}/{photos.length || 3}
+            </Text>
+          </View>
+
+          {children}
         </View>
       </View>
-      {children}
+
+      {photos.length > 0 ? (
+        <View style={{
+          flexDirection: 'row',
+          justifyContent: 'center',
+          alignItems: 'center',
+          gap: 8,
+        }}>
+          {photos.map((photo, i) => (
+            <Pressable key={photo} onPress={() => setIndex(i)}>
+              <Image source={{ uri: photo }} style={{
+                width: 42,
+                height: 42,
+                borderRadius: 9,
+                borderWidth: i === current ? 2 : 0,
+                borderColor: palette.accent,
+                opacity: i === current ? 1 : 0.6,
+              }} />
+            </Pressable>
+          ))}
+          <Pressable onPress={() => onDrop(uri)}
+            style={{ padding: 10 }}>
+            <Text style={{ color: palette.ink, fontSize: 22 }}>
+              ×
+            </Text>
+          </Pressable>
+        </View>
+      ) : null}
     </View>
   );
 }

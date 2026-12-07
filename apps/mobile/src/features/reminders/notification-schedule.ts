@@ -18,7 +18,7 @@ const PREFIXES: Readonly<Record<NotificationKind, readonly string[]>> = {
   close: ['close-reminder'],
   payday: ['payday:'],
   capture: ['capture-quiet:'],
-  reminders: ['owed-remind:'],
+  reminders: ['owed-remind:', 'bill-remind:'],
 };
 
 /** The kind a scheduled notification is, or null when it is not one 6pm schedules. */

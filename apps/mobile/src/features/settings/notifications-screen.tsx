@@ -25,7 +25,7 @@ const KIND_ICON: Readonly<Record<NotificationKind, string>> = {
   reminders: 'handshake',
 };
 
-const KINDS: readonly NotificationKind[] = ['close', 'payday', 'capture', 'reminders'];
+const KINDS: readonly NotificationKind[] = ['payday', 'capture', 'reminders'];
 
 /**
  * Settings › Your day › Notifications, built from Settings' own rows: whether the phone lets 6pm

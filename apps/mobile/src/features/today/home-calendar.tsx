@@ -1,10 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { scheduleOnRN } from 'react-native-worklets';
+import { readSpendsBetween, useStoreQuery } from '../../data/diary-queries';
 import { Image, Pressable, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useMoney, useMoneyActions } from '../../data/money-provider';
 import { photoUri } from '../../data/device-photo-files';
 import { useTheme } from '../../ui/theme/theme';
 import { useMoneyFormat } from '../../money/use-money-format';
+
+const EMPTY_SPENDS: Awaited<ReturnType<typeof readSpendsBetween>> = [];
 
 function dateOf(day: string) {
   return new Date(day + 'T12:00:00');
@@ -49,17 +54,55 @@ export function HomeCalendar() {
 
   const days = Array.from({ length: count }, (_, i) => addDays(first, i));
 
+  const from = keyOf(first);
+  const to = keyOf(addDays(first, count - 1));
+
+  const query = useCallback(
+    (store: Parameters<typeof readSpendsBetween>[0]) =>
+      readSpendsBetween(store, from, to),
+    [from, to],
+  );
+
+  const result = useStoreQuery(query);
+  const spends = result ?? EMPTY_SPENDS;
+
+  const changePeriod = (by: number) => {
+    setOffset(v => v + by);
+  };
+
+  const changeExpanded = (value: boolean) => {
+    setExpanded(value);
+    setOffset(0);
+  };
+
+  const swipe = Gesture.Pan()
+    .activeOffsetX([-10, 10])
+    .failOffsetY([-12, 12])
+    .onEnd(e => {
+      if (Math.abs(e.translationX) > 35) {
+        scheduleOnRN(changePeriod, e.translationX < 0 ? 1 : -1);
+      }
+    });
+
+  const drag = Gesture.Pan()
+    .activeOffsetY([-8, 8])
+    .onEnd(e => {
+      if (Math.abs(e.translationY) > 20) {
+        scheduleOnRN(changeExpanded, e.translationY > 0);
+      }
+    });
+
   useEffect(() => {
     let active = true;
     void Promise.all(
-      snap.cycleSpends
+      spends
         .filter(s => s.status !== 'deleted')
         .map(async s => [s.id, await actions.listPhotos(s.id)] as const)
     ).then(entries => {
       if (active) setPhotos(Object.fromEntries(entries));
     }).catch(() => {});
     return () => { active = false; };
-  }, [snap.cycleSpends, actions]);
+  }, [spends, actions]);
 
   return (
     <View style={{
@@ -95,12 +138,14 @@ export function HomeCalendar() {
         ))}
       </View>
 
+      <GestureDetector gesture={swipe}>
+      <View collapsable={false}>
       {Array.from({ length: count / 7 }, (_, w) => (
         <View key={w} style={{ flexDirection: 'row' }}>
           {days.slice(w * 7, w * 7 + 7).map(date => {
             const day = keyOf(date);
             const today = day === snap.today;
-            const rows = snap.cycleSpends.filter(
+            const rows = spends.filter(
               s => s.day === day && s.status === 'kept'
             );
             const names = [...new Set(rows.flatMap(
@@ -111,10 +156,19 @@ export function HomeCalendar() {
 
             return (
               <Pressable key={day}
-                onPress={() => router.push({
-                  pathname: '/day',
-                  params: { day },
-                })}
+                onPress={() => {
+                  if (rows.length === 0 && day <= snap.today) {
+                    router.push({
+                      pathname: '/quick-add',
+                      params: { day, face: 'out' },
+                    });
+                  } else {
+                    router.push({
+                      pathname: '/day',
+                      params: { day },
+                    });
+                  }
+                }}
                 style={{
                   flex: 1,
                   minWidth: 0,
@@ -184,6 +238,10 @@ export function HomeCalendar() {
         </View>
       ))}
 
+      </View>
+      </GestureDetector>
+
+      <GestureDetector gesture={drag}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={expanded ? 'Thu gọn lịch' : 'Mở rộng lịch'}
@@ -191,12 +249,13 @@ export function HomeCalendar() {
           setExpanded(v => !v);
           setOffset(0);
         }}
-        style={{ alignItems: 'center', paddingVertical: 5 }}>
+        style={{ alignItems: 'center', paddingVertical: 10 }}>
         <View style={{
           width: 34, height: 4, borderRadius: 2,
           backgroundColor: palette.inkSoft, opacity: 0.5,
         }} />
       </Pressable>
+      </GestureDetector>
     </View>
   );
 }

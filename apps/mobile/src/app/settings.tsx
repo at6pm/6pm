@@ -24,7 +24,6 @@ import { ExportRow } from '../features/export/export-row';
 import { ImportSettingsRow } from '../features/import/import-row';
 import { deviceMaxChannel } from '../features/purchases/max-codes/device-max-channel';
 import { MaxCodesSection } from '../features/purchases/max-codes/max-codes-section';
-import { usePurchases } from '../features/purchases/purchases-provider';
 import { useCompanionSettingsStore } from '../features/companion/companion-settings-provider';
 import { useLookSettingsStore } from '../features/looks/look-settings-provider';
 import { CompanionCard } from '../features/settings/companion-card';
@@ -52,7 +51,8 @@ const ARM_MS = 3000;
 export default function Settings() {
   const router = useRouter();
   const { palette } = useTheme();
-  const { t, setLanguage } = useI18n();
+  const { t, language, setLanguage } = useI18n();
+  const tr = (vi: string, en: string) => language === 'vi' ? vi : en;
   const toast = useToast();
   const snap = useMoney();
   const store = useMoneyStore();
@@ -60,7 +60,6 @@ export default function Settings() {
   const lookStore = useLookSettingsStore();
   const companionStore = useCompanionSettingsStore();
   const deleteBackup = useDeleteBackup();
-  const member = usePurchases().customer.max.active;
   const plan = snap.plan ?? DEFAULT_PLAN;
   const [armed, setArmed] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -109,42 +108,81 @@ export default function Settings() {
 
   return (
     <SheetScreen title={t('home.settings')} gap={26}>
-      {/* A member's card sits under the look it dresses; everyone else is offered Max first. */}
-      {member ? null : <SettingsMaxCard onPress={openMax} />}
-      {member ? null : <MaxCodesSection />}
-      <CaptureSettingsSection
-        onOpen={(source) => {
-          haptics.tick();
-          router.push({ pathname: '/capture-guide', params: { source } });
-        }}
-      />
+      <SettingsSection title={tr('Quản lý tài chính', 'Money management')}>
+        <SettingRow
+          first
+          icon="payments"
+          label={tr('Nguồn thu nhập', 'Income sources')}
+          onPress={() => router.push('/reach?from=plan')}
+        />
+        <SettingRow
+          icon="payments"
+          label={tr('Ngân sách', 'Budget')}
+          onPress={() => router.push('/budget-plan')}
+        />
+        <SettingRow
+          icon="receipt_long"
+          label={tr('Hóa đơn cố định', 'Recurring bills')}
+          onPress={() => router.push('/budget-plan')}
+        />
+        <SettingRow
+          icon="payments"
+          label={t('settings.currency')}
+          value={currencyName(homeCurrencyOf(snap.plan))}
+          onPress={() => router.push('/currency')}
+        />
+      </SettingsSection>
+
+      <SettingsSection title={tr('Tiết kiệm', 'Savings')}>
+        <SettingRow
+          first
+          icon="payments"
+          label={tr('Hũ tiết kiệm', 'Savings jars')}
+          onPress={() => router.push('/pots')}
+        />
+        <SettingRow
+          icon="payments"
+          label={tr('Hũ Tết', 'New Year jar')}
+          onPress={() => router.push('/new-year-jar')}
+        />
+      </SettingsSection>
+
+      <Text style={{ ...body(17, 700), color: palette.ink }}>
+        {tr('Cá nhân hóa', 'Personalization')}
+      </Text>
+
+      <SettingsLookCard onPress={() => router.replace('/looks')} />
+
       <CompanionCard
         persona={plan.persona}
         serious={plan.serious}
         onPersona={(persona) => void actions.updatePlan({ persona })}
         onSerious={(serious) => void actions.updatePlan({ serious })}
       />
-      {/* Replace, not push: the shop and its try-on stand in for Settings, so the app shows behind. */}
-      <SettingsLookCard onPress={() => router.replace('/looks')} />
-      {member ? <SettingsMaxCard onPress={openMax} /> : null}
-      {member ? <MaxCodesSection /> : null}
 
-      <SettingsSection title={t('settings.yourDay')}>
+      <SettingsSection title={tr('Giao diện và ngôn ngữ', 'Appearance and language')}>
         <SettingRow
           first
           icon="category"
           label={t('settings.categories')}
           value={String(snap.categories.length)}
-          onPress={() => {
-            haptics.tick();
-            router.push('/categories');
-          }}
+          onPress={() => router.push('/categories')}
         />
-        <SettingsBanksRow />
-        <ReceivingAccountRow />
+        <SettingRow
+          icon="translate"
+          label={t('settings.language')}
+          value={t('settings.languageName')}
+          onPress={() => router.push('/language')}
+        />
+      </SettingsSection>
+
+      <SettingsSection title={tr('Tiện ích', 'Utilities')}>
+        <AiSettingsRow />
         <SettingRow
           icon={
-            reminders === null || reminders === 'granted' ? 'notifications' : 'notifications_off'
+            reminders === null || reminders === 'granted'
+              ? 'notifications'
+              : 'notifications_off'
           }
           label={t('settings.notifications')}
           value={
@@ -152,38 +190,17 @@ export default function Settings() {
               ? t('settings.notificationsOn')
               : t('settings.remindersOff')
           }
-          onPress={() => {
-            haptics.tick();
-            router.push('/notifications');
-          }}
-        />
-        <SettingRow
-          icon="translate"
-          label={t('settings.language')}
-          value={t('settings.languageName')}
-          onPress={() => {
-            haptics.tick();
-            router.push('/language');
-          }}
-        />
-        <SettingRow
-          icon="payments"
-          label={t('settings.currency')}
-          value={currencyName(homeCurrencyOf(snap.plan))}
-          onPress={() => {
-            haptics.tick();
-            router.push('/currency');
-          }}
+          onPress={() => router.push('/notifications')}
         />
         {nativeReach.homeWidgets ? (
           <SettingRow
             icon="widgets"
             label={t('capture.settings.widgets')}
             value={t('capture.settings.widgetsValue')}
-            onPress={() => {
-              haptics.tick();
-              router.push({ pathname: '/capture-guide', params: { source: 'widgets' } });
-            }}
+            onPress={() => router.push({
+              pathname: '/capture-guide',
+              params: { source: 'widgets' },
+            })}
           />
         ) : null}
         {nativeReach.backTap ? (
@@ -191,47 +208,59 @@ export default function Settings() {
             icon="touch_app"
             label={t('capture.backTap.name')}
             value={t('capture.status.on')}
-            onPress={() => {
-              haptics.tick();
-              router.push({ pathname: '/capture-guide', params: { source: 'backTap' } });
-            }}
+            onPress={() => router.push({
+              pathname: '/capture-guide',
+              params: { source: 'backTap' },
+            })}
           />
         ) : null}
+        <SettingsBanksRow />
+        <ReceivingAccountRow />
         <TravelSettingsRow />
       </SettingsSection>
 
+      <CaptureSettingsSection
+        onOpen={(source) => {
+          haptics.tick();
+          router.push({ pathname: '/capture-guide', params: { source } });
+        }}
+      />
+
+      <SettingsSection title={tr('Dữ liệu', 'Data')}>
+        <BackupRow />
+        <ImportSettingsRow />
+        <ExportRow />
+      </SettingsSection>
+
+      <SettingsSection title={tr('Quyền riêng tư', 'Privacy')}>
+        <SettingRow
+          first
+          icon="lock"
+          label={t('settings.privacy')}
+          value={aiMode === 'device'
+            ? t('settings.privacy.all')
+            : t('settings.privacy.mostly')}
+          onPress={() => router.push('/privacy')}
+        />
+        <SettingRow
+          icon="receipt_long"
+          label={t('catch.reading.title')}
+          value={
+            reading && reading.accuracy.total > 0
+              ? t('catch.reading.of', {
+                  right: reading.accuracy.right,
+                  total: reading.accuracy.total,
+                })
+              : t('catch.reading.none')
+          }
+          onPress={() => router.push('/read-on-phone')}
+        />
+      </SettingsSection>
+
+      <SettingsMaxCard onPress={openMax} />
+      <MaxCodesSection />
+
       <View style={{ gap: 8 }}>
-        <SettingsSection title={t('settings.yourData')}>
-          <ImportSettingsRow />
-          <BackupRow />
-          <AiSettingsRow />
-          <SettingRow
-            icon="receipt_long"
-            label={t('catch.reading.title')}
-            value={
-              reading && reading.accuracy.total > 0
-                ? t('catch.reading.of', {
-                    right: reading.accuracy.right,
-                    total: reading.accuracy.total,
-                  })
-                : t('catch.reading.none')
-            }
-            onPress={() => {
-              haptics.tick();
-              router.push('/read-on-phone');
-            }}
-          />
-          <SettingRow
-            icon="lock"
-            label={t('settings.privacy')}
-            value={aiMode === 'device' ? t('settings.privacy.all') : t('settings.privacy.mostly')}
-            onPress={() => {
-              haptics.tick();
-              router.push('/privacy');
-            }}
-          />
-          <ExportRow />
-        </SettingsSection>
         <PressScale
           accessibilityRole="button"
           accessibilityState={{ busy: deleting }}

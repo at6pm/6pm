@@ -6,8 +6,8 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import {
   keypadHolding,
+  localDateOf,
   likelyCategoriesAt,
-  pressKey,
   ruleCategoryFor,
   ruleIndex,
   toMinor,
@@ -19,12 +19,20 @@ import { useMoney, useMoneyActions, useMoneyStore } from '../data/money-provider
 import { useCompanionToast } from '../features/companion/use-companion-toast';
 import { useRunAction } from '../features/companion/use-run-action';
 import { jarChoiceOf } from '../features/close/jar-choice-of';
+import { WhenPicker } from '../features/details/when-picker';
 import { jarsToSpendFrom } from '../features/details/from-jar-row';
 import { Avatar } from '../features/owed/owed-parts';
 import { CategoryRow, TicketWorkStamp, WorkStamp } from '../features/quick-add/category-row';
 import { FaceSwap } from '../features/quick-add/face-swap';
 import { FaceSwitch, type QuickFace } from '../features/quick-add/face-switch';
 import { LixiMode, QuickModeSwitch, type QuickMode } from '../features/quick-add/lixi-mode';
+import {
+  calculate,
+  calculatorDigit,
+  resultKeys,
+  type Calculation,
+  type CalculatorKey,
+} from '../features/quick-add/calculator';
 import { QuickKeypad } from '../features/quick-add/quick-keypad';
 import { TicketWithPrint, useWaitingPhoto } from '../features/quick-add/quick-photo';
 import { QuickTicket } from '../features/quick-add/quick-ticket';
@@ -33,7 +41,6 @@ import { TicketFlip } from '../features/quick-add/ticket-flip';
 import { ticketStamp } from '../features/quick-add/ticket-stamp';
 import { useLixiEntry } from '../features/quick-add/use-lixi-entry';
 import { useMoneyInFace } from '../features/quick-add/use-money-in-face';
-import { useWalletOptions } from '../features/quick-add/use-wallet-options';
 import { CASH_WALLET } from '../features/quick-add/wallet-options';
 import { WhoFrom } from '../features/quick-add/who-from';
 import { QuickVoicePanel } from '../features/voice/quick-voice';
@@ -71,6 +78,7 @@ export default function QuickAdd() {
   const router = useRouter();
   const edge = useEdgeSheet();
   const params = useLocalSearchParams<{
+    day?: string;
     fromPot?: string;
     photoSource?: string;
     face?: string;
@@ -91,16 +99,66 @@ export default function QuickAdd() {
       ? keypadHolding(money.currency, held)
       : initialKeypad(trip, money.currency, dongQuote);
   });
+  const [calculation, setCalculation] = useState<Calculation | null>(null);
+  const [calcError, setCalcError] = useState(false);
+
+  const pressCalculator = (key: CalculatorKey) => {
+    setCalcError(false);
+    if (key === 'clear') {
+      setCalculation(null);
+      setKeys(k => ({ ...k, digits: '' }));
+      return;
+    }
+    if (key === '+' || key === '-' || key === '*' || key === '/') {
+      let left = Number(keys.digits || '0');
+      if (calculation && !calculation.fresh) {
+        left = calculate(calculation.left, left, calculation.operator);
+        const next = resultKeys(keys, left);
+        if (!next) {
+          setCalcError(true);
+          return;
+        }
+        setKeys(next);
+        left = Number(next.digits);
+      }
+      setCalculation({ left, operator: key, fresh: true });
+      return;
+    }
+    if (key === 'currency') {
+      setCalculation(null);
+      setKeys(k => calculatorDigit(k, key, false));
+      return;
+    }
+    setKeys(k => calculatorDigit(k, key, calculation?.fresh ?? false));
+    setCalculation(c => c ? { ...c, fresh: false } : null);
+  };
+
+  const finishCalculation = () => {
+    if (!calculation) return;
+    const value = calculate(
+      calculation.left,
+      Number(keys.digits || '0'),
+      calculation.operator,
+    );
+    const next = resultKeys(keys, value);
+    if (!next || calculation.fresh) {
+      setCalcError(true);
+      return;
+    }
+    setKeys(next);
+    setCalculation(null);
+    setCalcError(false);
+  };
+
   const [note, setNote] = useState('');
   const [sender, setSender] = useState('');
   const senderField = useRef<ComponentRef<typeof TextInput>>(null);
-  const [wallet, setWallet] = useState(CASH_WALLET);
+  const [wallet] = useState(CASH_WALLET);
   // Opened from a jar's "Spend from it", that jar is already picked.
   const [fromPot, setFromPot] = useState<string | null>(() =>
     params.fromPot && snap.pots.some((p) => p.id === params.fromPot) ? params.fromPot : null,
   );
   const jars = jarsToSpendFrom(snap.pots, snap.potSaved, fromPot);
-  const wallets = useWalletOptions();
   const saving = useRef(false);
   const { height: screen } = useWindowDimensions();
   const { top: safeTop, bottom: safeBottom } = useSafeAreaInsets();
@@ -153,16 +211,21 @@ export default function QuickAdd() {
   const category = snap.categories.find((c) => c.id === categoryId);
   const entry = useTravelEntry(keys);
   const { amount } = entry;
-  const stamp = ticketStamp(now, language);
-  const moneyIn = useMoneyInFace({ rules, sender, amount, wallet, pay: params.pay ?? null });
-  const walletLabel = wallets.find((w) => w.value === wallet)?.label ?? wallet;
-  const walletMenu = (label: string) => ({
-    label,
-    choices: wallets.map((w) => ({ key: w.value, label: w.label })),
-    selected: wallet,
-    onSelect: setWallet,
+  const [pickingDate, setPickingDate] = useState(false);
+  const [chosenAt, setChosenAt] = useState<Date | null>(() => {
+    if (!params.day || params.day === snap.today) return null;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(params.day)) return null;
+    const date = new Date(`${params.day}T12:00:00`);
+    if (!Number.isFinite(date.getTime())) return null;
+    if (localDateOf(date) !== params.day || params.day > snap.today) return null;
+    return date;
   });
 
+  const selectedAt = chosenAt ?? now;
+  const selectedDay = localDateOf(selectedAt);
+
+  const stamp = ticketStamp(selectedAt, language);
+  const moneyIn = useMoneyInFace({ rules, sender, amount, wallet, pay: params.pay ?? null, day: selectedDay, at: selectedAt });
   const fromJar = fromPot ? snap.pots.find((p) => p.id === fromPot) : undefined;
   const fromChoice = fromJar
     ? jarChoiceOf(
@@ -170,7 +233,7 @@ export default function QuickAdd() {
         {
           amount,
           categoryId,
-          day: snap.today,
+          day: selectedDay,
           status: 'kept',
           forWork: false,
           paysBill: null,
@@ -221,6 +284,8 @@ export default function QuickAdd() {
         voice.incoming
           ? {
               amount,
+              day: selectedDay,
+              at: selectedAt,
               categoryId: category.id,
               merchant: note.trim(),
               source: 'voice',
@@ -231,6 +296,8 @@ export default function QuickAdd() {
             }
           : {
               amount,
+              day: selectedDay,
+              at: selectedAt,
               categoryId: category.id,
               merchant: note.trim() || category.name,
               source: voice.said ? 'voice' : 'manual',
@@ -353,6 +420,7 @@ export default function QuickAdd() {
     <QuickTicket
       heading={t('quick.ticket', { no: String(snap.cycleSpends.length + 1).padStart(3, '0') })}
       stamp={stamp}
+      onStamp={() => setPickingDate(v => !v)}
       amount={amount}
       typed={voice.incoming ? { ...entry.typed, sign: '+' } : entry.typed}
       incoming={voice.incoming}
@@ -376,14 +444,15 @@ export default function QuickAdd() {
           glyph={23}
         />
       }
-      lineMenu={walletMenu(t('potsClose.quick.paidWith'))}
-      categoryLine={`${voice.incoming ? t('moneyIn.name') : (category?.name ?? '')} · ${walletLabel}`}
+      onPhoto={waitingPhoto.photos.length > 0}
+      categoryLine={`${voice.incoming ? t('moneyIn.name') : (category?.name ?? '')}`}
     />
   );
   const inTicket = (
     <QuickTicket
       heading={t('quick.in.ticket')}
       stamp={stamp}
+      onStamp={() => setPickingDate(v => !v)}
       amount={amount}
       typed={{ ...entry.typed, sign: '+' }}
       incoming
@@ -400,8 +469,7 @@ export default function QuickAdd() {
           <CategoryTile icon="payments" hue={moneyInInk.hue} size={42} radius={14} glyph={23} />
         )
       }
-      lineMenu={walletMenu(t('quick.in.into'))}
-      categoryLine={`${moneyIn.placeLine} · ${walletLabel}`}
+      categoryLine={`${moneyIn.placeLine}`}
       badge={
         moneyIn.stamped !== null ? (
           <TicketWorkStamp inked={moneyIn.stamped} onToggle={moneyIn.toggleStamp} />
@@ -482,6 +550,42 @@ export default function QuickAdd() {
                 <TicketFlip face={face} out={spendTicket} into={inTicket} />
               </Animated.View>
             </TicketWithPrint>
+            {pickingDate ? (
+              <View style={{
+                backgroundColor: palette.chipBg,
+                borderRadius: 18,
+                padding: 8,
+              }}>
+                <WhenPicker
+                  at={selectedAt}
+                  range={{
+                    from: selectedDay < snap.cycle.start
+                      ? selectedDay
+                      : snap.cycle.start,
+                    to: snap.today,
+                  }}
+                  today={snap.today}
+                  now={now}
+                  onChange={setChosenAt}
+                />
+                <PressScale
+                  onPress={() => setPickingDate(false)}
+                  style={{
+                    padding: 12,
+                    alignItems: 'center',
+                    backgroundColor: palette.btnBg,
+                    borderRadius: 12,
+                  }}
+                >
+                  <Text style={{
+                    ...body(15, 650),
+                    color: palette.btnFg,
+                  }}>
+                    {language === 'vi' ? 'Xong' : 'OK'}
+                  </Text>
+                </PressScale>
+              </View>
+            ) : null}
             <FaceSwap
               face={face}
               style={{ marginHorizontal: -16, marginTop: -6 }}
@@ -494,7 +598,6 @@ export default function QuickAdd() {
                   />
                   {voice.incoming ? null : (
                     <QuickTools
-                      onPhoto={waitingPhoto.pick}
                       splitting={splitting}
                       onSplit={setSplitting}
                       jars={jars}
@@ -523,7 +626,7 @@ export default function QuickAdd() {
             <QuickKeypad
               onKey={(key) => {
                 voice.forgetHeard();
-                setKeys((k) => pressKey(k, key));
+                pressCalculator(key);
               }}
               currency={entry.currencyKey}
               decimal={entry.decimal}
@@ -536,8 +639,17 @@ export default function QuickAdd() {
                   serious={snap.plan?.serious ?? false}
                 />
               }
+              pending={calculation !== null}
+              expression={calcError
+                ? (language === 'vi' ? 'Phép tính không hợp lệ' : 'Invalid calculation')
+                : calculation
+                  ? `${calculation.left} ${calculation.operator.replace('*', '×').replace('/', '÷')}`
+                  : ''}
               canKeep={amount > 0}
-              onKeep={() => void save()}
+              onKeep={() => {
+                if (calculation) finishCalculation();
+                else void save();
+              }}
               onMic={voice.tapMic}
               onVoiceMain={voice.tapMain}
               micOff={face === 'in'}

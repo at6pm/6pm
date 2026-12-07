@@ -9,6 +9,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import type { KeypadKey } from '@6pm/domain';
+import type { CalculatorKey } from './calculator';
 import { curves, quickAddInk } from '@6pm/theme';
 
 import { useI18n } from '../../i18n/i18n';
@@ -50,8 +51,12 @@ export function QuickKeypad({
   onMic,
   onVoiceMain,
   micOff = false,
+  pending = false,
+  expression = '',
 }: {
-  readonly onKey: (key: KeypadKey) => void;
+  readonly onKey: (key: CalculatorKey) => void;
+  readonly pending?: boolean;
+  readonly expression?: string;
   readonly currency?: KeypadCurrencyKey | undefined;
   readonly decimal?: string | undefined;
   readonly stage: VoiceStage;
@@ -87,6 +92,114 @@ export function QuickKeypad({
       style={cell}
     />
   );
+
+  const { t, language } = useI18n();
+
+  const operation = (name: CalculatorKey, label: string) => (
+    <PressScale
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={() => {
+        haptics.tick();
+        onKey(name);
+      }}
+      style={{
+        ...cell,
+        height: 48,
+        borderRadius: 15,
+        backgroundColor: palette.chipBg,
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <Text style={{ ...body(23, 600), color: palette.accent }}>
+        {label}
+      </Text>
+    </PressScale>
+  );
+
+  if (!open) {
+    return (
+      <View style={{ gap: GAP }}>
+        <View style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          minHeight: 24,
+        }}>
+          <Text style={{ color: palette.inkSoft, fontSize: 13 }}>
+            {expression}
+          </Text>
+          <View style={{ flexDirection: 'row', gap: 12 }}>
+            {currency ? (
+              <PressScale onPress={() => onKey('currency')}>
+                <Text style={{ color: palette.accent }}>
+                  {currency.label}
+                </Text>
+              </PressScale>
+            ) : null}
+            {micOff ? null : (
+              <PressScale
+                accessibilityRole="button"
+                accessibilityLabel={t('voice.tryAgain')}
+                onPress={onMic}
+              >
+                <Symbol name="mic" size={20} color={palette.inkSoft} />
+              </PressScale>
+            )}
+          </View>
+        </View>
+
+        <View style={{ flexDirection: 'row', gap: GAP }}>
+          {operation('clear', 'C')}
+          {operation('/', '÷')}
+          {operation('*', '×')}
+          {key('back')}
+        </View>
+        <View style={{ flexDirection: 'row', gap: GAP }}>
+          {key('7')}{key('8')}{key('9')}
+          {operation('-', '−')}
+        </View>
+        <View style={{ flexDirection: 'row', gap: GAP }}>
+          {key('4')}{key('5')}{key('6')}
+          {operation('+', '+')}
+        </View>
+
+        <View style={{ flexDirection: 'row', gap: GAP }}>
+          <View style={{ flex: 3, gap: GAP }}>
+            <View style={{ flexDirection: 'row', gap: GAP }}>
+              {key('1')}{key('2')}{key('3')}
+            </View>
+            <View style={{ flexDirection: 'row', gap: GAP }}>
+              <KeypadKeyCell
+                keyName="0"
+                onPress={onKey}
+                style={twoCells}
+              />
+              {key(decimal !== undefined || currency?.decimal ? '.' : '000')}
+            </View>
+          </View>
+          <PressScale
+            accessibilityRole="button"
+            disabled={!canKeep && !pending}
+            onPress={onKeep}
+            style={{
+              flex: 1,
+              backgroundColor: palette.btnBg,
+              borderRadius: 15,
+              alignItems: 'center',
+              justifyContent: 'center',
+              opacity: canKeep || pending ? 1 : 0.35,
+            }}
+          >
+            <Text style={{ ...body(17, 650), color: palette.btnFg }}>
+              {pending ? '=' : language === 'vi' ? 'Xong' : t('quick.keep')}
+            </Text>
+          </PressScale>
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={{ gap: GAP }}>

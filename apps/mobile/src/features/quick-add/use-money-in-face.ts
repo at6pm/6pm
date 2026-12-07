@@ -46,6 +46,8 @@ export function useMoneyInFace({
   amount,
   wallet,
   pay = null,
+  day,
+  at,
 }: {
   readonly rules: readonly MerchantRuleRow[];
   readonly sender: string;
@@ -54,6 +56,8 @@ export function useMoneyInFace({
   readonly wallet: string;
   /** The income the close was told this is the pay of ("It landed"). */
   readonly pay?: string | null;
+  readonly day?: MoneySnapshot['today'];
+  readonly at?: Date;
 }) {
   const snap = useMoney();
   const store = useMoneyStore();
@@ -87,7 +91,7 @@ export function useMoneyInFace({
   const known = key === '' ? null : (senders.find((s) => s.merchantKey === key) ?? null);
   // A landing, for someone whose money only lands, is decided there too (`incomeMatchOf`).
   const place = typedMoneyIn(
-    { day: snap.today, amount },
+    { day: day ?? snap.today, amount },
     {
       remembered: known?.place ?? null,
       incomes: plan?.incomes,
@@ -140,6 +144,8 @@ export function useMoneyInFace({
       categoryId,
       merchant: sender.trim(),
       source: 'manual',
+      day: day ?? snap.today,
+      ...(at !== undefined ? { at } : {}),
       status: takings ? 'kept' : 'caught',
       wallet: entry.wallet,
       foreignAmount: entry.foreignAmount,

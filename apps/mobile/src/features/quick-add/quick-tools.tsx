@@ -16,13 +16,11 @@ import { haptics } from '../../ui/haptics';
 import { Symbol } from '../../ui/icons/symbol';
 import type { SymbolName } from '../../ui/icons/symbols.generated';
 import { easeOut } from '../../ui/motion/curves';
-import { ActionMenu } from '../../ui/primitives/action-menu';
 import { ChoiceMenu } from '../../ui/primitives/choice-menu';
 import { PressScale } from '../../ui/primitives/press-scale';
 import { useTheme } from '../../ui/theme/theme';
 import { body } from '../../ui/type/fonts';
 import { MiniJar } from '../details/from-jar-row';
-import { photoActions } from '../details/photo-sources';
 import { JarGlyph } from '../pots/jar-outline';
 import { jarName } from '../pots/jar-name';
 import { firstJarFor } from './wallet-row';
@@ -37,7 +35,6 @@ const NOT_FROM_A_JAR = 'not-from-a-jar';
  * kept) and the jar it comes from (named, with what it holds, once picked).
  */
 export function QuickTools({
-  onPhoto,
   splitting,
   onSplit,
   jars,
@@ -46,7 +43,6 @@ export function QuickTools({
   onFromPot,
   amount,
 }: {
-  readonly onPhoto: (key: string) => void;
   readonly splitting: boolean;
   readonly onSplit: (on: boolean) => void;
   readonly jars: readonly PotRow[];
@@ -62,13 +58,7 @@ export function QuickTools({
   const jar = fromPot === null ? undefined : jars.find((j) => j.id === fromPot);
   return (
     <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-      <ActionMenu
-        actions={photoActions({ camera: t('photo.take'), photos: t('photo.choose') })}
-        onAction={onPhoto}
-        label={t('photo.add')}
-      >
-        <Pill icon="photo_camera" iconSize={18} label={t('quick.tool.photo')} lit={false} />
-      </ActionMenu>
+
       <PressScale
         accessibilityRole="switch"
         accessibilityLabel={t('owed.quick.split')}

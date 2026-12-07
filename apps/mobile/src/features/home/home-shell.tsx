@@ -1,7 +1,6 @@
 import { useRouter } from 'expo-router';
 import { memo, startTransition, useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import { GestureDetector } from 'react-native-gesture-handler';
 import type Animated from 'react-native-reanimated';
 import { scrollTo, useAnimatedRef, useDerivedValue } from 'react-native-reanimated';
 import { scheduleOnUI } from 'react-native-worklets';
@@ -100,7 +99,7 @@ function Shell({ day, initialTab }: { readonly day: DailyNumber; readonly initia
     [build],
   );
 
-  const { tabIndex, position, pan, goTo } = useHomePager({
+  const { tabIndex, position, goTo } = useHomePager({
     startIndex,
     refs,
     mounted,
@@ -160,7 +159,6 @@ function Shell({ day, initialTab }: { readonly day: DailyNumber; readonly initia
                   active={homeVisible}
                   header={skyHeader}
                 />
-                <GestureDetector gesture={pan}>
                   <View
                     style={[
                       StyleSheet.absoluteFill,
@@ -204,7 +202,6 @@ function Shell({ day, initialTab }: { readonly day: DailyNumber; readonly initia
                       {mounted[2] ? <Diary scrollRef={diaryRef} /> : null}
                     </HomePage>
                   </View>
-                </GestureDetector>
                 {spread ? (
                   <View
                     style={{
@@ -245,7 +242,6 @@ function Shell({ day, initialTab }: { readonly day: DailyNumber; readonly initia
                   tab={tab}
                   day={day}
                   onPressTop={scrollTop}
-                  onQuickAdd={openQuickAdd}
                 />
                 {rail > 0 ? (
                   <SideRail
