@@ -1,11 +1,12 @@
+
 import { categoryTile, mixHex, oklchSrgbHex } from '@6pm/theme';
 
 import { parseColor } from '../../ui/sky/css-values';
 
 /**
- * Onboarding's own sky and inks, exactly as the onboarding prototype computes them: its sky runs
- * from a pale morning to dusk across the steps (`t` = step ÷ the last step), and the screen turns
- * dark once `t` passes 0.7. These are not a look: onboarding happens before a look is chosen.
+ * SpendMate onboarding sky.
+ * Five steps: welcome, income, fixed bills, theme and companion.
+ * Keep the original morning colours for income and fixed bills.
  */
 const SKY_STOPS: readonly (readonly [number, string, string, string])[] = [
   [0, '#9fb3d4', '#d9dce8', '#f3dccb'],
@@ -15,18 +16,31 @@ const SKY_STOPS: readonly (readonly [number, string, string, string])[] = [
   [1, '#2f2a5e', '#b7577a', '#ee8f55'],
 ];
 
-/** The same stops as Skia colours (0–1 channels), for the UI-thread tween between steps. */
 const SKY_RGBA: readonly (readonly number[][])[] = SKY_STOPS.map(([, ...colours]) =>
   colours.map((c) => [...(parseColor(c) ?? [0, 0, 0, 1])]),
 );
+
 const SKY_AT: readonly number[] = SKY_STOPS.map(([at]) => at);
 
-export const STEP_COUNT = 10;
-/** The first step the sun is up on: the welcome and the privacy promise have none. */
-export const SUNRISE_STEP = 2;
+export const STEP_COUNT = 5;
+
+export const SUNRISE_STEP = 1;
+
+/**
+ * Preserve the original sky colours for welcome, income and bills,
+ * then move through sunset for theme and companion selection.
+ */
+const STEP_SKY_PROGRESS: readonly number[] = [
+  0,
+  2 / 9,
+  3 / 9,
+  0.72,
+  1,
+];
 
 export function stepProgress(step: number): number {
-  return step / (STEP_COUNT - 1);
+  const index = Math.max(0, Math.min(STEP_COUNT - 1, Math.round(step)));
+  return STEP_SKY_PROGRESS[index] ?? 0;
 }
 
 function segment(t: number): { i: number; u: number } {
@@ -38,7 +52,7 @@ function segment(t: number): { i: number; u: number } {
   return { i, u: Math.max(0, Math.min(1, (t - a) / (b - a))) };
 }
 
-/** The sky's three gradient colours (top, 55%, bottom) at progress `t`, as hex. */
+/** The sky's three gradient colours (top, 55%, bottom) at progress t. */
 export function skyAt(t: number): [string, string, string] {
   const { i, u } = segment(t);
   const a = SKY_STOPS[i] ?? SKY_STOPS[0];
@@ -47,7 +61,7 @@ export function skyAt(t: number): [string, string, string] {
   return [mixHex(a[1], b[1], u), mixHex(a[2], b[2], u), mixHex(a[3], b[3], u)];
 }
 
-/** The same colours as Skia colours, for a worklet following an animated `t`. */
+/** The same colours as Skia colours, for an animated sky. */
 export function skyRgbaAt(t: number): number[][] {
   'worklet';
   const { i, u } = segment(t);
@@ -63,13 +77,10 @@ export function skyRgbaAt(t: number): number[][] {
 }
 
 const GREEN = oklchSrgbHex(0.76, 0.13, 150);
-/** "How does money reach you?": a day money lands, drawn as a bar on a card's month. */
 const MONEY_BAR = oklchSrgbHex(0.58, 0.14, 150);
 
-/** `#rrggbb` at an alpha, for the prototype's `oklch(… / a)` tints. */
 function withAlpha(hex: string, alpha: number): string {
   const n = parseInt(hex.slice(1), 16);
-  // Rounded: a tiny alpha would otherwise print in exponent form, which is not a CSS colour.
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${Math.round(alpha * 1000) / 1000})`;
 }
 
@@ -78,6 +89,7 @@ export function onboardingPalette(step: number) {
   const t = stepProgress(step);
   const sky = skyAt(t);
   const dark = t > 0.7;
+
   return {
     t,
     dark,
@@ -88,13 +100,10 @@ export function onboardingPalette(step: number) {
     btnFg: dark ? '#26182f' : '#fbf4ec',
     cell: dark ? mixHex(sky[2], '#2b2138', 0.8) : '#fffdf9',
     chipBg: dark ? 'rgba(255,255,255,.09)' : 'rgba(70,45,30,.06)',
-    /** The catch rail's segment that is on. */
     segOn: dark ? 'rgba(255,255,255,.16)' : '#ffffff',
     segShadow: '0 1px 3px rgba(0,0,0,.12)',
-    /** A gesture hint pill at rest; lit, it takes the button's inks. */
     hintBg: dark ? 'rgba(255,255,255,.08)' : 'rgba(27,30,46,.06)',
     hintInk: dark ? 'rgba(251,244,236,.6)' : 'rgba(27,30,46,.55)',
-    /** The gesture guide's ghost finger. */
     finger: 'rgba(255,255,255,.62)',
     fingerRing: 'rgba(27,30,46,.28)',
     fingerShadow: '0 6px 18px rgba(27,30,46,.18)',
@@ -107,24 +116,17 @@ export function onboardingPalette(step: number) {
     green: GREEN,
     greenSoft: withAlpha(GREEN, 0.18),
     okInk: dark ? oklchSrgbHex(0.86, 0.1, 150) : oklchSrgbHex(0.42, 0.1, 150),
-    /** The warm accent: picked bank tiles, the last step's button. */
     accent: '#f6a46a',
-    /** The accent at zero alpha, so a border fades in without passing through grey. */
     accentClear: 'rgba(246,164,106,0)',
     onAccent: '#2a1424',
     accentShadow: '0 12px 30px rgba(240,130,80,.4), inset 0 1px 0 rgba(255,255,255,.5)',
     bills: dark ? '#b7a5d8' : '#6d5a8f',
-    /** The check badge on the end-of-bills card. */
     doneBadge: GREEN,
     doneBadgeInk: '#173322',
-    /** A day money lands on a "How does money reach you?" card, and a day it does not. */
     moneyBar: dark ? GREEN : MONEY_BAR,
     moneyDot: dark ? 'rgba(251,244,236,.2)' : 'rgba(27,30,46,.18)',
-    /** An answer card's check while it is not picked. */
     ring: dark ? 'rgba(251,244,236,.3)' : 'rgba(27,30,46,.2)',
-    /** The empty slip of money that has not landed yet: its dashed box and its rules. */
     slipDash: dark ? 'rgba(251,244,236,.3)' : 'rgba(27,30,46,.28)',
-    /** Text on the leaving overlay and on monogram tiles. */
     light: '#fbf4ec',
     white: '#ffffff',
   };
@@ -132,7 +134,6 @@ export function onboardingPalette(step: number) {
 
 export type OnboardingPalette = ReturnType<typeof onboardingPalette>;
 
-/** The money keypad's sheet in onboarding's inks: the card's colour, its ink and chips. */
 export function keypadInksOf(pal: OnboardingPalette) {
   return {
     sheet: pal.cell,
@@ -143,7 +144,6 @@ export function keypadInksOf(pal: OnboardingPalette) {
   };
 }
 
-/** The tile behind an icon: two tints of a hue at 155° with the glyph in its deep tint. */
 export function tileOf(hue: number): { background: string; glyph: string } {
   const tile = categoryTile(hue);
   return {
@@ -152,15 +152,26 @@ export function tileOf(hue: number): { background: string; glyph: string } {
   };
 }
 
-/** The sun's two moods: a pale morning disc, and a warm one from 60% of the way to dusk. */
 export const SUN = {
-  cool: { core: '#fffaf0', rim: '#fff0cc', glow: 'rgba(255,246,220,.55)', blur: 100, spread: 40 },
-  warm: { core: '#ffe2b0', rim: '#ffb26e', glow: 'rgba(255,160,100,.4)', blur: 140, spread: 70 },
+  cool: {
+    core: '#fffaf0',
+    rim: '#fff0cc',
+    glow: 'rgba(255,246,220,.55)',
+    blur: 100,
+    spread: 40,
+  },
+  warm: {
+    core: '#ffe2b0',
+    rim: '#ffb26e',
+    glow: 'rgba(255,160,100,.4)',
+    blur: 140,
+    spread: 70,
+  },
 } as const;
 
 /**
- * The capture demos are small pictures of other screens (a camera, a share sheet, a mail list,
- * the Lock Screen), so they keep their own fixed colours at every step.
+ * Preserve the original capture demo colours.
+ * These components may still be used outside onboarding.
  */
 export const DEMO = {
   scanBg: '#16131d',
@@ -194,7 +205,6 @@ export const DEMO = {
   walletCardShadow: '0 10px 24px rgba(0,0,0,.45)',
   bannerBg: 'rgba(246,242,248,.95)',
   bannerShadow: '0 6px 18px rgba(0,0,0,.3)',
-  /** The bank's own notification icon in the alerts picture: a bank's blue, its initials in white. */
   alertBank: '#1d3f94',
   alertBankInk: '#ffffff',
   voiceBg: '#efe8f1',
@@ -208,16 +218,12 @@ export const HORIZON = [
   { inset: '38%', top: 54, color: 'rgba(255,226,200,.4)' },
 ] as const;
 
-/**
- * The privacy promise's art: its two horizon lines, the glass bubble the companion sits in, and
- * the small inks of its card. The step always sits in the morning sky, so none of it turns dark.
- */
+/** Preserve the privacy artwork for reuse outside onboarding. */
 export const PRIVACY = {
   lines: [
     { inset: '12%', top: 96, color: 'rgba(255,226,200,.75)' },
     { inset: '26%', top: 112, color: 'rgba(255,226,200,.6)' },
   ],
-  /** `radial-gradient(circle at 34% 26%, …)` stops and where they sit. */
   domeStops: [
     'rgba(255,255,255,.78)',
     'rgba(255,255,255,.34)',
@@ -226,13 +232,10 @@ export const PRIVACY = {
   ],
   domeStopAt: [0, 0.34, 0.62, 1],
   domeShadow: '0 18px 44px rgba(60,60,120,.14)',
-  /** The inner rim, and how much brighter it gets as a tile arrives (.75 → .95). */
   rim: 'rgba(255,255,255,.75)',
   rimLit: 'rgba(255,255,255,.8)',
-  /** The inner glow at the bubble's foot (.4 → .5). */
   glow: 'rgba(255,255,255,.4)',
   glowLit: 'rgba(255,255,255,.17)',
-  /** The warm ring that spreads 7 pt out of the rim as a tile arrives. */
   halo: 'rgba(255,236,210,.45)',
   specular: 'rgba(255,255,255,.7)',
   lockShadow: '0 6px 14px rgba(40,90,60,.22)',
@@ -243,7 +246,6 @@ export const PRIVACY = {
   rule: 'rgba(27,30,46,.07)',
 } as const;
 
-/** The leaving overlay: the sky's top to bottom colour at that step. */
 export function leaveGradient(step: number): string {
   const [top, , bottom] = skyAt(stepProgress(step));
   return `linear-gradient(180deg, ${top}, ${bottom})`;
