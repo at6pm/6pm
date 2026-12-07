@@ -1,4 +1,4 @@
-name: Build 6PM IPA
+name: Build Ví Nhỏ IPA
 
 on:
   workflow_dispatch:
