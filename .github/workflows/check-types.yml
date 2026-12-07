@@ -1,4 +1,3 @@
-
 name: Check SpendMate TypeScript
 
 on:
@@ -12,6 +11,7 @@ on:
       - 'apps/mobile/app.config.ts'
       - 'apps/mobile/package.json'
       - 'packages/**'
+      - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
 
@@ -24,13 +24,14 @@ concurrency:
 
 jobs:
   typecheck:
-    name: TypeScript Check
+    name: SpendMate Code and Unit Tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
     env:
       CI: true
       APP_VARIANT: e2e-test
+      TZ: Asia/Ho_Chi_Minh
 
     steps:
       - name: Checkout source
@@ -52,3 +53,9 @@ jobs:
 
       - name: Check TypeScript
         run: pnpm -r run typecheck
+
+      - name: Test domain logic
+        run: pnpm test
+
+      - name: Test mobile application
+        run: pnpm --filter @6pm/mobile test --runInBand
