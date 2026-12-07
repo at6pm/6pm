@@ -2,7 +2,6 @@ import * as Application from 'expo-application';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { oklchSrgbHex } from '@6pm/theme';
 
@@ -28,7 +27,6 @@ import { MaxCodesSection } from '../features/purchases/max-codes/max-codes-secti
 import { usePurchases } from '../features/purchases/purchases-provider';
 import { useCompanionSettingsStore } from '../features/companion/companion-settings-provider';
 import { useLookSettingsStore } from '../features/looks/look-settings-provider';
-import { CloseTimePicker } from '../features/settings/close-time-picker';
 import { CompanionCard } from '../features/settings/companion-card';
 import { SettingsLookCard } from '../features/settings/settings-look-card';
 import { SettingsMaxCard } from '../features/settings/settings-max-card';
@@ -36,7 +34,6 @@ import { useMonthReading } from '../features/settings/read-on-phone';
 import { SettingRow, SettingsSection } from '../features/settings/setting-rows';
 import { SettingsBanksRow } from '../features/settings/settings-banks-row';
 import { ReceivingAccountRow } from '../features/owed/receiving-account-row';
-import { useCloseTimeDraft } from '../features/settings/use-close-time-draft';
 import { nativeReach } from '../features/surfaces/native-reach';
 import { TravelSettingsRow } from '../features/travel/travel-row';
 import { useI18n } from '../i18n/i18n';
@@ -67,12 +64,10 @@ export default function Settings() {
   const plan = snap.plan ?? DEFAULT_PLAN;
   const [armed, setArmed] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  const [pickingClose, setPickingClose] = useState(false);
   const reminders = useReminderPermission();
   const reading = useMonthReading();
   const aiMode = useAiMode();
   // The wheels move the time at once; the plan (and the reminder that follows it) is saved when they rest.
-  const close = useCloseTimeDraft(plan.closeAt, (closeAt) => void actions.updatePlan({ closeAt }));
   const disarm = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(disarm.current), []);
 
@@ -85,7 +80,6 @@ export default function Settings() {
       return;
     }
     clearTimeout(disarm.current);
-    close.discard();
     setArmed(false);
     setDeleting(true);
     // The server copy goes first, while the key that names it is still on the phone.
@@ -148,20 +142,6 @@ export default function Settings() {
         />
         <SettingsBanksRow />
         <ReceivingAccountRow />
-        <SettingRow
-          icon="schedule"
-          label={t('settings.closeTime')}
-          value={close.value}
-          onPress={() => {
-            haptics.tick();
-            setPickingClose((open) => !open);
-          }}
-        />
-        {pickingClose ? (
-          <Animated.View entering={FadeIn.duration(250)} exiting={FadeOut.duration(150)}>
-            <CloseTimePicker closeAt={close.value} onChange={close.set} />
-          </Animated.View>
-        ) : null}
         <SettingRow
           icon={
             reminders === null || reminders === 'granted' ? 'notifications' : 'notifications_off'
@@ -276,7 +256,7 @@ export default function Settings() {
       </View>
 
       <View style={{ alignItems: 'center', gap: 4, paddingTop: 4, paddingHorizontal: 20 }}>
-        <Text style={{ ...display(18, 500), color: palette.ink }}>6pm</Text>
+        <Text style={{ ...display(18, 500), color: palette.ink }}>SpendMate</Text>
         <Text style={{ ...body(13), color: palette.inkSoft }}>
           {t('settings.version', {
             version: `${Application.nativeApplicationVersion ?? ''} (${Application.nativeBuildVersion ?? ''})`,

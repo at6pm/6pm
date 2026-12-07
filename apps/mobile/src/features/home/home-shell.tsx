@@ -9,7 +9,6 @@ import { scheduleOnUI } from 'react-native-worklets';
 import type { DailyNumber } from '@6pm/domain';
 
 import { useMoney } from '../../data/money-provider';
-import { useI18n } from '../../i18n/i18n';
 import { haptics } from '../../ui/haptics';
 import { useDesignInsets } from '../../ui/layout/design-insets';
 import { Sky } from '../../ui/sky/sky';
@@ -27,7 +26,6 @@ import { HomeScrollProvider, useHomeScroll } from './home-scroll';
 import { HOME_TABS, type HomeTab } from './home-tabs';
 import { HomeTopNav } from './home-top-nav';
 import { useHomeVisible } from './home-visible';
-import { ScanFab } from './scan-fab';
 import { SideRail } from './side-rail';
 import { OpenAskProvider, OpenSpendProvider, SpreadPane } from '../duo/spread-pane';
 import { AskPreview } from '../duo/ask-preview';
@@ -58,7 +56,6 @@ function Shell({ day, initialTab }: { readonly day: DailyNumber; readonly initia
   const router = useRouter();
   const { palette, look, serious } = useTheme();
   const { hour } = useClock();
-  const { t } = useI18n();
   const { bottom, rail, insets } = useDesignInsets();
   // On the iPhone Duo the pages stop at the side rail; the sky still runs under it. A folding
   // phone opened into two pages gives them the left one and the month fills the right one.
@@ -268,12 +265,7 @@ function Shell({ day, initialTab }: { readonly day: DailyNumber; readonly initia
                   >
                     <TabBarRow>
                       <TabBar active={tab} onSelect={goToTab} onReselect={scrollTop} />
-                      <ScanFab
-                        label={t('home.scan')}
-                        hint={t('home.scanHint')}
-                        onScan={openScan}
-                        onQuickAdd={openQuickAdd}
-                      />
+
                     </TabBarRow>
                   </View>
                 )}

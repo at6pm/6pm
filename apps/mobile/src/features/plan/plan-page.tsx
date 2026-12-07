@@ -1,3 +1,4 @@
+import { SpendingReport } from './spending-report';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
@@ -68,6 +69,7 @@ export function PlanPage({ scrollRef, active = true }: PlanPageProps) {
         gap: 14,
       }}
     >
+      <SpendingReport />
       {snap.plan === null ? null : income ? (
         // Paid by the week or the fortnight, or as money lands: Plan is drawn by the pay.
         <IncomePlanContent snap={snap} view={income} y={y} active={active} />

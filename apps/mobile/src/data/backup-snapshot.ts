@@ -16,10 +16,12 @@ import { isLanguage } from '@6pm/i18n';
 import { openMoneyTables } from './money-tables';
 import { planSettingsSchema } from './plan-settings';
 import type { PhotoFiles } from './spend-photos';
+import { readSpendPhotos } from './spend-photo-list';
 import type { SqlDatabase } from './table';
 
 /** Children before parents, so the foreign keys never see an orphan while a restore clears. */
 const CLEARED_IN_ORDER = [
+  'spend_photos',
   'spend_sightings',
   'pot_moves',
   'owed',
@@ -165,13 +167,27 @@ async function photosOf(
   spends: readonly SpendRow[],
   rest: BackupSnapshot,
 ): Promise<BackupPhoto[]> {
+  const seen = new Set<string>();
   const candidates = spends
-    .filter((s) => s.photo != null && s.status !== 'deleted')
+    .filter((s) => s.status !== 'deleted')
     .sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0))
     .flatMap((s) => {
-      const name = s.photo ?? '';
-      const jpegBytes = files.size(name);
-      return jpegBytes === null || jpegBytes === 0 ? [] : [{ name, jpegBytes }];
+      const names = [...new Set([
+        ...(s.photo ? [s.photo] : []),
+        ...(rest.spendPhotos ?? [])
+          .filter((p) => p.spendId === s.id)
+          .sort((a, b) => a.sort - b.sort)
+          .map((p) => p.name),
+      ])];
+
+      return names.flatMap((name) => {
+        if (seen.has(name)) return [];
+        seen.add(name);
+        const jpegBytes = files.size(name);
+        return jpegBytes === null || jpegBytes === 0
+          ? []
+          : [{ name, jpegBytes }];
+      });
     });
   if (candidates.length === 0) return [];
   const carried = photosThatFit(candidates, utf8Length(JSON.stringify(rest)));
@@ -250,7 +266,29 @@ export async function buildSnapshot(
     closedDays,
   };
   if (!files) return snapshot;
-  return { ...snapshot, photos: await photosOf(files, spends, snapshot) };
+
+  const spendPhotos: NonNullable<BackupSnapshot['spendPhotos']> = [];
+
+  for (const spend of spends) {
+    if (spend.status === 'deleted') continue;
+    const names = await readSpendPhotos(db, spend.id);
+
+    for (const [sort, name] of names.entries()) {
+      spendPhotos.push({ spendId: spend.id, name, sort });
+    }
+  }
+
+  const rest = { ...snapshot, spendPhotos };
+  const photos = await photosOf(files, spends, rest);
+  const carried = new Set(photos.map((photo) => photo.name));
+
+  const links = spendPhotos.filter((photo) => carried.has(photo.name));
+
+  return {
+    ...snapshot,
+    spendPhotos: links,
+    photos,
+  };
 }
 
 /** The number "N items" counts, read from a phone's own database. */
@@ -317,9 +355,19 @@ export async function restoreSnapshot(
 ): Promise<void> {
   checkSettings(snapshot.settings);
   const tables = openMoneyTables(db);
-  const wanted = new Set(
-    snapshot.spends.flatMap((s) => (s.photo != null && s.status !== 'deleted' ? [s.photo] : [])),
-  );
+  const namesOf = (row: SpendRow): string[] => {
+    if (row.status === 'deleted') return [];
+
+    return [...new Set([
+      ...(row.photo ? [row.photo] : []),
+      ...(snapshot.spendPhotos ?? [])
+        .filter((photo) => photo.spendId === row.id)
+        .sort((a, b) => a.sort - b.sort)
+        .map((photo) => photo.name),
+    ])];
+  };
+
+  const wanted = new Set(snapshot.spends.flatMap(namesOf));
   const carried = new Set<string>();
   if (files) {
     for (const photo of snapshot.photos ?? []) {
@@ -328,8 +376,8 @@ export async function restoreSnapshot(
       carried.add(photo.name);
     }
   }
-  const photoOf = (row: SpendRow) =>
-    row.photo != null && carried.has(row.photo) ? row.photo : null;
+  const restoredNames = (row: SpendRow) =>
+    namesOf(row).filter((name) => carried.has(name));
   await db.withTransactionAsync(async () => {
     for (const table of CLEARED_IN_ORDER) await db.runAsync(`DELETE FROM ${table}`, []);
     if (snapshot.togetherMoves !== undefined) await db.runAsync('DELETE FROM together_moves', []);
@@ -344,7 +392,21 @@ export async function restoreSnapshot(
       }
     }
     for (const row of snapshot.categories) await tables.categories.put(row);
-    for (const row of snapshot.spends) await tables.spends.put({ ...row, photo: photoOf(row) });
+    for (const row of snapshot.spends) {
+      const names = restoredNames(row);
+
+      await tables.spends.put({
+        ...row,
+        photo: names[0] ?? null,
+      });
+
+      for (const [sort, name] of names.entries()) {
+        await db.runAsync(
+          'INSERT INTO spend_photos (spend_id, name, sort) VALUES (?, ?, ?)',
+          [row.id, name, sort],
+        );
+      }
+    }
     for (const row of snapshot.spendSightings) {
       await db.runAsync(INSERT_SIGHTING, columnsOfSighting(row));
     }

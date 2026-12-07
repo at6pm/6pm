@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Alert, Pressable, Text, View } from 'react-native';
 import Animated, {
   ReduceMotion,
   useAnimatedStyle,
@@ -28,17 +28,13 @@ import { spreadYesterdayOf, todayView } from './today-view';
 import { useSpendLabels } from './use-spend-rows';
 import { useOpenAsk, useOpenSpend } from '../duo/spread-pane';
 import { useTryingOn } from '../looks/look-settings-provider';
-import { JarShelf } from '../pots/shelf';
-import { YearOnToday } from '../sharing/year-on-today';
 import { OwedRow } from '../owed/owed-row';
-import { NewYearOfferCard } from '../pots/new-year-offer-card';
 import { useNewYear } from '../pots/use-new-year';
 import { HoaMai } from './hoa-mai';
 import { AskReachCard, useAskReach } from './ask-reach-card';
 import { useIncomeToday } from './income-today';
 import { workTodayOf } from '../work/work-today';
 import { requestWorkDiary } from '../work/work-diary-request';
-import { GOT_PAID, MoneyCameInCard } from './money-came-in-card';
 import { useFirstCatchRating } from '../rating/use-first-catch-rating';
 
 export function TodayPage({
@@ -202,7 +198,33 @@ export function TodayPage({
                   key={item.label}
                   accessibilityRole="button"
                   accessibilityLabel={item.label}
-                  onPress={() => router.push(item.route)}
+                  onPress={() => {
+      if (item.icon !== 'camera') {
+        router.push(item.route);
+        return;
+      }
+      Alert.alert('Chụp ảnh', 'Chọn cách thêm giao dịch', [
+        {
+          text: 'Chụp ảnh khoản chi',
+          onPress: () => router.push({
+            pathname: '/quick-add',
+            params: { face: 'out', photoSource: 'camera' },
+          }),
+        },
+        {
+          text: 'Quét VietQR',
+          onPress: () => router.push('/scan'),
+        },
+        {
+          text: 'Chọn ảnh từ thư viện',
+          onPress: () => router.push({
+            pathname: '/quick-add',
+            params: { face: 'out', photoSource: 'photos' },
+          }),
+        },
+        { text: 'Hủy', style: 'cancel' },
+      ]);
+    }}
                   style={({ pressed }) => ({
                     flex: 1,
                     minHeight: 80,
@@ -283,26 +305,13 @@ export function TodayPage({
               ))}
             </View>
 
-            {income.gotPaid ? (
-              <MoneyCameInCard
-                bg={palette.cell}
-                ink={palette.ink}
-                inkSoft={palette.inkSoft}
-                shadow={palette.cardShadow}
-                onGotPaid={() => router.push(GOT_PAID)}
-              />
-            ) : null}
-
             <AlertsPausedCard />
             <FirstCatchCard />
-            <NewYearOfferCard />
-            <YearOnToday />
 
             {ask.shown ? (
               <AskReachCard onPutAway={ask.putAway} />
             ) : null}
 
-            <JarShelf />
             <OwedRow />
 
             <TodayList

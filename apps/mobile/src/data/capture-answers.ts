@@ -25,6 +25,7 @@ import {
   type StoredSighting,
 } from './capture-sightings';
 import type { MoneyStore } from './money-store';
+import { readSpendPhotos, writeSpendPhotos } from './spend-photo-list';
 
 /**
  * What the person answers about how a payment was caught: "Same as your 50k at 10:30?" on a
@@ -44,6 +45,8 @@ export interface Joined {
   readonly typed: SpendRow;
   readonly caught: SpendRow;
   readonly moved: readonly Moved[];
+  readonly typedPhotos: readonly string[];
+  readonly caughtPhotos: readonly string[];
 }
 
 /** A sighting split off a merged row: the row as it was, and the row the sighting now holds. */
@@ -56,6 +59,8 @@ export interface Split {
   readonly moved: Moved;
   readonly key: string;
   readonly staying: readonly string[];
+  readonly rowPhotos: readonly string[];
+  readonly otherPhotos: readonly string[];
 }
 
 /** One witness of a row, for Details: who spoke, how, and when. */
@@ -139,7 +144,11 @@ export function captureAnswers({ store, inTurn, current, replaceSpend }: AnswerD
   const join = (caughtId: string, typedId: string): Promise<Joined | null> =>
     inTurn(async () => {
       const [caught, typed] = [await current(caughtId), await current(typedId)];
-      if (!live(caught) || !live(typed)) return null;
+      if (!live(caught) || !live(typed) || caught.id === typed.id) return null;
+
+      const typedPhotos = await readSpendPhotos(db, typed.id);
+      const caughtPhotos = await readSpendPhotos(db, caught.id);
+      const joinedPhotos = [...new Set([...typedPhotos, ...caughtPhotos])];
       await ensureOwn(db, caught);
       await ensureOwn(db, typed);
       const arriving = await storedSightings(db, [caught.id]);
@@ -153,6 +162,7 @@ export function captureAnswers({ store, inTurn, current, replaceSpend }: AnswerD
       }
       next = {
         ...next,
+        photo: joinedPhotos[0] ?? null,
         note: typed.note ?? caught.note,
         memo: typed.memo ?? caught.memo ?? null,
         wallet: typed.wallet ?? caught.wallet,
@@ -162,17 +172,20 @@ export function captureAnswers({ store, inTurn, current, replaceSpend }: AnswerD
         ...caught,
         status: 'deleted',
         previousStatus: caught.status,
+        photo: null,
         updatedAt: next.updatedAt,
       };
       const moved = arriving.map((s) => ({ source: s.source, seenAt: s.seen_at }));
       await db.withTransactionAsync(async () => {
         for (const s of moved) await move(s, caught.id, typed.id);
+        await writeSpendPhotos(db, typed.id, joinedPhotos);
+        await writeSpendPhotos(db, caught.id, []);
         await tables.spends.put(next);
         await tables.spends.put(gone);
       });
       replaceSpend(next);
       replaceSpend(gone);
-      return { typed, caught, moved };
+      return { typed, caught, moved, typedPhotos, caughtPhotos };
     });
 
   /** The undo of a join: the caught row back as it was, with its sightings, the typed one too. */
@@ -183,6 +196,8 @@ export function captureAnswers({ store, inTurn, current, replaceSpend }: AnswerD
       const caught = { ...joined.caught, updatedAt: stamp };
       await db.withTransactionAsync(async () => {
         for (const s of joined.moved) await move(s, typed.id, caught.id);
+        await writeSpendPhotos(db, typed.id, joined.typedPhotos);
+        await writeSpendPhotos(db, caught.id, joined.caughtPhotos);
         await tables.spends.put(typed);
         await tables.spends.put(caught);
       });
@@ -268,7 +283,7 @@ export function captureAnswers({ store, inTurn, current, replaceSpend }: AnswerD
       const staying = stored.filter((s) => s !== leaving).map(keyOfStored);
       const before = seenOnRow(row, stored);
       const kept = splitProjected(row, before, key, home());
-      const next: SpendRow = {
+      let next: SpendRow = {
         ...row,
         amount: kept.amount,
         merchant: kept.merchant,
@@ -277,7 +292,7 @@ export function captureAnswers({ store, inTurn, current, replaceSpend }: AnswerD
       };
       const was = leaving.capture_id ? await tables.spends.get(leaving.capture_id) : null;
       const otherId = was && was.id !== row.id ? was.id : (leaving.capture_id ?? randomUUID());
-      const other: SpendRow =
+      let other: SpendRow =
         was && was.id !== row.id
           ? {
               ...was,
@@ -286,9 +301,38 @@ export function captureAnswers({ store, inTurn, current, replaceSpend }: AnswerD
               updatedAt: next.updatedAt,
             }
           : rowFor(leaving, row, otherId);
+      const rowPhotos = await readSpendPhotos(db, row.id);
+      const otherPhotos = await readSpendPhotos(db, other.id);
+
+      // Only move photos whose filename identifies the original spend.
+      // Unknown legacy names stay with the current spend.
+      const safeId = (id: string) =>
+        id.replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 80) || 'spend';
+
+      const origin = safeId(other.id);
+      const moving = rowPhotos.filter((name) => {
+        const stem = name.slice(0, -4);
+        const separator = stem.lastIndexOf('-');
+        return (
+          origin === other.id &&
+          origin !== safeId(row.id) &&
+          separator > 0 &&
+          stem.slice(0, separator) === origin &&
+          /^[0-9a-z]+$/.test(stem.slice(separator + 1))
+        );
+      });
+
+      const remaining = rowPhotos.filter((name) => !moving.includes(name));
+      const arriving = [...new Set([...otherPhotos, ...moving])];
+
+      next = { ...next, photo: remaining[0] ?? null };
+      other = { ...other, photo: arriving[0] ?? null };
+
       const moved = { source: leaving.source, seenAt: leaving.seen_at };
       await db.withTransactionAsync(async () => {
         await tables.spends.put(other);
+        await writeSpendPhotos(db, row.id, remaining);
+        await writeSpendPhotos(db, other.id, arriving);
         await move(moved, row.id, other.id);
         await db.runAsync(
           `UPDATE spend_sightings SET capture_id = ?
@@ -307,6 +351,8 @@ export function captureAnswers({ store, inTurn, current, replaceSpend }: AnswerD
         moved,
         key,
         staying,
+        rowPhotos,
+        otherPhotos,
       };
     });
 
@@ -318,7 +364,12 @@ export function captureAnswers({ store, inTurn, current, replaceSpend }: AnswerD
       const other = done.other ? { ...done.other, updatedAt: stamp } : null;
       await db.withTransactionAsync(async () => {
         await move(done.moved, done.made.id, row.id);
-        await tables.spends.put(row);
+        await writeSpendPhotos(db, row.id, done.rowPhotos);
+        await writeSpendPhotos(db, done.made.id, done.otherPhotos);
+        await tables.spends.put({
+          ...row,
+          photo: done.rowPhotos[0] ?? null,
+        });
         if (other) await tables.spends.put(other);
         else await tables.spends.remove(done.made.id);
       });

@@ -1,3 +1,4 @@
+import { HomeCalendar } from './home-calendar';
 import { useMemo, type ReactNode } from 'react';
 import { Text, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, withTiming } from 'react-native-reanimated';
@@ -42,7 +43,6 @@ const HEADER: HeaderShape = {
 export function TodayHero({
   day,
   onSettings,
-  onQuickAdd,
   empty = null,
   under = null,
 }: {
@@ -93,12 +93,12 @@ export function TodayHero({
     <View
       onLayout={measure.layout('block')}
       style={{
-        minHeight: top(280) + (empty === null ? (under?.height ?? 0) : 0),
+        minHeight: top(240),
         paddingTop: top(50),
         paddingHorizontal: 20,
-        paddingBottom: 24,
+        paddingBottom: 18,
         justifyContent: 'space-between',
-        gap: 20,
+        gap: 14,
       }}
     >
       <View
@@ -147,10 +147,11 @@ export function TodayHero({
         {rail > 0 ? null : (
           <View onLayout={measure.layout('buttons')} style={{ flexDirection: 'row', gap: 8 }}>
             <GlassButton icon="tune" label={t('home.settings')} onPress={onSettings} />
-            <GlassButton icon="add" iconSize={26} label={t('home.quickAdd')} onPress={onQuickAdd} />
           </View>
         )}
       </View>
+
+      <HomeCalendar />
 
       {/* The number opens the plan behind it, as in the prototype (`toPlan`). */}
       {empty !== null ? (

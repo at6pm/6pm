@@ -15,6 +15,7 @@ import { sql as addSpendPhoto } from '../../../db/migrations/0015-spend-photo';
 import { sql as addIncomes } from '../../../db/migrations/0016-incomes';
 import { sql as addSightingRecord } from '../../../db/migrations/0017-sighting-record';
 import { sql as addRequests } from '../../../db/migrations/0018-requests';
+import { sql as addSpendPhotos } from '../../../db/migrations/0019-spend-photos';
 import { createMoneyStore, type MoneyStore } from '../../../data/money-store';
 import type { SqlDatabase, SqlValue } from '../../../data/table';
 
@@ -40,6 +41,7 @@ export function openMemoryDb(): SqlDatabase {
   sqlite.exec(addIncomes);
   sqlite.exec(addSightingRecord);
   sqlite.exec(addRequests);
+  sqlite.exec(addSpendPhotos);
   return {
     getAllAsync: <T>(source: string, params: SqlValue[]) =>
       Promise.resolve(sqlite.prepare(source).all(...params) as T[]),

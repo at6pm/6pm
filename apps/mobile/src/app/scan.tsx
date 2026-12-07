@@ -102,7 +102,7 @@ export default function Scan() {
   const top = inSheet ? SHEET_TOP : design.top(60);
   const [paidShown, setPaidShown] = useState(false);
   const [torch, setTorch] = useState(false);
-  const [running, setRunning] = useState(false);
+  const [, setRunning] = useState(false);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const camera = useRef<ScanCameraHandle>(null);
 
@@ -197,10 +197,9 @@ export default function Scan() {
     (picked: PickedImage | null) => {
       if (picked === null) return;
       if (picked.kind === 'code') scan.read(picked.data);
-      else if (picked.lines.length === 0 && !picked.cut) toast(t('scan.photo.none'));
-      else void receipt.show(picked);
+      else toast(t('scan.photo.none'));
     },
-    [scan, receipt, toast, t],
+    [scan, toast, t],
   );
 
   useEffect(() => {
@@ -251,7 +250,7 @@ export default function Scan() {
         active={!busy && receipt.phase.kind !== 'card'}
         facing={stand ? 'front' : 'back'}
         torch={torch && !stand}
-        receipts={!stand && looking}
+        receipts={false}
         onCode={(e) => {
           if (looking) scan.read(e.nativeEvent.data);
         }}
@@ -477,7 +476,7 @@ export default function Scan() {
           seen={seen}
           steady={steady}
           torch={torch}
-          canShoot={running && looking}
+          canShoot={false}
           onClose={() => router.back()}
           onTorch={() => {
             haptics.tick();

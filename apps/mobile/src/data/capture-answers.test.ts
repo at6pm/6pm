@@ -151,6 +151,48 @@ describe('answers about how a payment was caught', () => {
     });
   });
 
+  describe('photos when joining payments', () => {
+    it('keeps all photos and restores their original order on undo', async () => {
+      const typed = await typeIt();
+      await save(alert());
+
+      const typedPhotos = ['typed-a.jpg', 'typed-b.jpg'];
+      const caughtPhotos = ['caught-a.jpg', 'caught-b.jpg'];
+
+      for (const [id, names] of [
+        [typed.id, typedPhotos],
+        [ALERT_ID, caughtPhotos],
+      ] as const) {
+        await store.db.runAsync(
+          'UPDATE spends SET photo = ? WHERE id = ?',
+          [names[0]!, id],
+        );
+
+        for (const [sort, name] of names.entries()) {
+          await store.db.runAsync(
+            'INSERT INTO spend_photos (spend_id, name, sort) VALUES (?, ?, ?)',
+            [id, name, sort],
+          );
+        }
+      }
+
+      const joined = await actions.sameAsTyped(ALERT_ID, typed.id);
+      if (!joined) throw new Error('not joined');
+
+      expect(await actions.listPhotos(typed.id)).toEqual([
+        ...typedPhotos,
+        ...caughtPhotos,
+      ]);
+
+      expect(await actions.listPhotos(ALERT_ID)).toEqual([]);
+
+      await actions.undoSameAsTyped(joined);
+
+      expect(await actions.listPhotos(typed.id)).toEqual(typedPhotos);
+      expect(await actions.listPhotos(ALERT_ID)).toEqual(caughtPhotos);
+    });
+  });
+
   describe('These are two', () => {
     const merged = async () => {
       await save(alert());
@@ -206,6 +248,40 @@ describe('answers about how a payment was caught', () => {
       await actions.splitApart(typed.id);
       expect((await rows()).map((r) => r.id)).toEqual([typed.id, ALERT_ID]);
       expect(await actions.typedTwin(ALERT_ID)).toBeNull();
+    });
+
+    it('returns identifiable photos to the original spend on split and restores order on undo', async () => {
+      await merged();
+
+      const own = `${ALERT_ID.replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 80)}-1.jpg`;
+      const leaving = 'em-31d0-2.jpg';
+      const legacy = 'legacy.jpg';
+      const names = [own, leaving, legacy];
+
+      await store.db.runAsync(
+        'UPDATE spends SET photo = ? WHERE id = ?',
+        [own, ALERT_ID],
+      );
+
+      for (const [sort, name] of names.entries()) {
+        await store.db.runAsync(
+          'INSERT INTO spend_photos (spend_id, name, sort) VALUES (?, ?, ?)',
+          [ALERT_ID, name, sort],
+        );
+      }
+
+      const done = await actions.splitApart(ALERT_ID);
+      if (!done) throw new Error('not split');
+
+      expect(await actions.listPhotos(ALERT_ID)).toEqual([own, legacy]);
+      expect(await actions.listPhotos('em-31d0')).toEqual([leaving]);
+      expect((await store.tables.spends.get('em-31d0'))?.photo).toBe(leaving);
+
+      await actions.undoSplitApart(done);
+
+      expect(await actions.listPhotos(ALERT_ID)).toEqual(names);
+      expect(await actions.listPhotos('em-31d0')).toEqual([]);
+      expect((await store.tables.spends.get(ALERT_ID))?.photo).toBe(own);
     });
 
     it('leaves a row seen once alone', async () => {

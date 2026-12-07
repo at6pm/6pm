@@ -1,224 +1,162 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ComponentRef,
-  type ReactNode,
-  type RefObject,
-} from 'react';
-import { Image } from 'react-native';
-import Animated, {
-  Easing,
-  ReduceMotion,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
-
-import { curves, durations, photoInk, quickAddInk } from '@6pm/theme';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { Image, Pressable, Text, View } from 'react-native';
 
 import { keepPhotoAt } from '../../data/device-photo-files';
 import { useMoneyActions } from '../../data/money-provider';
 import { useI18n } from '../../i18n/i18n';
-import { haptics } from '../../ui/haptics';
-import { PhotoClip } from '../../ui/photo/photo-clip';
-import { PressScale } from '../../ui/primitives/press-scale';
+import { useTheme } from '../../ui/theme/theme';
 import { useToast } from '../../ui/toast/toast-host';
 import {
   CameraOff,
   dropWaitingPhoto,
-  photoActions,
   photoInto,
   waitingPhotoUri,
 } from '../details/photo-sources';
-import { PhotoViewer, type PrintFrame } from '../details/photo-viewer';
 
-/** The print behind the ticket's top-right corner: 58 × 74, turned 8°, its top 40 pt above the edge. */
-const PRINT_WIDTH = 58;
-const PRINT_HEIGHT = 74;
-const TURN = 8;
-/** The print's top shows this far above the ticket's torn edge. */
-const PRINT_RISE = 40;
-/**
- * How far the ticket moves down to give the print's top its room: the sheet's body starts 14 pt
- * above the ticket and clips what rises past it, so the print's 40 pt and its turn need 28 more.
- */
-const PRINT_ROOM = 28;
-
-/**
- * The photo clipped on before its spend exists. It waits in the caches; Keep it hands it to the
- * spend (`keepWith`), and Quick add closed without keeping lets it go.
- */
 export function useWaitingPhoto(saving: RefObject<boolean>) {
   const { t } = useI18n();
   const toast = useToast();
   const actions = useMoneyActions();
-  const [photo, setPhoto] = useState<string | null>(null);
-  const waiting = useRef<string | null>(null);
-  waiting.current = photo;
-  useEffect(
-    () => () => {
-      if (waiting.current !== null && !saving.current) dropWaitingPhoto(waiting.current);
-    },
-    [saving],
-  );
+  const [photos, setPhotos] = useState<string[]>([]);
+  const waiting = useRef<string[]>([]);
+  const picking = useRef(false);
+  const mounted = useRef(true);
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      if (!saving.current) {
+        waiting.current.forEach(dropWaitingPhoto);
+        waiting.current = [];
+      }
+    };
+  }, [saving]);
+
   const failed = (error: unknown) =>
     toast(t(error instanceof CameraOff ? 'photo.cameraOff' : 'photo.failed'));
+
+  const update = (next: string[]) => {
+    waiting.current = next;
+    if (mounted.current) setPhotos(next);
+  };
+
   return {
-    photo,
+    photo: photos[0] ?? null,
+    photos,
     pick: (key: string) => {
+      if (picking.current || saving.current) return;
+      if (waiting.current.length >= 3) {
+        toast('Tối đa 3 ảnh');
+        return;
+      }
+      picking.current = true;
       const uri = waitingPhotoUri();
-      photoInto(key === 'camera' ? 'camera' : 'photos', uri)
+      void photoInto(key === 'camera' ? 'camera' : 'photos', uri)
         .then((got) => {
-          if (!got) return;
-          if (waiting.current !== null) dropWaitingPhoto(waiting.current);
-          setPhoto(uri);
+          if (!got || !mounted.current || saving.current) {
+            dropWaitingPhoto(uri);
+            return;
+          }
+          update([...waiting.current, uri]);
         })
-        .catch(failed);
+        .catch((error) => {
+          dropWaitingPhoto(uri);
+          failed(error);
+        })
+        .finally(() => { picking.current = false; });
     },
-    /** Takes the photo off again before Keep it. */
-    drop: () => {
-      if (waiting.current !== null) dropWaitingPhoto(waiting.current);
-      setPhoto(null);
+    drop: (uri?: string) => {
+      const removed = uri ? waiting.current.filter(p => p === uri) : waiting.current;
+      removed.forEach(dropWaitingPhoto);
+      update(uri ? waiting.current.filter(p => p !== uri) : []);
     },
-    keepWith: (spendId: string) => {
-      const from = waiting.current;
-      if (from === null) return;
-      void actions
-        .attachPhoto(spendId, (to) => keepPhotoAt(from, to).then(() => true))
-        .catch(failed)
-        .finally(() => dropWaitingPhoto(from));
+    keepWith: async (spendId: string) => {
+      const pending = [...waiting.current];
+      for (const from of pending) {
+        try {
+          const saved = await actions.appendPhoto(
+            spendId,
+            to => keepPhotoAt(from, to).then(() => true),
+          );
+          if (!saved) toast(t('photo.failed'));
+        } catch (error) {
+          failed(error);
+        } finally {
+          dropWaitingPhoto(from);
+        }
+      }
+      update([]);
     },
   };
 }
 
-const drop = {
-  duration: durations.photoDrop,
-  easing: Easing.bezier(...curves.photoClip),
-  reduceMotion: ReduceMotion.System,
-};
-
-/**
- * The ticket with a photo clipped behind its top-right corner. Attached, the print drops in from
- * above the sheet, swings to +8° and slides behind the ticket's edge while the ticket makes room
- * for its top; the clip lands last with a light tap. Tapped, the print opens large, where it can
- * be replaced or taken off. It never covers the ticket's header.
- */
 export function TicketWithPrint({
-  photo,
+  photos,
   onPick,
   onDrop,
-  title,
-  subtitle,
   children,
 }: {
-  /** The photo clipped on so far (a `file://` URI), or null. */
-  readonly photo: string | null;
+  readonly photos: readonly string[];
   readonly onPick: (key: string) => void;
-  readonly onDrop: () => void;
-  /** The full view's header: what the ticket says so far. */
-  readonly title: string;
-  readonly subtitle: string;
+  readonly onDrop: (uri?: string) => void;
   readonly children: ReactNode;
 }) {
-  const { t } = useI18n();
-  const print = useRef<ComponentRef<typeof Animated.View>>(null);
-  const [viewing, setViewing] = useState<PrintFrame | null>(null);
-  const landed = useSharedValue(photo === null ? 0 : 1);
-  const room = useSharedValue(photo === null ? 0 : 1);
-  const shown = useRef(photo);
-  useEffect(() => {
-    if (photo === shown.current) return;
-    shown.current = photo;
-    room.set(withTiming(photo === null ? 0 : 1, drop));
-    if (photo === null) {
-      landed.set(0);
-      return;
-    }
-    landed.set(0);
-    landed.set(withTiming(1, drop));
-    const felt = setTimeout(() => haptics.tap(), durations.photoDrop);
-    return () => clearTimeout(felt);
-  }, [photo, landed, room]);
-
-  const roomStyle = useAnimatedStyle(() => ({ marginTop: PRINT_ROOM * room.get() }));
-  const fallIn = useAnimatedStyle(() => {
-    const p = landed.get();
-    return {
-      opacity: Math.min(1, p * 1.6),
-      transform: [{ translateY: (1 - p) * -90 }, { rotate: `${TURN - (1 - p) * 12}deg` }],
-    };
-  });
-  const clipIn = useAnimatedStyle(() => ({ opacity: Math.max(0, landed.get() * 2 - 1) }));
-
-  const openViewer = () => {
-    haptics.tap();
-    print.current?.measureInWindow((x, y, width, height) =>
-      setViewing({ x, y, width, height, rotate: TURN }),
-    );
-  };
+  const { palette } = useTheme();
 
   return (
-    <Animated.View style={roomStyle}>
-      {photo !== null ? (
-        <Animated.View
-          ref={print}
-          collapsable={false}
-          style={[
-            {
-              position: 'absolute',
-              right: 20,
-              top: -PRINT_RISE,
-              width: PRINT_WIDTH,
-              height: PRINT_HEIGHT,
-              opacity: viewing ? 0 : 1,
-            },
-            fallIn,
-          ]}
-        >
-          <PressScale
-            accessibilityRole="imagebutton"
-            accessibilityLabel={t('photo.open')}
-            scaleTo={0.96}
-            onPress={openViewer}
-            style={{
-              flex: 1,
-              borderWidth: 3,
-              borderBottomWidth: 9,
-              borderColor: photoInk.frame,
-              backgroundColor: photoInk.frame,
-              boxShadow: quickAddInk.printShadow,
-              overflow: 'hidden',
-            }}
-          >
-            <Image source={{ uri: photo }} resizeMode="cover" style={{ flex: 1 }} />
-          </PressScale>
-        </Animated.View>
-      ) : null}
+    <View style={{ gap: 10 }}>
+      <View style={{
+        borderRadius: 20,
+        overflow: 'hidden',
+        backgroundColor: palette.chipBg,
+        padding: 10,
+        gap: 10,
+      }}>
+        {photos.length > 0 ? (
+          <View style={{ height: 140, flexDirection: 'row', gap: 6 }}>
+            {photos.map(uri => (
+              <View key={uri} style={{
+                flex: 1,
+                borderRadius: 12,
+                overflow: 'hidden',
+              }}>
+                <Image source={{ uri }} style={{ width: '100%', height: '100%' }} />
+                <Pressable
+                  accessibilityLabel="Xóa ảnh"
+                  onPress={() => onDrop(uri)}
+                  hitSlop={8}
+                  style={{
+                    position: 'absolute', right: 5, top: 5,
+                    width: 26, height: 26, borderRadius: 13,
+                    backgroundColor: 'rgba(0,0,0,.65)',
+                    alignItems: 'center', justifyContent: 'center',
+                  }}>
+                  <Text style={{ color: '#fff', fontSize: 18 }}>×</Text>
+                </Pressable>
+              </View>
+            ))}
+          </View>
+        ) : null}
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          {photos.length < 3 ? (
+            <>
+              <Pressable onPress={() => onPick('camera')}
+                style={{ flex: 1, padding: 10, alignItems: 'center',
+                  backgroundColor: palette.sheet, borderRadius: 12 }}>
+                <Text style={{ color: palette.ink, fontWeight: '600' }}>Chụp ảnh</Text>
+              </Pressable>
+              <Pressable onPress={() => onPick('photos')}
+                style={{ flex: 1, padding: 10, alignItems: 'center',
+                  backgroundColor: palette.sheet, borderRadius: 12 }}>
+                <Text style={{ color: palette.ink, fontWeight: '600' }}>Thư viện</Text>
+              </Pressable>
+            </>
+          ) : null}
+          <Text style={{ color: palette.inkSoft }}>{photos.length}/3</Text>
+        </View>
+      </View>
       {children}
-      {photo !== null && !viewing ? (
-        <Animated.View
-          pointerEvents="none"
-          style={[{ position: 'absolute', right: 38, top: -PRINT_RISE + 6 }, clipIn]}
-        >
-          <PhotoClip size={26} rotate={TURN} />
-        </Animated.View>
-      ) : null}
-      {viewing && photo ? (
-        <PhotoViewer
-          uri={photo}
-          from={viewing}
-          title={title}
-          subtitle={subtitle}
-          replaceActions={photoActions({ camera: t('photo.take'), photos: t('photo.choose') })}
-          onReplace={onPick}
-          onRemove={() => {
-            setViewing(null);
-            onDrop();
-          }}
-          onClosed={() => setViewing(null)}
-        />
-      ) : null}
-    </Animated.View>
+    </View>
   );
 }

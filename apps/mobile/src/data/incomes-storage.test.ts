@@ -1,3 +1,4 @@
+import { BACKUP_SNAPSHOT_VERSION } from '@6pm/domain';
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 
@@ -115,6 +116,7 @@ describe('the incomes migration', () => {
       '0016-incomes',
       '0017-sighting-record',
       '0018-requests',
+      '0019-spend-photos',
     ]);
     expect(await tables.spends.get('old')).toMatchObject({
       incomeId: null,
@@ -137,7 +139,11 @@ describe('the incomes migration', () => {
       migrations,
       shipped.filter((m) => m.name < '0016' || m.name.startsWith('0017')),
     );
-    expect(await runMigrations(migrations, shipped)).toEqual(['0016-incomes', '0018-requests']);
+    expect(await runMigrations(migrations, shipped)).toEqual([
+      '0016-incomes',
+      '0018-requests',
+      '0019-spend-photos',
+    ]);
     expect(await runMigrations(migrations, shipped)).toEqual([]);
     const columns = async (table: string) =>
       (await db.getAllAsync<{ name: string }>(`PRAGMA table_info(${table})`, [])).map(
@@ -331,7 +337,7 @@ describe('a format 10 snapshot', () => {
   });
 
   it('is refused past this phone’s format', () => {
-    const newer = { ...emptySnapshot(), version: 12 };
+    const newer = { ...emptySnapshot(), version: BACKUP_SNAPSHOT_VERSION + 1 };
     expect(backupSnapshotSchema.safeParse(newer).success).toBe(false);
   });
 });

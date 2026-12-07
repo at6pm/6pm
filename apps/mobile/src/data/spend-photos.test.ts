@@ -194,3 +194,185 @@ describe('the photo store', () => {
     expect(await photoOf(store, spend.id)).toBeNull();
   });
 });
+
+describe('multiple spend photos', () => {
+  it('keeps three photos in order with the first as cover', async () => {
+    const { store, folder, actions } = await open();
+    const spend = await actions.addSpend(shoes);
+
+    await actions.appendPhoto(spend.id, picture(folder, 'first'));
+    await actions.appendPhoto(spend.id, picture(folder, 'second'));
+    await actions.appendPhoto(spend.id, picture(folder, 'third'));
+
+    const names = await actions.listPhotos(spend.id);
+    expect(names).toHaveLength(3);
+    expect(new Set(names).size).toBe(3);
+    expect(await photoOf(store, spend.id)).toBe(names[0]);
+    expect(folder.names()).toHaveLength(3);
+  });
+
+  it('rejects a fourth photo', async () => {
+    const { folder, actions } = await open();
+    const spend = await actions.addSpend(shoes);
+
+    for (let i = 0; i < 3; i++) {
+      await actions.appendPhoto(spend.id, picture(folder, String(i)));
+    }
+
+    expect(
+      await actions.appendPhoto(spend.id, picture(folder, 'fourth')),
+    ).toBeNull();
+
+    expect(await actions.listPhotos(spend.id)).toHaveLength(3);
+    expect(folder.names()).toHaveLength(3);
+  });
+
+  it('preserves every live photo during pruning', async () => {
+    const { store, folder, photos, actions } = await open();
+    const spend = await actions.addSpend(shoes);
+
+    await actions.appendPhoto(spend.id, picture(folder, 'first'));
+    await actions.appendPhoto(spend.id, picture(folder, 'second'));
+
+    const names = await actions.listPhotos(spend.id);
+    folder.files.set('orphan.jpg', 'AAAA');
+
+    expect(await prunePhotos(store, folder, photos)).toBe(1);
+    expect(await actions.listPhotos(spend.id)).toEqual(names);
+    expect([...folder.names()].sort()).toEqual([...names].sort());
+  });
+
+  it('promotes another photo when the cover is missing', async () => {
+    const { store, folder, photos, actions } = await open();
+    const spend = await actions.addSpend(shoes);
+
+    await actions.appendPhoto(spend.id, picture(folder, 'first'));
+    await actions.appendPhoto(spend.id, picture(folder, 'second'));
+
+    const names = await actions.listPhotos(spend.id);
+    folder.files.delete(names[0]!);
+
+    await prunePhotos(store, folder, photos);
+
+    expect(await actions.listPhotos(spend.id)).toEqual([names[1]]);
+    expect(await photoOf(store, spend.id)).toBe(names[1]);
+  });
+
+  it('replaces the cover without losing other photos', async () => {
+    const { store, folder, actions } = await open();
+    const spend = await actions.addSpend(shoes);
+
+    await actions.appendPhoto(spend.id, picture(folder, 'first'));
+    await actions.appendPhoto(spend.id, picture(folder, 'second'));
+
+    const before = await actions.listPhotos(spend.id);
+    await actions.attachPhoto(spend.id, picture(folder, 'new cover'));
+
+    const after = await actions.listPhotos(spend.id);
+    expect(after).toHaveLength(2);
+    expect(after[0]).not.toBe(before[0]);
+    expect(after[1]).toBe(before[1]);
+    expect(await photoOf(store, spend.id)).toBe(after[0]);
+    expect(folder.files.has(before[0]!)).toBe(false);
+  });
+});
+
+describe('multiple photo undo', () => {
+  it('deletes and restores all three photos with the spend', async () => {
+    const { store, folder, actions } = await open();
+    const spend = await actions.addSpend(shoes);
+
+    for (let i = 0; i < 3; i++) {
+      await actions.appendPhoto(
+        spend.id,
+        picture(folder, String(i)),
+      );
+    }
+
+    const names = await actions.listPhotos(spend.id);
+    const original = new Map(folder.files);
+
+    await actions.setStatus(spend.id, 'deleted');
+
+    expect(folder.names()).toHaveLength(0);
+    expect(await actions.listPhotos(spend.id)).toEqual([]);
+    expect(await photoOf(store, spend.id)).toBeNull();
+
+    await actions.undo(spend.id);
+
+    expect(await actions.listPhotos(spend.id)).toEqual(names);
+    expect(await photoOf(store, spend.id)).toBe(names[0]);
+    expect(folder.files).toEqual(original);
+  });
+
+  it('removes the cover without deleting the other photos', async () => {
+    const { store, folder, actions } = await open();
+    const spend = await actions.addSpend(shoes);
+
+    await actions.appendPhoto(spend.id, picture(folder, 'first'));
+    await actions.appendPhoto(spend.id, picture(folder, 'second'));
+
+    const names = await actions.listPhotos(spend.id);
+
+    await actions.removePhoto(spend.id);
+
+    expect(await actions.listPhotos(spend.id)).toEqual([names[1]]);
+    expect(await photoOf(store, spend.id)).toBe(names[1]);
+    expect(folder.names()).toEqual([names[1]]);
+  });
+});
+
+describe('individual photo removal', () => {
+  it('removes and restores the middle photo in its original position', async () => {
+    const { folder, actions } = await open();
+    const spend = await actions.addSpend(shoes);
+
+    for (let i = 0; i < 3; i++) {
+      await actions.appendPhoto(spend.id, picture(folder, String(i)));
+    }
+
+    const names = await actions.listPhotos(spend.id);
+
+    await actions.removePhoto(spend.id, names[1]);
+    expect(await actions.listPhotos(spend.id)).toEqual([
+      names[0], names[2],
+    ]);
+
+    await actions.restorePhoto(spend.id);
+    expect(await actions.listPhotos(spend.id)).toEqual(names);
+    expect(folder.names()).toHaveLength(3);
+  });
+
+  it('restores a removed cover as the first photo', async () => {
+    const { store, folder, actions } = await open();
+    const spend = await actions.addSpend(shoes);
+
+    await actions.appendPhoto(spend.id, picture(folder, 'first'));
+    await actions.appendPhoto(spend.id, picture(folder, 'second'));
+
+    const names = await actions.listPhotos(spend.id);
+
+    await actions.removePhoto(spend.id);
+    expect(await photoOf(store, spend.id)).toBe(names[1]);
+
+    await actions.restorePhoto(spend.id);
+    expect(await actions.listPhotos(spend.id)).toEqual(names);
+    expect(await photoOf(store, spend.id)).toBe(names[0]);
+  });
+
+  it('does not restore a fourth photo', async () => {
+    const { folder, actions } = await open();
+    const spend = await actions.addSpend(shoes);
+
+    for (let i = 0; i < 3; i++) {
+      await actions.appendPhoto(spend.id, picture(folder, String(i)));
+    }
+
+    await actions.removePhoto(spend.id);
+    await actions.appendPhoto(spend.id, picture(folder, 'new'));
+
+    expect(await actions.restorePhoto(spend.id)).toBeNull();
+    expect(await actions.listPhotos(spend.id)).toHaveLength(3);
+    expect(folder.names()).toHaveLength(3);
+  });
+});

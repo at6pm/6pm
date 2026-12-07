@@ -608,3 +608,103 @@ describe('a fresh phone', () => {
     expect(await isFreshDatabase(db)).toBe(false);
   });
 });
+
+describe('multiple photos in backup format 12', () => {
+  async function phoneWithThreePhotos() {
+    const { db, folder, jpeg } = await phoneWithPhoto();
+
+    const names = [
+      'spend-1-mk2.jpg',
+      'spend-1-mk3.jpg',
+      'spend-1-mk4.jpg',
+    ];
+
+    for (const [sort, name] of names.entries()) {
+      folder.files.set(name, jpeg);
+
+      await db.runAsync(
+        'INSERT INTO spend_photos (spend_id, name, sort) VALUES (?, ?, ?)',
+        ['spend-1', name, sort],
+      );
+    }
+
+    return { db, folder, names };
+  }
+
+  const linksOf = (db: ReturnType<typeof openMemoryDb>) =>
+    db.getAllAsync<{ name: string; sort: number }>(
+      'SELECT name, sort FROM spend_photos WHERE spend_id = ? ORDER BY sort',
+      ['spend-1'],
+    );
+
+  it('backs up and restores three photos in order', async () => {
+    const { db, folder, names } = await phoneWithThreePhotos();
+
+    const snapshot = await buildSnapshot(db, TAKEN, folder);
+
+    expect(snapshot.version).toBe(12);
+    expect(snapshot.photos).toHaveLength(3);
+    expect(snapshot.spendPhotos).toHaveLength(3);
+    expect(backupSnapshotSchema.safeParse(snapshot).success).toBe(true);
+
+    const fresh = openMemoryDb();
+    const freshFolder = memoryPhotoFiles();
+
+    await restoreSnapshot(fresh, snapshot, freshFolder);
+
+    expect((await linksOf(fresh)).map((p) => p.name)).toEqual(names);
+    expect(await photoOf(fresh, 'spend-1')).toBe(names[0]);
+    expect(freshFolder.files).toEqual(folder.files);
+  });
+
+  it('promotes another photo when the cover was not carried', async () => {
+    const { db, folder, names } = await phoneWithThreePhotos();
+
+    folder.files.delete(names[0]!);
+
+    const snapshot = await buildSnapshot(db, TAKEN, folder);
+    const fresh = openMemoryDb();
+
+    await restoreSnapshot(fresh, snapshot, memoryPhotoFiles());
+
+    expect(await photoOf(fresh, 'spend-1')).toBe(names[1]);
+    expect((await linksOf(fresh)).map((p) => p.name)).toEqual(names.slice(1));
+  });
+
+  it('restores a format 11 backup with a single photo', async () => {
+    const { db, folder } = await phoneWithPhoto();
+    const current = await buildSnapshot(db, TAKEN, folder);
+    const { spendPhotos: _links, ...rest } = current;
+
+    const older = backupSnapshotSchema.parse({
+      ...rest,
+      version: 11,
+    });
+
+    const fresh = openMemoryDb();
+
+    await restoreSnapshot(fresh, older, memoryPhotoFiles());
+
+    expect(await photoOf(fresh, 'spend-1')).toBe('spend-1-mk2.jpg');
+    expect(await linksOf(fresh)).toEqual([
+      { name: 'spend-1-mk2.jpg', sort: 0 },
+    ]);
+  });
+
+  it('clears old photo links when restoring another backup', async () => {
+    const { db, folder } = await phoneWithThreePhotos();
+
+    const source = openMemoryDb();
+    await seedMoney(source);
+
+    const snapshot = await buildSnapshot(
+      source, TAKEN, memoryPhotoFiles(),
+    );
+
+    await restoreSnapshot(db, snapshot, folder);
+
+    expect(await linksOf(db)).toEqual([]);
+    expect(folder.names()).toEqual([]);
+    expect(await photoOf(db, 'spend-1')).toBeNull();
+  });
+});

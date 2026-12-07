@@ -143,7 +143,7 @@ export const HomeTopNav = memo(function HomeTopNav({
     <TopNav onPressTop={onPressTop} edge={edge}>
       <View style={{ alignItems: 'center', justifyContent: 'center', gap: 1, minHeight: 40 }}>
         <Text style={{ ...body(17, 650, -0.01), color: palette.ink }}>
-          {t(tab === 'plan' ? 'tabs.plan' : 'tabs.diary')}
+          {tab === 'plan' ? 'Báo cáo' : t('tabs.diary')}
         </Text>
         <Text style={{ ...body(12), color: palette.inkSoft }}>
           {tab !== 'plan'

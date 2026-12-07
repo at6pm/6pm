@@ -1,3 +1,4 @@
+import { readSpendPhotos } from './spend-photo-list';
 import {
   canKeep,
   findDuplicate,
@@ -92,6 +93,7 @@ export function moneyActions(
   log: CaptureLog = NO_CAPTURE_LOG,
 ) {
   const { tables } = store;
+  const removedPhotoPositions = new Map<string, number>();
 
   /**
    * The patch that lets a spend's photo go; the file is held for that undo only: the spend's
@@ -101,8 +103,30 @@ export function moneyActions(
     row: SpendRow,
     why: 'deleted' | 'removed' = 'deleted',
   ): Promise<Partial<SpendRow>> => {
-    if (!row.photo) return {};
-    await photos.letGo(`${why}:${row.id}`, row.photo);
+    const names = await readSpendPhotos(store.db, row.id);
+    if (names.length === 0) return {};
+
+    if (why === 'removed') {
+      if (!row.photo) return {};
+      await photos.letGo(`removed:${row.id}`, row.photo);
+
+      await store.db.runAsync(
+        'DELETE FROM spend_photos WHERE spend_id = ? AND name = ?',
+        [row.id, row.photo],
+      );
+
+      return {
+        photo: names.find((name) => name !== row.photo) ?? null,
+      };
+    }
+
+    await photos.letGoMany(`deleted:${row.id}`, names);
+
+    await store.db.runAsync(
+      'DELETE FROM spend_photos WHERE spend_id = ?',
+      [row.id],
+    );
+
     return { photo: null };
   };
 
@@ -335,14 +359,47 @@ export function moneyActions(
           },
           row.at,
         );
-        // The payment keeps the first photo; one only the priced charge had moves over to it.
-        const adopt = row.photo != null && merged.row.photo == null;
-        const into = adopt ? await patchNow(merged.row, { photo: row.photo }) : merged.row;
-        await patchNow(row, {
+        const existing = await readSpendPhotos(
+          store.db, merged.row.id,
+        );
+        const arriving = await readSpendPhotos(store.db, row.id);
+        const names = [...new Set([...existing, ...arriving])];
+        const stamp = new Date().toISOString();
+
+        const into: SpendRow = {
+          ...merged.row,
+          photo: names[0] ?? null,
+          updatedAt: stamp,
+        };
+
+        const gone: SpendRow = {
+          ...row,
           status: 'deleted',
           previousStatus: row.status,
-          ...(adopt ? { photo: null } : await letPhotoGo(row)),
+          photo: null,
+          updatedAt: stamp,
+        };
+
+        await store.db.withTransactionAsync(async () => {
+          await store.db.runAsync(
+            'DELETE FROM spend_photos WHERE spend_id IN (?, ?)',
+            [row.id, into.id],
+          );
+
+          for (const [sort, name] of names.entries()) {
+            await store.db.runAsync(
+              'INSERT INTO spend_photos (spend_id, name, sort) VALUES (?, ?, ?)',
+              [into.id, name, sort],
+            );
+          }
+
+          await tables.spends.put(into);
+          await tables.spends.put(gone);
         });
+
+        replaceSpend(into);
+        replaceSpend(gone);
+        await syncPaidBill(store, row, gone);
         return into;
       }),
     update,
@@ -391,10 +448,24 @@ export function moneyActions(
         const row = await current(id);
         if (!row?.previousStatus) return null;
         // A deleted spend comes back with the photo it had.
-        const photo = row.status === 'deleted' ? await photos.bringBack(`deleted:${row.id}`) : null;
+        const names =
+          row.status === 'deleted'
+            ? await photos.bringBackMany(`deleted:${row.id}`)
+            : [];
+
+        for (const [sort, name] of names.entries()) {
+          await store.db.runAsync(
+            `INSERT INTO spend_photos (spend_id, name, sort)
+             VALUES (?, ?, ?)
+             ON CONFLICT (spend_id, name)
+             DO UPDATE SET sort = excluded.sort`,
+            [row.id, name, sort],
+          );
+        }
+
         return patchNow(row, {
           ...restore,
-          ...(photo ? { photo } : {}),
+          ...(names.length > 0 ? { photo: names[0] } : {}),
           status: row.previousStatus,
           previousStatus: null,
         });
@@ -405,6 +476,61 @@ export function moneyActions(
      * `ifNone` (a capture seen again keeps its first photo). The picture is written outside the
      * store's turn, so a picker left open holds nothing up.
      */
+    /** Reads all photos, with the cover first. */
+    listPhotos: (id: string): Promise<string[]> =>
+      readSpendPhotos(store.db, id),
+
+    /** Adds a photo without replacing the existing ones. */
+    appendPhoto: async (
+      id: string,
+      write: (uri: string) => Promise<boolean>,
+    ): Promise<SpendRow | null> => {
+      const before = await current(id);
+      if (!before || before.status === 'deleted') return null;
+      if ((await readSpendPhotos(store.db, id)).length >= 3) return null;
+
+      const { name, uri } = photos.place(id);
+      let committed = false;
+
+      try {
+        if (!(await write(uri))) return null;
+
+        return await inTurn(async () => {
+          const row = await current(id);
+          if (!row || row.status === 'deleted') return null;
+
+          const names = await readSpendPhotos(store.db, id);
+          if (names.length >= 3) return null;
+
+          const next: SpendRow = {
+            ...row,
+            photo: names[0] ?? name,
+            updatedAt: new Date().toISOString(),
+          };
+
+          await store.db.withTransactionAsync(async () => {
+            for (const [sort, photo] of [...names, name].entries()) {
+              await store.db.runAsync(
+                `INSERT INTO spend_photos (spend_id, name, sort)
+                 VALUES (?, ?, ?)
+                 ON CONFLICT (spend_id, name)
+                 DO UPDATE SET sort = excluded.sort`,
+                [id, photo, sort],
+              );
+            }
+            await tables.spends.put(next);
+          });
+
+          committed = true;
+          replaceSpend(next);
+          return next;
+        });
+      } finally {
+        photos.placed(name);
+        if (!committed) photos.remove(name);
+      }
+    },
+
     attachPhoto: async (
       id: string,
       write: (uri: string) => Promise<boolean>,
@@ -422,7 +548,32 @@ export function moneyActions(
             photos.remove(name);
             return null;
           }
-          const next = await patchNow(row, { photo: name });
+          const names = await readSpendPhotos(store.db, id);
+          const remaining = names.filter((n) => n !== row.photo);
+          const next: SpendRow = {
+            ...row,
+            photo: name,
+            updatedAt: new Date().toISOString(),
+          };
+
+          await store.db.withTransactionAsync(async () => {
+            await store.db.runAsync(
+              'DELETE FROM spend_photos WHERE spend_id = ?',
+              [id],
+            );
+
+            for (const [sort, photo] of [name, ...remaining].entries()) {
+              await store.db.runAsync(
+                'INSERT INTO spend_photos (spend_id, name, sort) VALUES (?, ?, ?)',
+                [id, photo, sort],
+              );
+            }
+
+            await tables.spends.put(next);
+          });
+
+          replaceSpend(next);
+
           if (row.photo && row.photo !== name) photos.remove(row.photo);
           return next;
         });
@@ -434,19 +585,95 @@ export function moneyActions(
       }
     },
     /** "Remove photo": the spend stays; the file is held for the undo. */
-    removePhoto: (id: string): Promise<SpendRow | null> =>
+    removePhoto: (
+      id: string,
+      name?: string,
+    ): Promise<SpendRow | null> =>
       inTurn(async () => {
         const row = await current(id);
-        if (!row?.photo) return null;
-        return patchNow(row, await letPhotoGo(row, 'removed'));
+        if (!row || row.status === 'deleted') return null;
+
+        const names = await readSpendPhotos(store.db, id);
+        const target = name ?? row.photo;
+        if (!target || !names.includes(target)) return null;
+
+        const remaining = names.filter((n) => n !== target);
+        const sort = names.indexOf(target);
+
+        await photos.letGo(`removed:${id}`, target);
+
+        try {
+          await store.db.withTransactionAsync(async () => {
+            await store.db.runAsync(
+              'DELETE FROM spend_photos WHERE spend_id = ? AND name = ?',
+              [id, target],
+            );
+
+            for (const [index, photo] of remaining.entries()) {
+              await store.db.runAsync(
+                `INSERT INTO spend_photos (spend_id, name, sort)
+                 VALUES (?, ?, ?)
+                 ON CONFLICT (spend_id, name)
+                 DO UPDATE SET sort = excluded.sort`,
+                [id, photo, index],
+              );
+            }
+
+            await tables.spends.put({
+              ...row,
+              photo: remaining[0] ?? null,
+              updatedAt: new Date().toISOString(),
+            });
+          });
+        } catch (error) {
+          await photos.bringBack(`removed:${id}`);
+          throw error;
+        }
+
+        removedPhotoPositions.set(id, sort);
+
+        const next = await tables.spends.get(id);
+        if (next) replaceSpend(next);
+        return next;
       }),
-    /** The undo of "Remove photo": the same photo back, when the spend has none since. */
+
     restorePhoto: (id: string): Promise<SpendRow | null> =>
       inTurn(async () => {
         const row = await current(id);
-        if (!row || row.photo) return null;
+        if (!row || row.status === 'deleted') return null;
+
+        const names = await readSpendPhotos(store.db, id);
+        if (names.length >= 3) return null;
+
         const photo = await photos.bringBack(`removed:${id}`);
-        return photo ? patchNow(row, { photo }) : null;
+        if (!photo) return null;
+
+        const position = removedPhotoPositions.get(id) ?? 0;
+        names.splice(Math.min(position, names.length), 0, photo);
+
+        const next: SpendRow = {
+          ...row,
+          photo: names[0] ?? null,
+          updatedAt: new Date().toISOString(),
+        };
+
+        await store.db.withTransactionAsync(async () => {
+          for (const [sort, name] of names.entries()) {
+            await store.db.runAsync(
+              `INSERT INTO spend_photos (spend_id, name, sort)
+               VALUES (?, ?, ?)
+               ON CONFLICT (spend_id, name)
+               DO UPDATE SET sort = excluded.sort`,
+              [id, name, sort],
+            );
+          }
+
+          await tables.spends.put(next);
+        });
+
+        removedPhotoPositions.delete(id);
+        replaceSpend(next);
+        return next;
       }),
     ...moneyInActions(store, { inTurn, current, patchNow, replaceSpend }),
     /** "Was this one for work?" — a work spend moves to Claim back, out of the daily number. */

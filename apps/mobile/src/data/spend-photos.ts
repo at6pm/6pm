@@ -59,7 +59,12 @@ export function photoPrune(
 
 async function heldPhotos(store: MoneyStore): Promise<HeldPhoto[]> {
   return store.db.getAllAsync<HeldPhoto>(
-    'SELECT id, photo, status FROM spends WHERE photo IS NOT NULL',
+    `SELECT id, photo, status
+       FROM spends WHERE photo IS NOT NULL
+     UNION
+     SELECT s.id, p.name AS photo, s.status
+       FROM spend_photos p
+       JOIN spends s ON s.id = p.spend_id`,
     [],
   );
 }
@@ -76,13 +81,49 @@ export function prunePhotos(
   return store.exclusive(async () => {
     // A photo being written for a spend right now is not an orphan yet.
     const names = files.names().filter((name) => !photos.placing(name));
-    const { orphans, clear } = photoPrune(names, await heldPhotos(store));
-    for (const name of orphans) files.remove(name);
-    if (clear.length > 0) {
-      const marks = clear.map(() => '?').join(', ');
-      await store.db.runAsync(`UPDATE spends SET photo = NULL WHERE id IN (${marks})`, clear);
+    const held = await heldPhotos(store);
+    const present = new Set(files.names());
+    const { orphans } = photoPrune(names, held);
+    const invalid = held.filter(
+      (h) =>
+        !photos.placing(h.photo) &&
+        (h.status === 'deleted' ||
+          !PHOTO_NAME.test(h.photo) ||
+          !present.has(h.photo)),
+    );
+
+    if (invalid.length > 0) {
+      await store.db.withTransactionAsync(async () => {
+        for (const h of invalid) {
+          await store.db.runAsync(
+            'DELETE FROM spend_photos WHERE spend_id = ? AND name = ?',
+            [h.id, h.photo],
+          );
+          await store.db.runAsync(
+            'UPDATE spends SET photo = NULL WHERE id = ? AND photo = ?',
+            [h.id, h.photo],
+          );
+        }
+
+        await store.db.runAsync(
+          `UPDATE spends
+           SET photo = (
+             SELECT name FROM spend_photos
+             WHERE spend_id = spends.id
+             ORDER BY sort, name LIMIT 1
+           )
+           WHERE photo IS NULL AND status != 'deleted'
+             AND EXISTS (
+               SELECT 1 FROM spend_photos
+               WHERE spend_id = spends.id
+             )`,
+          [],
+        );
+      });
       await store.loadInTurn(store.getSnapshot().today);
     }
+
+    for (const name of orphans) files.remove(name);
     return orphans.length;
   });
 }
@@ -107,14 +148,32 @@ export interface SpendPhotos {
   letGo(hold: string, name: string): Promise<void>;
   /** Puts the photo held under `hold` back under its name; null when none is held. */
   bringBack(hold: string): Promise<string | null>;
+  letGoMany(hold: string, names: readonly string[]): Promise<void>;
+  bringBackMany(hold: string): Promise<string[]>;
 }
 
 export function createSpendPhotos(files: PhotoFiles, now: () => number = Date.now): SpendPhotos {
   const held = new Map<string, { readonly name: string; readonly base64: string }>();
   const placing = new Set<string>();
+  const heldGroups = new Map<
+    string,
+    { name: string; base64: string }[]
+  >();
   return {
     place: (spendId) => {
-      const name = photoNameFor(spendId, now());
+      let stamp = now();
+      let name = photoNameFor(spendId, stamp);
+      while (
+        placing.has(name) ||
+        files.size(name) !== null ||
+        [...held.values()].some((photo) => photo.name === name) ||
+        [...heldGroups.values()].some((group) =>
+          group.some((photo) => photo.name === name),
+        )
+      ) {
+        stamp += 1;
+        name = photoNameFor(spendId, stamp);
+      }
       placing.add(name);
       return { name, uri: files.uri(name) };
     },
@@ -135,6 +194,39 @@ export function createSpendPhotos(files: PhotoFiles, now: () => number = Date.no
       }
       files.remove(name);
     },
+    letGoMany: async (hold, names) => {
+      const group: { name: string; base64: string }[] = [];
+
+      for (const name of names) {
+        if (files.size(name) !== null) {
+          group.push({ name, base64: await files.read(name) });
+        }
+      }
+
+      heldGroups.delete(hold);
+      heldGroups.set(hold, group);
+
+      while (heldGroups.size > UNDO_HELD) {
+        const oldest = heldGroups.keys().next().value;
+        if (oldest === undefined) break;
+        heldGroups.delete(oldest);
+      }
+
+      for (const photo of group) files.remove(photo.name);
+    },
+
+    bringBackMany: async (hold) => {
+      const group = heldGroups.get(hold);
+      if (!group) return [];
+
+      for (const photo of group) {
+        await files.write(photo.name, photo.base64);
+      }
+
+      heldGroups.delete(hold);
+      return group.map((photo) => photo.name);
+    },
+
     bringBack: async (hold) => {
       const photo = held.get(hold);
       if (!photo) return null;
@@ -153,4 +245,6 @@ export const NO_SPEND_PHOTOS: SpendPhotos = {
   remove: () => undefined,
   letGo: () => Promise.resolve(),
   bringBack: () => Promise.resolve(null),
+  letGoMany: () => Promise.resolve(),
+  bringBackMany: () => Promise.resolve([]),
 };

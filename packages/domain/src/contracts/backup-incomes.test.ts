@@ -45,9 +45,9 @@ const rule = {
   setByUser: false,
 };
 
-describe('snapshot format 11', () => {
+describe('snapshot income compatibility', () => {
   it('is the format a phone writes now', () => {
-    expect(BACKUP_SNAPSHOT_VERSION).toBe(11);
+    expect(BACKUP_SNAPSHOT_VERSION).toBe(12);
   });
 
   it('carries money in named by its income, what was held back, and what a sender is remembered as', () => {
@@ -93,7 +93,7 @@ describe('snapshot format 11', () => {
     expect(v10.merchantRules[0]).not.toHaveProperty('work');
   });
 
-  it('refuses format 12, which a phone from after this one wrote', () => {
-    expect(backupSnapshotSchema.safeParse({ ...empty, version: 12 }).success).toBe(false);
+  it('refuses a snapshot newer than the supported format', () => {
+    expect(backupSnapshotSchema.safeParse({ ...empty, version: BACKUP_SNAPSHOT_VERSION + 1 }).success).toBe(false);
   });
 });

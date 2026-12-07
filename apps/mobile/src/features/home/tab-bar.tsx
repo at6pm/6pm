@@ -2,7 +2,6 @@ import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'reac
 import { Pressable, Text, View, type LayoutChangeEvent } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
-  interpolate,
   ReduceMotion,
   useAnimatedReaction,
   useAnimatedStyle,
@@ -25,9 +24,9 @@ import { HOME_TABS, TAB_META, type HomeTab } from './home-tabs';
 
 const PILL_MS = 250;
 /** How much the bar loses when it condenses: 64 → 52 pt tall, and the scan button beside it too. */
-const SHRINK = 12;
+const SHRINK = 0;
 /** How far an icon drops when the labels go, to sit in the middle of the shorter bar. */
-const ICON_DROP = 13;
+const ICON_DROP = 0;
 
 /**
  * The floating glass tab bar. Tap a tab to go there (tap the active one to scroll to the top),
@@ -197,7 +196,7 @@ export const TabBar = memo(function TabBar({
                 k={k}
                 on={k === highlighted}
                 selected={tab === active}
-                label={t(TAB_META[tab].label)}
+                label={tab === 'plan' ? 'Báo cáo' : t(TAB_META[tab].label)}
                 icon={TAB_META[tab].icon}
                 ink={palette.ink}
                 barMin={barMin}
@@ -244,7 +243,7 @@ function TabButton({
     transform: [{ translateY: ICON_DROP * barMin.get() }],
   }));
   const caption = useAnimatedStyle(() => ({
-    opacity: interpolate(barMin.get(), [0, 0.6], [1, 0], 'clamp'),
+    opacity: 1,
   }));
   return (
     <Animated.View style={[{ flex: 1 }, slot]}>

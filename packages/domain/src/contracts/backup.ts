@@ -49,7 +49,7 @@ export const BACKUP_FORMAT_VERSION = 1;
  * channel, witness, what happened, amount, time, bank code, account, payee, memo and words)
  * arrived in the same format, as optional fields.
  */
-export const BACKUP_SNAPSHOT_VERSION = 11;
+export const BACKUP_SNAPSHOT_VERSION = 12;
 
 /** AES-GCM: a 12-byte nonce in front of the ciphertext, a 16-byte tag behind it. */
 export const BACKUP_IV_BYTES = 12;
@@ -300,6 +300,12 @@ export const backupSnapshotSchema = z.strictObject({
    * kept photos; a spend whose photo is not here comes back without one.
    */
   photos: z.array(backupPhotoSchema).optional(),
+  /** Ordered photo links, introduced in snapshot format 12. */
+  spendPhotos: z.array(z.strictObject({
+    spendId: z.string().min(1),
+    name: z.string().regex(PHOTO_NAME),
+    sort: z.number().int().nonnegative(),
+  })).optional(),
 });
 export type BackupSnapshot = z.infer<typeof backupSnapshotSchema>;
 

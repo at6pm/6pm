@@ -14,15 +14,11 @@ import { ChoiceMenu, type MenuChoice } from '../../ui/primitives/choice-menu';
 import { DashedRule } from '../../ui/dashed-rule';
 import { FitWidth } from '../../ui/layout/fit-width';
 import { easeOut } from '../../ui/motion/curves';
-import { PaperEdge } from '../../ui/paper-edge';
 import { useTheme } from '../../ui/theme/theme';
 import { body, display, leading, mono, tabular } from '../../ui/type/fonts';
 import { AmountText } from './amount-text';
 
 export const TICKET_PAPER = '#fbf7ef';
-const INK = '#231a24';
-const SOFT = 'rgba(35,26,36,.5)';
-const LINE = 'rgba(35,26,36,.55)';
 /** The hint leaves as the first digit lands. */
 const HINT_OUT_MS = 120;
 
@@ -80,6 +76,9 @@ export function QuickTicket({
   readonly lineMenu?: TicketLineMenu;
 }) {
   const { palette } = useTheme();
+  const INK = palette.ink;
+  const SOFT = palette.inkSoft;
+  const LINE = palette.inkSoft;
   const typing = amount > 0;
   const hinted = useSharedValue(typing ? 0 : 1);
   useEffect(() => {
@@ -101,15 +100,13 @@ export function QuickTicket({
 
   return (
     <View>
-      <View style={{ transform: [{ scaleY: -1 }] }}>
-        <PaperEdge color={TICKET_PAPER} />
-      </View>
       <View
         style={{
           // The paper casts the shadow, not its torn edges, which would show it between the teeth.
-          boxShadow: '0 16px 24px rgba(20,10,30,.22)',
-          backgroundColor: TICKET_PAPER,
-          paddingTop: 8,
+
+          backgroundColor: palette.chipBg,
+          borderRadius: 20,
+          paddingTop: 14,
           paddingHorizontal: 18,
           paddingBottom: 12,
           gap: 10,
@@ -177,7 +174,7 @@ export function QuickTicket({
               value={note}
               onChangeText={onNote}
               placeholder={placeholder}
-              placeholderTextColor="rgba(35,26,36,.35)"
+              placeholderTextColor={SOFT}
               returnKeyType="done"
               style={{ fontSize: 17, fontWeight: '600', color: INK, padding: 0 }}
             />
@@ -197,7 +194,6 @@ export function QuickTicket({
           {badge}
         </View>
       </View>
-      <PaperEdge color={TICKET_PAPER} />
     </View>
   );
 }

@@ -72,6 +72,7 @@ export default function QuickAdd() {
   const edge = useEdgeSheet();
   const params = useLocalSearchParams<{
     fromPot?: string;
+    photoSource?: string;
     face?: string;
     /** Opened from the close's "It landed": the pay's amount, and the income it is the pay of. */
     amount?: string;
@@ -181,6 +182,13 @@ export default function QuickAdd() {
 
   // A photo clipped on the ticket waits until Keep it gives it to the spend.
   const waitingPhoto = useWaitingPhoto(saving);
+  const openedPhoto = useRef(false);
+
+  useEffect(() => {
+    if (openedPhoto.current || !params.photoSource) return;
+    openedPhoto.current = true;
+    waitingPhoto.pick(params.photoSource);
+  }, [params.photoSource]);
 
   /** Keep it on the money-in face: written and placed at once, never left for the close. */
   const keepIn = async () => {
@@ -239,7 +247,7 @@ export default function QuickAdd() {
       return;
     }
     haptics.success();
-    if (savedId !== null) waitingPhoto.keepWith(savedId);
+    if (savedId !== null) await waitingPhoto.keepWith(savedId);
     if (splitting && savedId !== null && !voice.incoming) {
       router.replace({ pathname: '/split', params: { spend: savedId } });
       return;
@@ -463,11 +471,9 @@ export default function QuickAdd() {
         ) : (
           <>
             <TicketWithPrint
-              photo={face === 'out' ? waitingPhoto.photo : null}
+              photos={face === 'out' ? waitingPhoto.photos : []}
               onPick={waitingPhoto.pick}
               onDrop={waitingPhoto.drop}
-              title={note.trim() || (category?.name ?? '')}
-              subtitle={stamp}
             >
               <Animated.View
                 entering={FadeInDown.delay(50).duration(450)}
