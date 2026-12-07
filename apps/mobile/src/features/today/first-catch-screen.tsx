@@ -1,3 +1,4 @@
+
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
@@ -33,14 +34,19 @@ import { FirstCatchListen } from '../onboarding/first-catch-listen';
 import { ownBankOf, tryWay } from '../onboarding/first-catch-try';
 import { onboardingPalette } from '../onboarding/onboarding-palette';
 import { OnboardingSky } from '../onboarding/onboarding-sky';
-import { CATCH_STEP } from '../onboarding/use-onboarding';
 import { useFirstCatch } from '../onboarding/use-first-catch';
 
 /**
- * "Set it up" or "Check it" from Today's reminder: onboarding's wait for a first catch again,
- * over the same dusk, with the ways walked in onboarding (sharing always). Back, Skip for now or
- * Continue close it; a catch that lands prints as receipt Nº 001, and Today's card folds away
- * behind it when a way that runs by itself caught it.
+ * First Catch is now a standalone setup screen.
+ * Keep the dusk appearance without depending on
+ * the removed onboarding catch step.
+ */
+const FIRST_CATCH_SKY_STEP = 4;
+
+/**
+ * "Set it up" or "Check it" from Today's reminder.
+ * Preserve the original automatic capture setup,
+ * receipt preview and navigation.
  */
 export function FirstCatchScreen() {
   const router = useRouter();
@@ -49,46 +55,100 @@ export function FirstCatchScreen() {
   const aiMode = useAiMode();
   const alertAccess = useAlertAccess();
   const { top, bottom, insets } = useDesignInsets();
-  // A phone's width, centred, on an opened folding phone or a tablet.
+
   const column = usePhoneColumn();
-  const pal = onboardingPalette(CATCH_STEP);
+  const pal = onboardingPalette(FIRST_CATCH_SKY_STEP);
+
   const since = useRef(new Date().toISOString());
-  const [setUp, setSetUp] = useState<readonly CatchWay[]>([]);
-  const [walked, setWalked] = useState<ListenWay | null>(null);
-  const [bankId, setBankId] = useState<string | null>(null);
+
+  const [setUp, setSetUp] =
+    useState<readonly CatchWay[]>([]);
+
+  const [walked, setWalked] =
+    useState<ListenWay | null>(null);
+
+  const [bankId, setBankId] =
+    useState<string | null>(null);
+
   const listen = useFirstCatch(true, since.current);
-  const catchWays = catchWaysFor(useHomeCurrency(), aiMode, nativeReach);
+
+  const catchWays = catchWaysFor(
+    useHomeCurrency(),
+    aiMode,
+    nativeReach,
+  );
+
   const ranBefore = useCaptureHealth()
-    .filter((row) => row.state.kind === 'caught' || row.state.kind === 'quiet')
+    .filter(
+      (row) =>
+        row.state.kind === 'caught' ||
+        row.state.kind === 'quiet',
+    )
     .map((row) => row.way)
-    .filter((way): way is 'alerts' | 'wallet' => way === 'alerts' || way === 'wallet');
-  // A test alert that came through the iPhone's Shortcut says bank alerts are set up, too.
-  const alertsProven = useAlertsProven() && alertAccess === null;
+    .filter(
+      (way): way is 'alerts' | 'wallet' =>
+        way === 'alerts' || way === 'wallet',
+    );
+
+  // A test alert from the iPhone Shortcut also
+  // confirms that bank alerts are set up.
+  const alertsProven =
+    useAlertsProven() && alertAccess === null;
+
   const ways = listenWaysOf(catchWays, [
     ...setUp,
     ...ranBefore,
-    ...(alertAccess === true || alertsProven ? (['alerts'] as const) : []),
+    ...(alertAccess === true || alertsProven
+      ? (['alerts'] as const)
+      : []),
   ]);
-  const setupWays = setupCardsOf(catchWays, ways, alertAccess, nativeReach.alertListener);
+
+  const setupWays = setupCardsOf(
+    catchWays,
+    ways,
+    alertAccess,
+    nativeReach.alertListener,
+  );
 
   useEffect(() => {
     void (async () => {
       const kept = await readFirstCatch(store.db);
+
       setSetUp((kept?.ways ?? []) as CatchWay[]);
-      setBankId(ownBankOf(await readWallets(store)));
+
+      setBankId(
+        ownBankOf(await readWallets(store)),
+      );
     })().catch(() => undefined);
   }, [store]);
 
   const close = () => {
     haptics.tap();
-    // A catch from a way that runs by itself just printed here: Today, under it, shows it seen.
-    if (listen.caught && isSelfRunningSource(listen.caught.source)) noteFirstCatchSeen();
+
+    if (
+      listen.caught &&
+      isSelfRunningSource(listen.caught.source)
+    ) {
+      noteFirstCatchSeen();
+    }
+
     router.back();
   };
+
   return (
-    <View style={{ flex: 1, backgroundColor: pal.sky[0] }}>
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: pal.sky[0],
+      }}
+    >
       <SystemBars dark />
-      <OnboardingSky step={CATCH_STEP} safeTop={insets.top} />
+
+      <OnboardingSky
+        step={FIRST_CATCH_SKY_STEP}
+        safeTop={insets.top}
+      />
+
       <View
         style={{
           flex: 1,
@@ -99,7 +159,13 @@ export function FirstCatchScreen() {
           paddingBottom: bottom(30),
         }}
       >
-        <View style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center' }}>
+        <View
+          style={{
+            minHeight: 44,
+            flexDirection: 'row',
+            alignItems: 'center',
+          }}
+        >
           <PressScale
             scaleTo={0.92}
             onPress={close}
@@ -115,9 +181,14 @@ export function FirstCatchScreen() {
               justifyContent: 'center',
             }}
           >
-            <Symbol name="arrow_back" size={22} color={pal.ink} />
+            <Symbol
+              name="arrow_back"
+              size={22}
+              color={pal.ink}
+            />
           </PressScale>
         </View>
+
         <FirstCatchListen
           pal={pal}
           ways={ways}
@@ -128,12 +199,27 @@ export function FirstCatchScreen() {
           access={nativeReach.alertListener}
           onTry={(way) => {
             setWalked(way);
-            tryWay(way, bankId, testAlertAvailable);
+
+            tryWay(
+              way,
+              bankId,
+              testAlertAvailable,
+            );
           }}
           onFix={(way) => {
             haptics.tap();
-            if (way === 'alerts' && nativeReach.alertListener) openAlertAccess();
-            else router.push({ pathname: '/capture-guide', params: { source: way } });
+
+            if (
+              way === 'alerts' &&
+              nativeReach.alertListener
+            ) {
+              openAlertAccess();
+            } else {
+              router.push({
+                pathname: '/capture-guide',
+                params: { source: way },
+              });
+            }
           }}
           onLater={close}
           onContinue={close}
