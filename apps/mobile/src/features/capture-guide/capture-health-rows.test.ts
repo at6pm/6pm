@@ -77,7 +77,7 @@ describe('the section Settings draws', () => {
     ).toBe(3);
   });
 
-  it('lights today for a catch made after midnight, before the money day turns', () => {
+  it('does not count a catch after midnight on the previous calendar day', () => {
     const tomorrow = addDays(today, 1);
     const [y = 0, m = 1, d = 1] = tomorrow.split('-').map(Number);
     const late = {
@@ -86,10 +86,30 @@ describe('the section Settings draws', () => {
       at: new Date(y, m - 1, d, 0, 40).toISOString(),
       detail: null,
     } as const;
+
     expect(
       section([late])
         .rows.find((r) => r.way === 'scan')
         ?.beats.at(-1),
-    ).toBe(1);
+    ).toBe(0);
+
+    expect(section([late]).total).toBe(0);
+  });
+
+  it('lights the new calendar day for a catch after midnight', () => {
+    const tomorrow = addDays(today, 1);
+    const [y = 0, m = 1, d = 1] = tomorrow.split('-').map(Number);
+    const early = {
+      source: 'qr',
+      day: tomorrow,
+      at: new Date(y, m - 1, d, 0, 40).toISOString(),
+      detail: null,
+    } as const;
+
+    const result = section([early], { today: tomorrow });
+    const scan = result.rows.find((r) => r.way === 'scan');
+
+    expect(scan?.beats.slice(-2)).toEqual([0, 1]);
+    expect(result.total).toBe(1);
   });
 });
