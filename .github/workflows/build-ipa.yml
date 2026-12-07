@@ -73,7 +73,27 @@ jobs:
 
       - name: Install CocoaPods
         working-directory: apps/mobile/ios
-        run: pod install
+        run: |
+          for attempt in 1 2 3 4 5; do
+            echo "CocoaPods attempt $attempt/5"
+
+            if curl -fsSL --connect-timeout 15 --max-time 30 https://github.com -o /dev/null; then
+              if pod install; then
+                echo "CocoaPods installed successfully"
+                exit 0
+              fi
+            else
+              echo "GitHub network unavailable"
+            fi
+
+            if [ "$attempt" -lt 5 ]; then
+              echo "Retrying in 30 seconds..."
+              sleep 30
+            fi
+          done
+
+          echo "::error::CocoaPods installation failed after 5 attempts"
+          exit 1
 
       - name: Build unsigned app
         working-directory: apps/mobile/ios
