@@ -1,3 +1,4 @@
+
 import AppIntents
 import Foundation
 
@@ -5,24 +6,19 @@ import Foundation
   import UIKit
 #endif
 
-/// A screen of the app, opened through its own scheme (`sixpm://scan`, `sixpm-dev://` for 6pm
-/// Dev). From inside the app a universal link would leave for Safari; the scheme stays here, and
-/// the router reads it the same way whether the app was running or not.
+/// Opens a screen using SpendMate's URL scheme.
 enum AppScreen {
   @MainActor
   static func open(_ path: String) async {
-    // Only the app links the Surfaces module. These intents open the app, so iOS runs them there;
-    // the widget extension builds them only so its controls can name them.
     #if canImport(Surfaces)
-      let scheme = GroupFiles.appBundleId.hasSuffix(".dev") ? "sixpm-dev" : "sixpm"
+      let scheme = "spendmate"
       guard let url = URL(string: "\(scheme)://\(path)") else { return }
       await UIApplication.shared.open(url)
     #endif
   }
 }
 
-/// "Scan QR in 6pm": opens Scan to pay. Built into the app and the widget extension, as a control
-/// that opens its app must be: iOS brings the app forward, runs `perform()` there and is done.
+/// Opens the QR scanner.
 struct OpenScanIntent: AppIntent {
   static let title = LocalizedStringResource("scan.title", table: "Intents")
   static let description = IntentDescription(
@@ -39,7 +35,7 @@ struct OpenScanIntent: AppIntent {
   }
 }
 
-/// "Quick add in 6pm": opens Quick add, the same way.
+/// Opens the quick transaction entry screen.
 struct OpenQuickAddIntent: AppIntent {
   static let title = LocalizedStringResource("quickAdd.title", table: "Intents")
   static let description = IntentDescription(
