@@ -1,9 +1,10 @@
-/** The share extension: a bank receipt (image, PDF or text) shared from any app. */
+
+/** SpendMate share extension. */
 /** @type {import('@bacons/apple-targets/app.plugin').ConfigFunction} */
 module.exports = (config) => ({
   type: 'share',
   bundleIdentifier: '.share',
-  displayName: '6pm',
+  displayName: 'SpendMate',
   deploymentTarget: '17.0',
   frameworks: ['Vision', 'PDFKit', 'JavaScriptCore', 'UniformTypeIdentifiers', 'SwiftUI'],
   entitlements: {
