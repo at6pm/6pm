@@ -82,11 +82,11 @@ describe('remind me on an owed line', () => {
     expect(planned(store).some((n) => n.kind === 'reminders')).toBe(false);
   });
 
-  it('sends payday and the close reminders beside it, all from the one plan', async () => {
+  it('sends payday reminders without daily close reminders', async () => {
     const { store } = await open();
     const kinds = planned(store).map((n) => n.kind);
     expect(kinds).toContain('payday');
-    expect(kinds.filter((k) => k === 'close').length).toBeGreaterThan(1);
+    expect(kinds).not.toContain('close');
   });
 });
 
