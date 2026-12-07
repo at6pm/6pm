@@ -242,7 +242,7 @@ describe('importInbox', () => {
   it('files a capture made after midnight under the money day it happened on', async () => {
     const item = tap({ at: new Date(2026, 9, 12, 1, 15).toISOString() });
     await run(memoryInbox([item]));
-    expect((await store.tables.spends.get(item.id))?.day).toBe(TODAY);
+    expect((await store.tables.spends.get(item.id))?.day).toBe('2026-10-12');
   });
 
   it('names a shared receipt through enrich, and only a shared one', async () => {
