@@ -1,7 +1,6 @@
 import { randomUUID } from 'expo-crypto';
 
 import {
-  billDueIn,
   lastMonthAfter,
   payCycleOn,
   type BankWork,
@@ -172,14 +171,14 @@ async function setUp(
 
     await seedStarterCategories(store, language);
 
-    // A bill whose day in this pay cycle has already gone by was paid before 6pm started
-    // counting: it is not shown overdue.
+    // SpendMate never assumes a bill has already been paid.
+    // Payment must be confirmed by the user.
     const cycle = payCycleOn(today, answers.payday);
     const bills = await tables.bills.all();
     let sort = bills.reduce((max, b) => Math.max(max, b.sort + 1), 0);
     for (const bill of answers.bills) {
       const dueDay = bill.dueDay ?? FIRST_DUE_DAY;
-      const paid = billDueIn(cycle, dueDay) < today;
+      const paid = false;
       await tables.bills.put({
         id: randomUUID(),
         name: bill.name,
