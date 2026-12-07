@@ -1,0 +1,146 @@
+name: Build 6PM IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 120
+
+    env:
+      APP_VARIANT: e2e-test
+      CI: "true"
+      SENTRY_DISABLE_AUTO_UPLOAD: "true"
+      SENTRY_ALLOW_FAILURE: "true"
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12.6.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.21.0
+          cache: pnpm
+
+      - name: Select Xcode
+        run: |
+          if [ -d /Applications/Xcode_27.1.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.1.app
+          elif [ -d /Applications/Xcode_27.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.app
+          fi
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Configure standalone app
+        working-directory: apps/mobile
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+
+          p = Path("app.config.ts")
+          s = p.read_text()
+
+          s = s.replace(
+              "ai.sixpm.app.dev",
+              "com.nbhoang100.sixpm"
+          )
+
+          s = s.replace(
+              "name: '6pm Dev'",
+              "name: '6pm Personal'"
+          )
+
+          s = s.replace(
+              "increasedMemory: true",
+              "increasedMemory: false"
+          )
+
+          s = s.replace(
+              "usesAppleSignIn: true",
+              "usesAppleSignIn: false"
+          )
+
+          p.write_text(s)
+          PY
+
+      - name: Generate iOS project
+        working-directory: apps/mobile
+        run: |
+          pnpm exec expo prebuild \
+            --platform ios \
+            --clean \
+            --no-install
+
+      - name: Install CocoaPods
+        working-directory: apps/mobile/ios
+        run: pod install
+
+      - name: Build unsigned app
+        working-directory: apps/mobile/ios
+        run: |
+          WORKSPACE=$(find . -maxdepth 1 -name "*.xcworkspace" | head -1)
+
+          SCHEME=$(xcodebuild \
+            -workspace "$WORKSPACE" \
+            -list -json | python3 -c \
+            'import json,sys; print(json.load(sys.stdin)["workspace"]["schemes"][0])')
+
+          echo "Workspace: $WORKSPACE"
+          echo "Scheme: $SCHEME"
+
+          set -o pipefail
+
+          xcodebuild \
+            -workspace "$WORKSPACE" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Package IPA
+        run: |
+          APP=$(find "$RUNNER_TEMP/build/Build/Products/Release-iphoneos" \
+            -maxdepth 1 -name "*.app" | head -1)
+
+          test -n "$APP"
+
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry 6PM-2.2.3.ipa Payload
+
+          ls -lh 6PM-2.2.3.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v5
+        with:
+          name: 6PM-2.2.3-iOS
+          path: 6PM-2.2.3.ipa
+          retention-days: 14
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: Build-Log
+          path: ${{ runner.temp }}/build.log
+          if-no-files-found: ignore
