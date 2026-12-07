@@ -37,7 +37,7 @@ const APPLE_TEAM_ID = 'YFND2EEW8S';
 const IOS_DEPLOYMENT_TARGET = '17.0';
 
 const DEV: VariantConfig = {
-  name: '6pm Dev',
+  name: 'Ví Nhỏ',
   bundleIdentifier: 'ai.sixpm.app.dev',
   androidPackage: 'app.at6pm.dev',
   appGroup: 'group.ai.sixpm.app.dev',
@@ -52,7 +52,7 @@ const VARIANTS: Record<AppVariant, VariantConfig> = {
   dev: DEV,
   'e2e-test': { ...DEV, updates: false },
   prd: {
-    name: '6pm',
+    name: 'Ví Nhỏ',
     bundleIdentifier: 'ai.sixpm.app',
     androidPackage: 'app.at6pm',
     appGroup: 'group.ai.sixpm.app',
