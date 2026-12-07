@@ -8,6 +8,12 @@ on:
       - spendmate-v2.3.0
     paths:
       - '.github/workflows/check-types.yml'
+      - 'apps/mobile/src/**'
+      - 'apps/mobile/app.config.ts'
+      - 'apps/mobile/package.json'
+      - 'packages/**'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
 
 permissions:
   contents: read
