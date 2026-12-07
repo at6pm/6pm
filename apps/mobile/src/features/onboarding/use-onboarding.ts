@@ -67,6 +67,7 @@ export const COMPANION_STEP = 4;
 
 export const LAST_STEP = STEP_COUNT - 1;
 export const SHOWN_STEPS = STEP_COUNT;
+export const CATCH_STEP = LAST_STEP;
 
 export function shownIndex(step: number): number {
   return Math.max(0, Math.min(LAST_STEP, step));
