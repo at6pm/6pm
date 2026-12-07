@@ -111,7 +111,7 @@ const COMPANION_ICONS = [
 }));
 
 /** The page colour behind the first frame: the Golden Hour night sheet, so launch never flashes. */
-const LAUNCH_BACKGROUND = '#1a0f1c';
+const LAUNCH_BACKGROUND = '#005548';
 
 /** Golden Hour's accent (`@6pm/theme`), which this config cannot import. */
 const NOTIFICATION_ACCENT = '#ff8552';
