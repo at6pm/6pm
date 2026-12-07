@@ -1,4 +1,4 @@
-import { useRouter, type Href } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, {
@@ -8,8 +8,7 @@ import Animated, {
   withTiming,
   type AnimatedRef,
 } from 'react-native-reanimated';
-
-import { clockOf, hourOf, type DailyNumber } from '@6pm/domain';
+import type { DailyNumber } from '@6pm/domain';
 import { useMoney, useMoneyActions } from '../../data/money-provider';
 import { useI18n } from '../../i18n/i18n';
 import { useClock } from '../../ui/theme/clock';
@@ -26,7 +25,7 @@ import { FirstCatchCard } from './first-catch-card';
 import { PullToAdd, usePullToAdd } from './pull-to-add';
 import { TodayHero } from './today-hero';
 import { TodayList } from './today-list';
-import { spreadYesterdayOf, todayView, type WeekDay } from './today-view';
+import { spreadYesterdayOf, todayView } from './today-view';
 import { useSpendLabels } from './use-spend-rows';
 import { useOpenAsk, useOpenSpend } from '../duo/spread-pane';
 import { useTryingOn } from '../looks/look-settings-provider';
@@ -63,16 +62,16 @@ export function TodayPage({
   /** Switches the home surface to the Diary tab; the day to show is already requested. */
   readonly onOpenDiary?: () => void;
 }) {
-  const { palette, serious } = useTheme();
+  const { palette } = useTheme();
   const router = useRouter();
   const openSpend = useOpenSpend();
   const openAsk = useOpenAsk();
-  const { closeHour, dayDate } = useClock();
+  const { closeHour } = useClock();
   const snap = useMoney();
   const actions = useMoneyActions();
   const run = useRunAction();
   const offerUndo = useOfferUndo();
-  const { t, language } = useI18n();
+  const { t } = useI18n();
   const parked = useParkedClose(snap.today);
   const season = useNewYear();
   const { pulling, leave } = usePullToAdd(onQuickAdd);
@@ -87,25 +86,6 @@ export function TodayPage({
   const spreadYesterday = spreadYesterdayOf(snap);
   // The first spend caught by itself, seen here, is the moment the store's rating prompt asks.
   useFirstCatchRating();
-  // While the tonight card holds the day's state (due at six, late, paused), the companion speaks
-  // from its tile and the bubble steps aside: the bubble never restates the card.
-  const cardSpeaks =
-    !serious &&
-    view.moment !== 'closed' &&
-    (parked !== null || view.moment === 'due' || view.moment === 'open' || view.moment === 'late');
-  const monthName = inSentence(
-    new Intl.DateTimeFormat(localeOf(language), { month: 'long' }).format(dayDate),
-    language,
-  );
-  const showDiary = (target: string) => {
-    requestDiaryDay(target);
-    onOpenDiary?.();
-  };
-  const openWeekDay = (w: WeekDay) => {
-    if (w.closed) showDiary(w.day);
-    else if (w.isToday) router.push('/close');
-    else if (w.missed) router.push(`/missed-day?day=${w.day}` as Href);
-  };
   const { y } = useHomeScroll();
   const parallax = useAnimatedStyle(() => ({
     transformOrigin: '50% 100%',
@@ -151,16 +131,16 @@ export function TodayPage({
           <Animated.View
             style={[
               {
-                minHeight: 540,
-                borderTopLeftRadius: 40,
-                borderTopRightRadius: 40,
+                minHeight: 400,
+                borderTopLeftRadius: 24,
+                borderTopRightRadius: 24,
                 backgroundColor: palette.sheet,
                 boxShadow: 'inset 0 1px 0 rgba(255,255,255,.06)',
                 // The companion's greeting keeps its own room under it.
-                paddingTop: snap.plan ? 20 : 92,
+                paddingTop: 16,
                 paddingHorizontal: 16,
-                paddingBottom: 128,
-                gap: 28,
+                paddingBottom: 110,
+                gap: 16,
               },
               sheetFade,
             ]}
