@@ -18,7 +18,7 @@ export const frWork: { readonly [Key in keyof typeof enWork]: Entry } = {
   'work.key.always': 'Toujours le travail',
   'work.key.alwaysSub': 'arrive tamponné',
   'work.key.sometimes': 'Parfois',
-  'work.key.sometimesSub': '6pm demande, une touche',
+  'work.key.sometimesSub': 'SpendMate demande, une touche',
   'work.key.never': 'Jamais',
   'work.key.neverSub': 'jamais demandé',
   'work.close.hint': 'À droite pour le garder · touche le tampon si c’était pour le travail',

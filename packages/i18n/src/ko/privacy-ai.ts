@@ -3,7 +3,7 @@ import type { enPrivacyAi } from '../en-privacy-ai';
 
 // Plain, exact wording about what leaves the phone; "Claude" and "AI" keep their names.
 export const koPrivacyAi: { readonly [Key in keyof typeof enPrivacyAi]: Entry } = {
-  'privacy.ai.title': '6pm은 어디서 생각할까요?',
+  'privacy.ai.title': 'SpendMate은 어디서 생각할까요?',
   'privacy.ai.sub': '질문과 짝꿍의 말이 만들어지는 곳이에요. 설정에서 언제든 바꿀 수 있어요.',
   'privacy.ai.server.title': 'Claude와 함께, 저희 서버에서',
   'privacy.ai.server.text':

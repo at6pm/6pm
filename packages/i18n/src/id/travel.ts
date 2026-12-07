@@ -22,9 +22,9 @@ export const idTravel: { readonly [Key in keyof typeof enTravel]: Entry } = {
   'travel.quick.underneathStale': 'sekitar {amount} · kurs dari {date}',
   'travel.quick.currency': 'Ganti mata uang',
   'travel.scan.body':
-    'Bayar di aplikasi bankmu: sebagian besar bank Vietnam menerimanya. 6pm mencatatnya dalam {symbol} dengan ₫ di bawahnya.',
+    'Bayar di aplikasi bankmu: sebagian besar bank Vietnam menerimanya. SpendMate mencatatnya dalam {symbol} dengan ₫ di bawahnya.',
   'travel.scan.bodyAway':
-    'Bayar dengan cara yang biasa dipakai di sana. 6pm mencatatnya dalam {symbol} dengan {home} di bawahnya.',
+    'Bayar dengan cara yang biasa dipakai di sana. SpendMate mencatatnya dalam {symbol} dengan {home} di bawahnya.',
   'travel.scan.keep': 'Dibayar · simpan {amount}',
   'travel.scan.logIn': 'Catat dalam {symbol}',
 };

@@ -33,8 +33,8 @@ export const thOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
 
   'owed.cover.title': 'เลี้ยง {amount} ของ {name} ไหม?',
   'owed.cover.titleNoName': 'เลี้ยง {amount} นี้ไหม?',
-  'owed.cover.sub': '{name} จะไม่ได้ยินอะไรจาก 6pm',
-  'owed.cover.subNoName': 'จะไม่มีใครได้ยินอะไรจาก 6pm',
+  'owed.cover.sub': '{name} จะไม่ได้ยินอะไรจาก SpendMate',
+  'owed.cover.subNoName': 'จะไม่มีใครได้ยินอะไรจาก SpendMate',
   'owed.cover.yours': 'ของคุณ',
   'owed.cover.theirs': 'ของ {name}',
   'owed.cover.today': '+{amount} ในวันนี้',
@@ -55,7 +55,7 @@ export const thOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.ask.close': 'ปิด',
   'owed.ask.message': 'ส่วนของเธอสำหรับ {spend} คือ {amount} สแกนโค้ดในแอปธนาคารเพื่อโอนคืนนะ',
   'owed.ask.messagePlain': 'ส่วนของเธอสำหรับ {spend} คือ {amount}',
-  'owed.ask.madeWith': 'ทำด้วย 6pm',
+  'owed.ask.madeWith': 'ทำด้วย SpendMate',
   'owed.ask.noAccount': 'จะให้โอนเข้าบัญชีไหน? เพิ่มบัญชีก่อนนะ',
   'owed.ask.badAccount': 'บัญชีนี้สร้าง VietQR ไม่ได้ ตรวจสอบในการตั้งค่า',
 

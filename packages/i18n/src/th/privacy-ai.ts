@@ -3,7 +3,7 @@ import type { enPrivacyAi } from '../en-privacy-ai';
 
 // Plain and reassuring: this is a privacy choice, so no jokes. Settings is การตั้งค่า, as on the iPhone.
 export const thPrivacyAi: { readonly [Key in keyof typeof enPrivacyAi]: Entry } = {
-  'privacy.ai.title': 'ให้ 6pm คิดที่ไหนดี?',
+  'privacy.ai.title': 'ให้ SpendMate คิดที่ไหนดี?',
   'privacy.ai.sub': 'ที่ที่คำถามและคำพูดของเพื่อนคู่ใจถูกประมวลผล เปลี่ยนได้ทุกเมื่อในการตั้งค่า',
   'privacy.ai.server.title': 'บนเซิร์ฟเวอร์ของเรา กับ Claude',
   'privacy.ai.server.text':

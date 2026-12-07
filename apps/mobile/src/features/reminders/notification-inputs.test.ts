@@ -221,12 +221,12 @@ describe('recurring bill reminders', () => {
     })[0]?.body).toContain('500000');
   });
 
-  it('recognises bill reminders and opens budget management', async () => {
+  it('recognises bill reminders and opens recurring bills', async () => {
     const { store } = await openBill();
     const id = requests(store)[0]!.id;
     expect(kindOfNotification(id)).toBe('reminders');
     expect(
       routeForTappedNotification(id, NOON, store.getSnapshot()),
-    ).toBe('/budget-plan');
+    ).toBe('/fixed-bills');
   });
 });

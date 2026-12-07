@@ -3,14 +3,14 @@ import type { enReceiptEmail } from '../en-receipt-email';
 
 export const jaReceiptEmail: { readonly [Key in keyof typeof enReceiptEmail]: Entry } = {
   'receiptEmail.copy': 'アドレスをコピー',
-  'receiptEmail.share': '6pmのアドレスを共有',
+  'receiptEmail.share': 'SpendMateのアドレスを共有',
   'receiptEmail.offline': 'オンラインになるとアドレスが表示されます',
   'receiptEmail.from': '{address}から',
   'receiptEmail.deviceMode': 'AIがこのiPhoneの中だけの間はオフ',
   'receiptEmail.deviceMode.body':
-    'レシートメールはサーバーでメールを読む必要があるため、6pmがAIをこのiPhoneの中だけで使っている間はオフになります。代わりにレシートを共有するか、スキャンしてください。',
+    'レシートメールはサーバーでメールを読む必要があるため、SpendMateがAIをこのiPhoneの中だけで使っている間はオフになります。代わりにレシートを共有するか、スキャンしてください。',
   'receiptEmail.check.title': '{provider}が{address}からの転送の確認を求めています',
-  'receiptEmail.check.titleNoAddress': '{provider}が6pmへの転送の確認を求めています',
+  'receiptEmail.check.titleNoAddress': '{provider}がSpendMateへの転送の確認を求めています',
   'receiptEmail.check.code': '確認コード',
   'receiptEmail.check.copy': 'コピー',
   'receiptEmail.check.copyLabel': '確認コードをコピー',

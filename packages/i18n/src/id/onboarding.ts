@@ -17,7 +17,7 @@ export const idOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
 
   'onboarding.privacy.title': 'Uangmu tetap di ponselmu.',
   'onboarding.privacy.sub':
-    '6pm tidak menyimpan salinan pengeluaranmu. Tanpa iklan, tak ada yang dijual.',
+    'SpendMate tidak menyimpan salinan pengeluaranmu. Tanpa iklan, tak ada yang dijual.',
   'onboarding.privacy.phone': 'Hanya di iPhone ini',
   'onboarding.privacy.phoneSub': 'Tanpa akun, tanpa daftar apa pun',
   'onboarding.privacy.backup': 'Cadangan yang hanya bisa kamu buka',
@@ -25,7 +25,7 @@ export const idOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.privacy.source': 'Sumber terbuka',
   'onboarding.privacy.sourceSub': 'Baca setiap barisnya di GitHub',
   'onboarding.privacy.foot':
-    'Struk yang diteruskan lewat email, notifikasi bank, dan pertanyaan Tanya 6pm lewat server kami untuk dibaca, lalu dihapus.',
+    'Struk yang diteruskan lewat email, notifikasi bank, dan pertanyaan Tanya SpendMate lewat server kami untuk dibaca, lalu dihapus.',
   'onboarding.privacy.cta': 'Mengerti',
 
   'onboarding.income.title': 'Uang masuk',
@@ -113,15 +113,15 @@ export const idOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
 
   'onboarding.wallets.title': 'Kamu biasa bayar pakai apa?',
   'onboarding.wallets.sub':
-    'Supaya 6pm mengenali struk dan kode QR-nya. Pilih semua yang kamu pakai.',
+    'Supaya SpendMate mengenali struk dan kode QR-nya. Pilih semua yang kamu pakai.',
   'onboarding.wallets.cash': 'Tunai',
 
-  'onboarding.catch.title': 'Cara 6pm menangkap pengeluaran',
+  'onboarding.catch.title': 'Cara SpendMate menangkap pengeluaran',
   'onboarding.catch.sub':
     'Sebagian besar masuk sendiri, lalu menunggu di Kotak masuk untuk dicek semenit jam {time}.',
   'onboarding.catch.auto.title': 'Biarkan pembayaranmu tercatat sendiri',
   'onboarding.catch.auto.body':
-    'Perlu beberapa langkah untuk mengatur dan mengeceknya. Tapi sepadan: 6pm paling berguna saat pembayaran masuk sendiri. Coba beberapa hari, nanti terasa.',
+    'Perlu beberapa langkah untuk mengatur dan mengeceknya. Tapi sepadan: SpendMate paling berguna saat pembayaran masuk sendiri. Coba beberapa hari, nanti terasa.',
   'onboarding.catch.readyNothing': 'Siap, tidak perlu diatur',
   'onboarding.catch.ready': 'Siap',
   'onboarding.catch.seeHow': 'Lihat caranya',
@@ -133,7 +133,7 @@ export const idOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.catch.share.tab': 'Bagikan',
   'onboarding.catch.share.title': 'Bagikan struk',
   'onboarding.catch.share.body':
-    'Bagikan struk bank, foto, atau PDF ke 6pm, beberapa sekaligus. iPhone-mu yang membacanya.',
+    'Bagikan struk bank, foto, atau PDF ke SpendMate, beberapa sekaligus. iPhone-mu yang membacanya.',
   'onboarding.catch.share.receipt': 'BUKTI TRANSFER',
   'onboarding.catch.wallet.tab': 'Apple Pay',
   'onboarding.catch.wallet.title': 'Tap Apple Pay',
@@ -182,7 +182,7 @@ export const idOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
 
   'onboarding.reveal.kicker': 'Aman dipakai tiap hari',
   'onboarding.reveal.seeYou': 'Sudah, itu saja. Sampai jumpa jam {time}.',
-  'onboarding.reveal.noReminder': 'Tanpa pengingat. Buka 6pm sekitar jam {time}.',
+  'onboarding.reveal.noReminder': 'Tanpa pengingat. Buka SpendMate sekitar jam {time}.',
   'onboarding.reveal.bills': 'Tagihan',
   'onboarding.reveal.future': 'Masa depanmu',
   'onboarding.reveal.spend': 'Untuk dipakai',
@@ -190,7 +190,7 @@ export const idOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
     other:
       '{income} masuk, dikurangi tagihan dan kamu di masa depan, dibagi rata ke {count} hari sampai gajian.',
   },
-  'onboarding.reveal.open': 'Buka 6pm',
+  'onboarding.reveal.open': 'Buka SpendMate',
   'onboarding.reveal.sincePayday': 'Sejak gajian {date}, sudah terpakai sekitar {amount}',
   'onboarding.reveal.sincePaydayEdit': 'Ubah yang terpakai sejak gajian',
   'onboarding.reveal.sincePaydayHint': 'Tidak termasuk tagihan. Kira-kira saja.',

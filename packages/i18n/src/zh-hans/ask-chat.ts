@@ -14,11 +14,11 @@ export const zhHansAskChat: { readonly [Key in keyof typeof enAskChat]: Entry } 
   'ask.chat.offTopic.soft': '这个不归我管。不过钱的事？我随时奉陪。',
   'ask.chat.offTopic.cheeky': '这不归我管。不如问问我你的钱都去哪儿了 👀',
   'ask.chat.offTopic.roast': '我是预算，不是搜索引擎。问问你的支出吧。',
-  'ask.chat.offTopic.plain': '我只能帮你处理 6pm 里和钱有关的事。',
+  'ask.chat.offTopic.plain': '我只能帮你处理 SpendMate 里和钱有关的事。',
   'ask.chat.identity':
-    '我是你在 6pm 里的小伙伴。我给你的每个数字，都是在你的手机上根据你自己的支出算出来的。我是程序，不是真人。',
+    '我是你在 SpendMate 里的小伙伴。我给你的每个数字，都是在你的手机上根据你自己的支出算出来的。我是程序，不是真人。',
   'ask.chat.privacy':
-    '我看不到你的银行账户。我只知道 6pm 里的内容，而这些都留在你的手机上。为了读懂一个问题，我们的服务器会看到这个问题，以及你的分类和罐子名称；为了写一句话，只会用到其中的几条信息。',
+    '我看不到你的银行账户。我只知道 SpendMate 里的内容，而这些都留在你的手机上。为了读懂一个问题，我们的服务器会看到这个问题，以及你的分类和罐子名称；为了写一句话，只会用到其中的几条信息。',
   'ask.chat.venting.soft': '听起来好沉重。你不是一个人在扛。',
   'ask.chat.venting.cheeky': '这把有点难。深呼吸：这只是个数字，不是判决书。',
   'ask.chat.venting.plain': '为钱发愁，是真实的压力。',

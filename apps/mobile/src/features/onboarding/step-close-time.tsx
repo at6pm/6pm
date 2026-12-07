@@ -111,7 +111,7 @@ export function StepCloseTime({
           <AppIconImage size={38} radius={10} />
           <View style={{ flex: 1, gap: 2 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <Text style={{ ...body(14, 650), color: pal.ink }}>6pm</Text>
+              <Text style={{ ...body(14, 650), color: pal.ink }}>SpendMate</Text>
               <Text style={{ ...body(14), opacity: 0.6, color: pal.ink }}>
                 {t('onboarding.close.now')}
               </Text>

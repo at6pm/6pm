@@ -33,11 +33,11 @@ describe('the question about bank alerts gone quiet', () => {
 
   it('asks about notification access on Android, which has no automation, in every tone', () => {
     expect(quietWords(notice, on('android'))).toBe(
-      'Nothing from MB Bank in 3 days. Does 6pm still have notification access?',
+      'Nothing from MB Bank in 3 days. Does SpendMate still have notification access?',
     );
     for (const tone of ['soft', 'cheeky', 'roast', 'plain'] as const) {
       const words = quietWords(notice, { ...on('android', 'vi'), tone });
-      expect(words).toContain('6pm');
+      expect(words).toContain('SpendMate');
       expect(words).not.toMatch(/phím tắt/i);
     }
   });

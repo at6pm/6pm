@@ -18,7 +18,7 @@ export const esTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.intro.sub':
     'Comparte un frasco con la persona con la que ahorras. Los dos ponéis dinero, y cada uno ve quién puso qué. Tus días siguen en tu teléfono.',
   'together.intro.note':
-    'Iniciar sesión con Apple solo se usa para Presupuesto en pareja. 6pm te pide tu nombre, nunca tu correo.',
+    'Iniciar sesión con Apple solo se usa para Presupuesto en pareja. SpendMate te pide tu nombre, nunca tu correo.',
   'together.signIn.failed': 'No se ha podido iniciar sesión con Apple. Inténtalo de nuevo.',
   'together.signIn.unavailable': 'Iniciar sesión con Apple no está disponible en este iPhone.',
 
@@ -29,7 +29,7 @@ export const esTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.paired.sub': { one: '1 frasco compartido', other: '{count} frascos compartidos' },
   'together.invite': 'Invitar a alguien',
   'together.invite.again': 'Enviar un enlace nuevo',
-  'together.invite.message': 'Ahorra conmigo en 6pm: {url}',
+  'together.invite.message': 'Ahorra conmigo en SpendMate: {url}',
   'together.invite.note': 'Un enlace de invitación sirve una vez, durante 7 días.',
   'together.offline': 'Sin conexión. Esto es lo último que viste.',
 
@@ -66,7 +66,7 @@ export const esTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.deleteAccount': 'Eliminar cuenta de Presupuesto en pareja',
   'together.deleteConfirm': 'Toca otra vez para eliminar tu cuenta',
   'together.delete.note':
-    'Elimina tu inicio de sesión y todo lo que compartes, y avisa a Apple de que 6pm ya no usa tu Apple ID. Tus días siguen en este teléfono.',
+    'Elimina tu inicio de sesión y todo lo que compartes, y avisa a Apple de que SpendMate ya no usa tu Apple ID. Tus días siguen en este teléfono.',
   'together.kept.title': 'Guardado en este iPhone',
   'together.kept.sub':
     'Lo que has puesto en frascos compartidos: {amount}. Se queda aquí aunque el frasco desaparezca.',

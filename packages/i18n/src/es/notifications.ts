@@ -118,7 +118,7 @@ export const esNotifications: { readonly [Key in keyof typeof enNotifications]: 
   'notify.settings.turnOn': 'Activar',
   'notify.settings.offInSettings': 'Desactivadas en Ajustes',
   'notify.settings.offSub': 'No te llega nada hasta que las actives.',
-  'notify.settings.kinds': 'Qué envía 6pm',
+  'notify.settings.kinds': 'Qué envía SpendMate',
   'notify.kind.close': 'Aviso de cierre',
   'notify.kind.close.sub': 'Cada día a las {time}, con las novedades del día',
   'notify.kind.payday': 'Día de cobro',

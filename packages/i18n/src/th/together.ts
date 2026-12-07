@@ -15,7 +15,7 @@ export const thTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.intro.sub':
     'ใช้โหลร่วมกับคนที่คุณออมด้วย ทั้งสองคนหยอดได้ และเห็นว่าใครหยอดไปเท่าไหร่ ส่วนวันของคุณเองยังอยู่บนโทรศัพท์ของคุณ',
   'together.intro.note':
-    'ลงชื่อเข้าด้วย Apple ใช้แค่กับงบด้วยกันเท่านั้น 6pm ขอแค่ชื่อต้นของคุณ ไม่เคยขออีเมล',
+    'ลงชื่อเข้าด้วย Apple ใช้แค่กับงบด้วยกันเท่านั้น SpendMate ขอแค่ชื่อต้นของคุณ ไม่เคยขออีเมล',
   'together.signIn.failed': 'ลงชื่อเข้าด้วย Apple ไม่สำเร็จ ลองอีกครั้งนะ',
   'together.signIn.unavailable': 'iPhone เครื่องนี้ใช้ ลงชื่อเข้าด้วย Apple ไม่ได้',
 
@@ -25,7 +25,7 @@ export const thTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.paired.sub': { other: 'โหลร่วม {count} ใบ' },
   'together.invite': 'ชวนใครสักคน',
   'together.invite.again': 'ส่งลิงก์ชวนใหม่',
-  'together.invite.message': 'มาออมด้วยกันใน 6pm นะ: {url}',
+  'together.invite.message': 'มาออมด้วยกันใน SpendMate นะ: {url}',
   'together.invite.note': 'ลิงก์ชวนใช้ได้ครั้งเดียว ภายใน 7 วัน',
   'together.offline': 'ออฟไลน์อยู่ นี่คือข้อมูลที่คุณเห็นล่าสุด',
 
@@ -62,13 +62,13 @@ export const thTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.deleteAccount': 'ลบบัญชีงบด้วยกัน',
   'together.deleteConfirm': 'แตะอีกครั้งเพื่อลบบัญชีของคุณ',
   'together.delete.note':
-    'ลบการลงชื่อเข้าและทุกอย่างที่คุณแชร์ และแจ้ง Apple ว่า 6pm ไม่ใช้ Apple ID ของคุณแล้ว ส่วนวันของคุณเองยังอยู่บนโทรศัพท์เครื่องนี้',
+    'ลบการลงชื่อเข้าและทุกอย่างที่คุณแชร์ และแจ้ง Apple ว่า SpendMate ไม่ใช้ Apple ID ของคุณแล้ว ส่วนวันของคุณเองยังอยู่บนโทรศัพท์เครื่องนี้',
   'together.kept.title': 'เก็บไว้บน iPhone เครื่องนี้',
   'together.kept.sub': 'ที่คุณหยอดลงโหลร่วม: {amount} ยังอยู่ตรงนี้แม้โหลจะไม่มีแล้ว',
 
   'together.join.title': 'เข้าร่วมงบด้วยกัน',
   'together.join.sub':
-    'มีคนชวนคุณมาใช้โหลร่วมใน 6pm ลงชื่อเข้าด้วย Apple เพื่อเข้าร่วม ส่วนวันของคุณเองยังอยู่บนโทรศัพท์ของคุณ',
+    'มีคนชวนคุณมาใช้โหลร่วมใน SpendMate ลงชื่อเข้าด้วย Apple เพื่อเข้าร่วม ส่วนวันของคุณเองยังอยู่บนโทรศัพท์ของคุณ',
   'together.join.button': 'เข้าร่วม',
   'together.join.expired': 'ลิงก์ชวนนี้หมดอายุแล้ว ขอลิงก์ใหม่นะ',
   'together.join.used': 'ลิงก์ชวนนี้ถูกใช้ไปแล้ว ขอลิงก์ใหม่นะ',
@@ -77,7 +77,7 @@ export const thTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.join.paired': 'คุณใช้โหลร่วมอยู่แล้ว ออกจากงบด้วยกันก่อน แล้วเปิดลิงก์อีกครั้ง',
   'together.join.missing': 'ลิงก์ชวนนี้ใช้ไม่ได้ ขอลิงก์ใหม่นะ',
 
-  'together.error.offline': 'ติดต่อ 6pm ไม่ได้ ไม่มีอะไรเปลี่ยน',
+  'together.error.offline': 'ติดต่อ SpendMate ไม่ได้ ไม่มีอะไรเปลี่ยน',
   'together.error.failed': 'ทำไม่สำเร็จ ไม่มีอะไรเปลี่ยน',
   'together.ended': 'งบด้วยกันสิ้นสุดแล้ว ส่วนที่คุณหยอดไว้ยังอยู่บนโทรศัพท์เครื่องนี้',
   'together.left': 'คุณออกจากงบด้วยกันแล้ว',

@@ -50,7 +50,7 @@ export const thMoneyReaches: { readonly [Key in keyof typeof enMoneyReaches]: En
   'onboarding.line.payDay6': 'ทุกวันอาทิตย์ จดแล้ว',
   'onboarding.line.payTwice': 'เดือนละสองครั้ง จดแล้ว',
   'onboarding.landed.title': 'มาเมื่อไหร่ก็เมื่อนั้น',
-  'onboarding.landed.sub': 'ไม่ต้องกรอกอะไร 6pm นับเงินตอนที่เข้ามา',
+  'onboarding.landed.sub': 'ไม่ต้องกรอกอะไร SpendMate นับเงินตอนที่เข้ามา',
   'onboarding.landed.slipIn': 'เงินเข้า',
   'onboarding.landed.slipNotYet': 'ยังไม่มี',
   'onboarding.landed.billsFirst': 'บิลก่อน',

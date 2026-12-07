@@ -137,6 +137,6 @@ export const jaSameAsEnglish: readonly string[] = [
   'iCloud · {when}',
   'you@at6pm.app',
   '{who} · {day}',
-  '— 6pm',
+  '— SpendMate',
   '≈ {amount}',
 ];

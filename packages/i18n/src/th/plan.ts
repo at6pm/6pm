@@ -66,7 +66,7 @@ export const thPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
   'plan.pot.tpl.phone': 'มือถือใหม่',
   'plan.pot.tpl.wedding': 'ซองงานแต่ง',
   'plan.pot.tpl.course': 'คอร์สเรียน',
-  'plan.sincePayday.title': 'ก่อนใช้ 6pm',
+  'plan.sincePayday.title': 'ก่อนใช้ SpendMate',
   'plan.sincePayday.question':
     'ตั้งแต่เงินเดือนออกเมื่อ {date} คุณใช้ไปราวเท่าไหร่? ไม่นับบิลประจำ',
   'plan.sincePayday.save': 'บันทึก',
@@ -98,4 +98,5 @@ export const thPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
   'plan.bill.cardSub': 'เฉพาะส่วนที่จ่ายหนี้ค้างเก่า รายจ่ายใหม่ในบัตรนับในวันที่ใช้',
   'plan.bill.monthsLeft': 'เหลืออีกกี่เดือน',
   'plan.bill.noEnd': 'ไม่มีกำหนด',
+  'plan.fixedBills.title': 'ค่าใช้จ่ายประจำ',
 };

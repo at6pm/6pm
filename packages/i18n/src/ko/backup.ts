@@ -16,10 +16,10 @@ export const koBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
 
   'backup.status.on': '{when} 백업했어요.',
   'backup.status.sub': {
-    other: 'iCloud · {count}개 항목 · 암호화됨. 백업 없이도 6pm은 잘 돌아가요.',
+    other: 'iCloud · {count}개 항목 · 암호화됨. 백업 없이도 SpendMate은 잘 돌아가요.',
   },
   'backup.status.never': '준비되면 시작하세요.',
-  'backup.status.neverSub': 'iCloud · 암호화됨. 백업 없이도 6pm은 잘 돌아가요.',
+  'backup.status.neverSub': 'iCloud · 암호화됨. 백업 없이도 SpendMate은 잘 돌아가요.',
   'backup.off.title': '모든 하루를, 영원히.',
   'backup.off.sub':
     '이 iPhone을 떠나기 전에 암호화돼요. 키는 내 iCloud 키체인에만 있어서 저희는 아무것도 읽을 수 없어요.',
@@ -37,7 +37,7 @@ export const koBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
   'backup.deleteConfirm': '한 번 더 탭하면 백업이 삭제돼요',
   'backup.deleting': '삭제 중…',
   'backup.deletePending':
-    '6pm이 온라인이 되면 바로 백업이 삭제돼요. 그동안은 아무것도 보내지 않아요.',
+    'SpendMate이 온라인이 되면 바로 백업이 삭제돼요. 그동안은 아무것도 보내지 않아요.',
 
   'backup.found.title': 'iCloud에 이미 백업이 있어요.',
   'backup.found.sub':
@@ -57,11 +57,11 @@ export const koBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
   'backup.restore.looking': '백업을 찾는 중…',
   'backup.restore.none': '이 iCloud 키체인에서 백업을 찾지 못했어요.',
   'backup.restore.unsupported':
-    '더 새로운 버전의 6pm으로 만든 백업이에요. 앱을 업데이트한 뒤 복원하세요.',
+    '더 새로운 버전의 SpendMate으로 만든 백업이에요. 앱을 업데이트한 뒤 복원하세요.',
   'backup.restore.wrongKey': '이 iPhone에 있는 키로는 이 백업을 열 수 없어요.',
   'backup.restore.damaged': '손상된 백업이라 복원할 수 없어요.',
 
-  'backup.error.network': '6pm에 연결하지 못했어요. 잠시 후 다시 시도하세요.',
+  'backup.error.network': 'SpendMate에 연결하지 못했어요. 잠시 후 다시 시도하세요.',
   'backup.error.keychain':
     'iCloud 키체인에 키를 저장하지 못해서 백업하지 않았어요. iOS 설정에서 켜져 있는지 확인하세요.',
   'backup.error.tooLarge':

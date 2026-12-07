@@ -9,7 +9,7 @@ export const jaQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = 
   'quick.tool.jar': '瓶から',
   'quick.tool.noJar': '瓶から出さない',
   'quick.todayStays': '今日は{amount}のまま',
-  'quick.in.ticket': '6pm · 入金',
+  'quick.in.ticket': 'SpendMate · 入金',
   'quick.in.whoFrom': '誰から',
   'quick.in.name': '名前',
   'quick.in.who': '誰からのお金？',

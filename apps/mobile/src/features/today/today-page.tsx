@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import Animated, {
   ReduceMotion,
   useAnimatedStyle,
@@ -9,32 +9,27 @@ import Animated, {
   type AnimatedRef,
 } from 'react-native-reanimated';
 import type { DailyNumber } from '@6pm/domain';
-import { useMoney, useMoneyActions } from '../../data/money-provider';
+import { useMoney } from '../../data/money-provider';
 import { useI18n } from '../../i18n/i18n';
-import { useClock } from '../../ui/theme/clock';
-import { useOfferUndo } from '../../ui/undo/undo-host';
+import { Symbol } from '../../ui/icons/symbol';
+import { body } from '../../ui/type/fonts';
 import { useTheme } from '../../ui/theme/theme';
-import { useRunAction } from '../companion/use-run-action';
 import { useHomePageShown } from '../home/home-page';
-import { useHomePageScroll, useHomeScroll } from '../home/home-scroll';
+import { useHomePageScroll } from '../home/home-scroll';
 import { PullDetector, useOverscrollPull } from '../home/overscroll-pull';
 import { CompanionGreeting } from './companion-greeting';
 import { AlertsPausedCard } from './alerts-paused-card';
 import { FirstCatchCard } from './first-catch-card';
 import { PullToAdd, usePullToAdd } from './pull-to-add';
 import { TodayHero } from './today-hero';
-import { TodayList } from './today-list';
-import { spreadYesterdayOf, todayView } from './today-view';
-import { useSpendLabels } from './use-spend-rows';
-import { useOpenAsk, useOpenSpend } from '../duo/spread-pane';
+import { spreadYesterdayOf } from './today-view';
+import { useOpenAsk } from '../duo/spread-pane';
 import { useTryingOn } from '../looks/look-settings-provider';
-import { OwedRow } from '../owed/owed-row';
+import { AskEntry } from '../diary/ask-entry';
 import { useNewYear } from '../pots/use-new-year';
 import { HoaMai } from './hoa-mai';
 import { AskReachCard, useAskReach } from './ask-reach-card';
 import { useIncomeToday } from './income-today';
-import { workTodayOf } from '../work/work-today';
-import { requestWorkDiary } from '../work/work-diary-request';
 import { useFirstCatchRating } from '../rating/use-first-catch-rating';
 
 export function TodayPage({
@@ -52,37 +47,19 @@ export function TodayPage({
 }) {
   const { palette } = useTheme();
   const router = useRouter();
-  const openSpend = useOpenSpend();
   const openAsk = useOpenAsk();
-  const { closeHour } = useClock();
   const snap = useMoney();
-  const actions = useMoneyActions();
-  const run = useRunAction();
-  const offerUndo = useOfferUndo();
   const { t } = useI18n();
   const season = useNewYear();
   const { pulling, leave } = usePullToAdd(onQuickAdd);
   const onScroll = useHomePageScroll('today', pulling);
   const overscroll = useOverscrollPull('today', pulling);
   const shown = useHomePageShown();
-  const view = todayView(snap, closeHour, day.spent, useSpendLabels());
   const income = useIncomeToday(snap, day);
-  const work = workTodayOf(snap);
   const ask = useAskReach();
   const spreadYesterday = spreadYesterdayOf(snap);
 
   useFirstCatchRating();
-
-  const { y } = useHomeScroll();
-
-  const parallax = useAnimatedStyle(() => ({
-    transformOrigin: '50% 100%',
-    opacity: Math.max(0, Math.min(1, 1 - y.value / 300)),
-    transform: [
-      { translateY: y.value * 0.5 },
-      { scale: 1 - Math.min(y.value, 320) / 3200 },
-    ],
-  }));
 
   const trying = useTryingOn();
   const sheetShown = useSharedValue(trying ? 0 : 1);
@@ -113,15 +90,7 @@ export function TodayPage({
           overScrollMode="never"
           style={overscroll.style}
         >
-          <Animated.View style={parallax}>
-            <TodayHero
-              day={day}
-              onSettings={onSettings}
-              onQuickAdd={onQuickAdd}
-              empty={income.empty}
-              under={income.under}
-            />
-          </Animated.View>
+          <TodayHero onSettings={onSettings} />
 
           <Animated.View
             style={[
@@ -176,19 +145,19 @@ export function TodayPage({
             >
               {([
                 {
-                  label: 'Thêm thu',
+                  label: t('home.quick.income'),
                   icon: '+',
                   color: '#22a06b',
                   route: '/quick-add?face=in',
                 },
                 {
-                  label: 'Thêm chi',
+                  label: t('home.quick.expense'),
                   icon: '−',
                   color: '#e05a5a',
                   route: '/quick-add?face=out',
                 },
                 {
-                  label: 'Chụp ảnh',
+                  label: t('home.quick.photo'),
                   icon: 'camera',
                   color: '#528bd5',
                   route: '/scan',
@@ -203,27 +172,7 @@ export function TodayPage({
         router.push(item.route);
         return;
       }
-      Alert.alert('Chụp ảnh', 'Chọn cách thêm giao dịch', [
-        {
-          text: 'Chụp ảnh khoản chi',
-          onPress: () => router.push({
-            pathname: '/quick-add',
-            params: { face: 'out', photoSource: 'camera' },
-          }),
-        },
-        {
-          text: 'Quét VietQR',
-          onPress: () => router.push('/scan'),
-        },
-        {
-          text: 'Chọn ảnh từ thư viện',
-          onPress: () => router.push({
-            pathname: '/quick-add',
-            params: { face: 'out', photoSource: 'photos' },
-          }),
-        },
-        { text: 'Hủy', style: 'cancel' },
-      ]);
+      router.push('/photo-menu');
     }}
                   style={({ pressed }) => ({
                     flex: 1,
@@ -245,57 +194,22 @@ export function TodayPage({
                       alignItems: 'center',
                     }}
                   >
-                    {item.icon === 'camera' ? (
-                      <View
-                        style={{
-                          width: 26,
-                          height: 20,
-                          borderWidth: 2,
-                          borderColor: item.color,
-                          borderRadius: 5,
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                        }}
-                      >
-                        <View
-                          style={{
-                            position: 'absolute',
-                            top: -5,
-                            left: 6,
-                            width: 10,
-                            height: 5,
-                            backgroundColor: item.color,
-                            borderTopLeftRadius: 2,
-                            borderTopRightRadius: 2,
-                          }}
-                        />
-                        <View
-                          style={{
-                            width: 10,
-                            height: 10,
-                            borderWidth: 2,
-                            borderColor: item.color,
-                            borderRadius: 5,
-                          }}
-                        />
-                      </View>
-                    ) : (
-                      <Text
-                        style={{
-                          fontSize: 28,
-                          fontWeight: '700',
-                          color: item.color,
-                        }}
-                      >
-                        {item.icon}
-                      </Text>
-                    )}
+                    <Symbol
+                      name={
+                        item.icon === 'camera'
+                          ? 'photo_camera'
+                          : item.icon === '+'
+                            ? 'add'
+                            : 'remove'
+                      }
+                      size={28}
+                      color={item.color}
+                    />
                   </View>
 
                   <Text
                     style={{
-                      fontSize: 13,
-                      fontWeight: '600',
+                      ...body(13, 600),
                       color: palette.ink,
                     }}
                   >
@@ -312,50 +226,7 @@ export function TodayPage({
               <AskReachCard onPutAway={ask.putAway} />
             ) : null}
 
-            <OwedRow />
-
-            <TodayList
-              rows={
-                work === null
-                  ? view.rows
-                  : view.rows.filter((r) => !work.hidden.has(r.id))
-              }
-              work={
-                work?.costs
-                  ? {
-                      ...work.costs,
-                      onOpen: () => {
-                        requestWorkDiary();
-                        onOpenDiary?.();
-                      },
-                    }
-                  : null
-              }
-              waiting={view.queue.length}
-              spentLabel={view.spentLabel}
-              onOpenInbox={() => router.push('/inbox')}
-              onOpenSpend={openSpend}
-              onConfirm={(id) =>
-                void run(() => actions.setStatus(id, 'kept'))
-              }
-              onDelete={(id) => {
-                const name =
-                  snap.cycleSpends.find((s) => s.id === id)?.merchant ??
-                  '';
-
-                void run(() =>
-                  actions.setStatus(id, 'deleted'),
-                ).then((saved) => {
-                  if (saved) {
-                    offerUndo(
-                      t('undo.deleted', { name }),
-                      t('undo.action'),
-                      () => void run(() => actions.undo(id)),
-                    );
-                  }
-                });
-              }}
-            />
+            <AskEntry onAsk={openAsk} />
           </Animated.View>
         </Animated.ScrollView>
       </PullDetector>

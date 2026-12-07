@@ -18,7 +18,7 @@ export const frTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.intro.sub':
     'Partage un bocal avec la personne avec qui tu épargnes. Vous y ajoutez tous les deux, et chacun voit qui a mis quoi. Tes propres journées restent sur ton téléphone.',
   'together.intro.note':
-    'Se connecter avec Apple ne sert qu’au Budget à deux. 6pm te demande ton prénom, jamais ton e-mail.',
+    'Se connecter avec Apple ne sert qu’au Budget à deux. SpendMate te demande ton prénom, jamais ton e-mail.',
   'together.signIn.failed': 'Impossible de se connecter avec Apple. Réessaie.',
   'together.signIn.unavailable': 'Se connecter avec Apple n’est pas disponible sur cet iPhone.',
 
@@ -29,7 +29,7 @@ export const frTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.paired.sub': { one: '{count} bocal commun', other: '{count} bocaux communs' },
   'together.invite': 'Inviter quelqu’un',
   'together.invite.again': 'Envoyer un nouveau lien',
-  'together.invite.message': 'Épargne avec moi sur 6pm : {url}',
+  'together.invite.message': 'Épargne avec moi sur SpendMate : {url}',
   'together.invite.note': 'Un lien d’invitation ne sert qu’une fois, pendant 7 jours.',
   'together.offline': 'Hors ligne. Voici ce que tu as vu en dernier.',
 
@@ -66,7 +66,7 @@ export const frTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.deleteAccount': 'Supprimer le compte Budget à deux',
   'together.deleteConfirm': 'Touche encore pour supprimer ton compte',
   'together.delete.note':
-    'Supprime ta connexion et tout ce que tu partages, et indique à Apple que 6pm n’utilise plus ton compte Apple. Tes propres journées restent sur ce téléphone.',
+    'Supprime ta connexion et tout ce que tu partages, et indique à Apple que SpendMate n’utilise plus ton compte Apple. Tes propres journées restent sur ce téléphone.',
   'together.kept.title': 'Gardé sur cet iPhone',
   'together.kept.sub':
     'Ce que tu as mis dans les bocaux communs : {amount}. Ça reste ici quand un bocal disparaît.',

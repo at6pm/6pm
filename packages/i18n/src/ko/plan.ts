@@ -65,7 +65,7 @@ export const koPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
   'plan.pot.tpl.phone': '새 휴대폰',
   'plan.pot.tpl.wedding': '축의금',
   'plan.pot.tpl.course': '강의',
-  'plan.sincePayday.title': '6pm 이전',
+  'plan.sincePayday.title': 'SpendMate 이전',
   'plan.sincePayday.question': '{date} 월급날 이후 대략 얼마 썼나요? 고정비는 빼고요.',
   'plan.sincePayday.save': '저장',
   'plan.month.title': '나의 한 달',
@@ -96,4 +96,5 @@ export const koPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
   'plan.bill.cardSub': '예전 잔액을 갚는 금액만요. 새로 카드로 쓴 돈은 쓴 날 바로 계산돼요.',
   'plan.bill.monthsLeft': '남은 개월',
   'plan.bill.noEnd': '끝 없음',
+  'plan.fixedBills.title': '고정 지출',
 };

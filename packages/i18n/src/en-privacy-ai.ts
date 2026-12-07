@@ -1,6 +1,6 @@
 /** Where 6pm's AI runs: the onboarding step and Settings → AI. */
 export const enPrivacyAi = {
-  'privacy.ai.title': 'Where should 6pm think?',
+  'privacy.ai.title': 'Where should SpendMate think?',
   'privacy.ai.sub':
     'Where your questions and companion lines are worked out. Change it any time in Settings.',
   'privacy.ai.server.title': 'On our server, with Claude',

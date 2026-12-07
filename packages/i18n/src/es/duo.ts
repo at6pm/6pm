@@ -10,7 +10,7 @@ export const esDuo: { readonly [Key in keyof typeof enDuo]: Entry } = {
   'duo.day.previous': 'Día anterior',
   'duo.day.next': 'Día siguiente',
   'duo.ask.title': 'Si gastas {amount}',
-  'duo.ask.from': 'adelanto de Pregunta a 6pm',
+  'duo.ask.from': 'adelanto de Pregunta a SpendMate',
   'duo.ask.spent': '{spent} gastados · ~{amount} más',
   'duo.ask.left': 'Quedan {left}',
   'duo.close.kept': 'Guardado hoy por ahora',
@@ -27,7 +27,7 @@ export const esDuo: { readonly [Key in keyof typeof enDuo]: Entry } = {
   'duo.scan.to': 'a {payee}',
   'duo.scan.paid': 'Pagado',
   'duo.drop.title': 'Suelta aquí una línea del banco',
-  'duo.drop.sub': '6pm lee el comercio y el importe y lo pone en la categoría correcta.',
+  'duo.drop.sub': 'SpendMate lee el comercio y el importe y lo pone en la categoría correcta.',
   'duo.drop.caught': 'Pillado {merchant} · {amount}. Espera al cierre.',
   'duo.drop.unread': 'Esa línea no tiene importe.',
 };

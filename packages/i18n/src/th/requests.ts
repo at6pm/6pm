@@ -38,8 +38,8 @@ export const thRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'request.remind.edit': 'ข้อความ แก้ได้',
   'request.remind.sendZalo': 'ส่งทาง Zalo',
   'request.remind.send': 'ส่ง',
-  'request.remind.footZalo': 'จาก Zalo ของคุณ ในนามคุณ 6pm ไม่เคยส่งข้อความหาใคร',
-  'request.remind.foot': 'จากโทรศัพท์ของคุณ ในนามคุณ 6pm ไม่เคยส่งข้อความหาใคร',
+  'request.remind.footZalo': 'จาก Zalo ของคุณ ในนามคุณ SpendMate ไม่เคยส่งข้อความหาใคร',
+  'request.remind.foot': 'จากโทรศัพท์ของคุณ ในนามคุณ SpendMate ไม่เคยส่งข้อความหาใคร',
   'request.close.paid': '{name} จ่ายค่า{job}แล้ว',
   'request.close.paidNoJob': '{name} จ่ายแล้ว',
   'request.close.byCode': 'จับคู่ได้จากโค้ด เป็นเงินงาน ตามที่ใบบอก',
@@ -79,6 +79,6 @@ export const thRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'heldBack.type': 'พิมพ์เอง',
   'heldBack.typePlaceholder': 'ยอดที่ถูกหัก',
   'heldBack.foot':
-    'เงินที่ลูกค้าหักไว้เป็นภาษีจะไม่เข้าวันของคุณ 6pm จดไว้ในปีของคุณ พร้อมบอกว่าใครยังค้างหนังสือรับรอง',
+    'เงินที่ลูกค้าหักไว้เป็นภาษีจะไม่เข้าวันของคุณ SpendMate จดไว้ในปีของคุณ พร้อมบอกว่าใครยังค้างหนังสือรับรอง',
   'heldBack.pill': 'ถูกหักภาษี? เพิ่ม 10%',
 };

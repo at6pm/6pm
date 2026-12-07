@@ -39,8 +39,8 @@ export const esRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'request.remind.edit': 'El mensaje, para editar',
   'request.remind.sendZalo': 'Enviar por Zalo',
   'request.remind.send': 'Enviar',
-  'request.remind.footZalo': 'Desde tu Zalo, como tú. 6pm nunca escribe a nadie.',
-  'request.remind.foot': 'Desde tu teléfono, como tú. 6pm nunca escribe a nadie.',
+  'request.remind.footZalo': 'Desde tu Zalo, como tú. SpendMate nunca escribe a nadie.',
+  'request.remind.foot': 'Desde tu teléfono, como tú. SpendMate nunca escribe a nadie.',
   'request.close.paid': '{name} pagó {job}.',
   'request.close.paidNoJob': '{name} pagó.',
   'request.close.byCode': 'Encontrado por el código. Trabajo, como dice la tira.',
@@ -83,6 +83,6 @@ export const esRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'heldBack.type': 'Escribirlo',
   'heldBack.typePlaceholder': 'Importe retenido',
   'heldBack.foot':
-    'Lo que un cliente retiene para impuestos nunca llega a tus días. 6pm lo anota en tu año, con quién te debe aún el certificado.',
+    'Lo que un cliente retiene para impuestos nunca llega a tus días. SpendMate lo anota en tu año, con quién te debe aún el certificado.',
   'heldBack.pill': '¿Impuesto retenido? Añadir 10 %',
 };

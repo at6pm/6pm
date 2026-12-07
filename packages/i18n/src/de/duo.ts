@@ -10,7 +10,7 @@ export const deDuo: { readonly [Key in keyof typeof enDuo]: Entry } = {
   'duo.day.previous': 'Tag davor',
   'duo.day.next': 'Tag danach',
   'duo.ask.title': 'Wenn du {amount} ausgibst',
-  'duo.ask.from': 'Vorschau von Frag 6pm',
+  'duo.ask.from': 'Vorschau von Frag SpendMate',
   'duo.ask.spent': '{spent} ausgegeben · ~{amount} mehr',
   'duo.ask.left': '{left} übrig',
   'duo.close.kept': 'Heute bisher behalten',
@@ -28,7 +28,7 @@ export const deDuo: { readonly [Key in keyof typeof enDuo]: Entry } = {
   'duo.scan.paid': 'Bezahlt',
   'duo.drop.title': 'Bankzeile hier ablegen',
   'duo.drop.sub':
-    '6pm liest Händler und Betrag und sortiert die Ausgabe in die richtige Kategorie.',
+    'SpendMate liest Händler und Betrag und sortiert die Ausgabe in die richtige Kategorie.',
   'duo.drop.caught': '{merchant} · {amount} erwischt. Wartet auf den Tagesabschluss.',
   'duo.drop.unread': 'In der Zeile steht kein Betrag.',
 };

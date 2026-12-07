@@ -11,7 +11,7 @@ export const zhHansDuo: { readonly [Key in keyof typeof enDuo]: Entry } = {
   'duo.day.previous': '前一天',
   'duo.day.next': '后一天',
   'duo.ask.title': '如果你花 {amount}',
-  'duo.ask.from': '来自问问 6pm 的预览',
+  'duo.ask.from': '来自问问 SpendMate 的预览',
   'duo.ask.spent': '已花 {spent} · 再花约 {amount}',
   'duo.ask.left': '还剩 {left}',
   'duo.close.kept': '今天已保留',
@@ -28,7 +28,7 @@ export const zhHansDuo: { readonly [Key in keyof typeof enDuo]: Entry } = {
   'duo.scan.to': '付给 {payee}',
   'duo.scan.paid': '已付',
   'duo.drop.title': '把一条银行记录拖到这里',
-  'duo.drop.sub': '6pm 会读出商家和金额，并归到对的分类。',
+  'duo.drop.sub': 'SpendMate 会读出商家和金额，并归到对的分类。',
   'duo.drop.caught': '记下了 {merchant} · {amount}，等日结时确认。',
   'duo.drop.unread': '这条记录里没有金额。',
 };

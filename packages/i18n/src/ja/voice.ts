@@ -9,7 +9,7 @@ export const jaVoice: { readonly [Key in keyof typeof enVoice]: Entry } = {
   'voice.unavailable': '音声入力には、このiPhoneで{language}の音声入力が使える必要があります',
   'voice.language.vi': 'ベトナム語',
   'voice.language.en': '英語',
-  'voice.denied': '6pmのマイクまたは音声認識がオフになっています。',
+  'voice.denied': 'SpendMateのマイクまたは音声認識がオフになっています。',
   'voice.openSettings': '設定を開く',
   'voice.tapHint': '現金の支出を話す',
   'voice.promptTap': '友だちにメッセージするように話してね',

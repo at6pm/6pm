@@ -52,13 +52,13 @@ export const idCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.email.s3Title': 'Tempel alamat 6pm-mu',
   'capture.walk.email.s3Body':
     'Salin dengan tombol di bawah, tempel, lalu Berikutnya dan Lanjutkan.',
-  'capture.walk.email.s4Title': 'Masukkan kode dari 6pm',
+  'capture.walk.email.s4Title': 'Masukkan kode dari SpendMate',
   'capture.walk.email.s4Body':
     'Gmail mengirim konfirmasi ke alamat 6pm-mu dan 6pm menampilkan kodenya. Ketik di samping Verifikasi.',
   'capture.walk.email.s5Title': 'Buat filter untuk struk',
   'capture.walk.email.s5Body':
     'Jangan teruskan semuanya. Buka opsi penelusuran dan isi pengirim struk di kolom Dari.',
-  'capture.walk.email.s6Title': 'Teruskan ke 6pm',
+  'capture.walk.email.s6Title': 'Teruskan ke SpendMate',
   'capture.walk.email.s6Body':
     'Klik Buat filter, centang Teruskan ke, pilih alamat 6pm-mu, lalu Buat filter sekali lagi.',
   'capture.walk.email.otherTitle': 'Layanan email lain',
@@ -75,7 +75,7 @@ export const idCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
 
   'capture.walk.share.s1Title': 'Buka struk di app bankmu',
   'capture.walk.share.s1Body': 'Layar setelah transfer, atau satu dari riwayat. Ketuk Bagikan.',
-  'capture.walk.share.s2Title': 'Ketuk 6pm',
+  'capture.walk.share.s2Title': 'Ketuk SpendMate',
   'capture.walk.share.s2Body':
     'Geser deretan app kalau belum kelihatan. Kamu juga bisa membagikan satu atau beberapa foto struk.',
   'capture.walk.share.s3Title': 'Cek dan konfirmasi',

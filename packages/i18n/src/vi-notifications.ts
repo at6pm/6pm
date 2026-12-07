@@ -100,7 +100,7 @@ export const viNotifications: { readonly [Key in keyof typeof enNotifications]: 
   'notify.settings.turnOn': 'Bật lên',
   'notify.settings.offInSettings': 'Đang tắt trong Cài đặt',
   'notify.settings.offSub': 'Chưa bật thì không có gì đến được với bạn.',
-  'notify.settings.kinds': '6pm gửi gì',
+  'notify.settings.kinds': 'SpendMate gửi gì',
   'notify.kind.close': 'Nhắc chốt ngày',
   'notify.kind.close.sub': 'Mỗi ngày lúc {time}, kèm tin trong ngày',
   'notify.kind.payday': 'Ngày lương',

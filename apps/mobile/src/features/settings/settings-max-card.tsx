@@ -109,7 +109,7 @@ export function SettingsMaxCard({ onPress }: { readonly onPress: () => void }) {
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
             <Text style={{ ...leading(display(24, 700, -0.02, MAX_FONT), 24), color: '#ffffff' }}>
-              6pm
+              SpendMate
             </Text>
             <MaxBadge size="card" />
           </View>

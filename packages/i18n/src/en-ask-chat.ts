@@ -15,7 +15,7 @@ export const enAskChat = {
   'ask.chat.identity':
     'I’m your companion in 6pm. Every number I give you is worked out on your phone, from your own spends. I’m a program, not a person.',
   'ask.chat.privacy':
-    'I can’t see your bank account. I only know what’s in 6pm, and that stays on your phone. To read a question, our server sees the question and your category and jar names; to word a line, only the few facts in it.',
+    'I can’t see your bank account. I only know what’s in SpendMate, and that stays on your phone. To read a question, our server sees the question and your category and jar names; to word a line, only the few facts in it.',
   'ask.chat.venting.soft': 'That sounds heavy. You’re not carrying it alone.',
   'ask.chat.venting.cheeky': 'Rough one. Breathe: it’s a number, not a verdict.',
   'ask.chat.venting.plain': 'Money stress is real.',

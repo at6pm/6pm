@@ -28,7 +28,7 @@ export const idCategories: { readonly [Key in keyof typeof enCategories]: Entry 
   'categories.edit.daily': 'Dihitung ke angka harianmu',
   'categories.edit.dailySub': 'Matikan untuk biaya yang kamu klaim, seperti urusan kantor.',
   'categories.edit.delete': 'Hapus · pengeluarannya pindah ke {name}',
-  'categories.edit.locked': 'Ada di 6pm Max',
+  'categories.edit.locked': 'Ada di SpendMate Max',
   'categories.pack.free': 'Gratis · {count}',
   'categories.pack.max': 'MAX',
   'categories.pack.essentials': 'Kebutuhan pokok',

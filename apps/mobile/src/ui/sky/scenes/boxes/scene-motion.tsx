@@ -46,7 +46,7 @@ export function SceneMotionDriver({
   readonly motion: SceneMotion;
   readonly time: SharedValue<number>;
 }) {
-  const gravity = useAnimatedSensor(SensorType.GRAVITY, { interval: 'auto' });
+  const gravity = useAnimatedSensor(SensorType.GRAVITY, { interval: 50 });
   const state = useSharedValue({ cx: 0, cy: 0, pendV: 0, still: 1 });
   useAnimatedReaction(
     () => time.value,

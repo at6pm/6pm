@@ -40,7 +40,7 @@ export const idAskLedger: { readonly [Key in keyof typeof enAskLedger]: Entry } 
     'Aku nggak menemukan kategori {category}. Tanya soal salah satu kategorimu, ya.',
   'ask.answer.noRange': 'Belum ada yang bisa dilihat untuk itu.',
   'ask.answer.chat': 'Kapan saja. Tanya aku soal uangmu kapan pun kamu mau.',
-  'ask.answer.partial': 'Ini menghitung yang disimpan 6pm sejak {since}.',
+  'ask.answer.partial': 'Ini menghitung yang disimpan SpendMate sejak {since}.',
   'ask.row.total': 'Jumlah',
   'ask.row.before': 'Sebelumnya',
   'ask.answer.goalPace.months': {

@@ -100,7 +100,7 @@ export const koNotifications: { readonly [Key in keyof typeof enNotifications]: 
   'notify.settings.turnOn': '켜기',
   'notify.settings.offInSettings': '설정에서 꺼짐',
   'notify.settings.offSub': '켜기 전에는 아무것도 오지 않아요.',
-  'notify.settings.kinds': '6pm이 보내는 알림',
+  'notify.settings.kinds': 'SpendMate이 보내는 알림',
   'notify.kind.close': '마감 알림',
   'notify.kind.close.sub': '매일 {time}, 그날의 소식과 함께',
   'notify.kind.payday': '월급날',

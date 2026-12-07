@@ -10,7 +10,7 @@ export const koPots: { readonly [Key in keyof typeof enPots]: Entry } = {
   'pots.all.title': '저금통',
   'pots.all.line': '월급날마다\n저금통에 {amount}',
   'pots.all.new': '새 저금통',
-  'pots.all.bank': '돈은 은행에 그대로 있어요. 6pm은 세기만 해요.',
+  'pots.all.bank': '돈은 은행에 그대로 있어요. SpendMate은 세기만 해요.',
   'pots.list.each': '월급날마다 {amount}',
   'pots.list.eachDate': '월급날마다 {amount} · {date}',
   'pots.list.eachAlone': '월급날마다',

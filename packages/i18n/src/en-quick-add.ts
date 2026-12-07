@@ -10,7 +10,7 @@ export const enQuickAdd = {
   'quick.tool.jar': 'From a jar',
   'quick.tool.noJar': 'Not from a jar',
   'quick.todayStays': 'TODAY STAYS {amount}',
-  'quick.in.ticket': '6pm · Money in',
+  'quick.in.ticket': 'SpendMate · Money in',
   'quick.in.whoFrom': 'Who from',
   'quick.in.name': 'Name',
   'quick.in.who': 'Who was it from?',

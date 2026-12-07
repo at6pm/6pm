@@ -30,7 +30,7 @@ export const frCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.alerts.skip.balance': 'avis de solde, ignoré',
   'capture.alerts.skip.security': 'alerte de sécurité, ignorée',
   'capture.alerts.skip.unread': 'pas un paiement, ignoré',
-  'capture.alerts.actionAdd': 'Obtenir le raccourci 6pm',
+  'capture.alerts.actionAdd': 'Obtenir le raccourci SpendMate',
   'capture.alerts.actionOpen': 'Ouvrir Raccourcis',
   'capture.walk.alerts.s1Title': 'Ouvre Automatisation et touche +',
   'capture.walk.alerts.s1Body':
@@ -50,9 +50,9 @@ export const frCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.walk.alerts.s6Title': 'Fais un test',
   'capture.walk.alerts.s6Body':
     'Paie un petit montant depuis une de ces apps. Quand son alerte arrive, le paiement est dans ta Boîte de réception.',
-  'capture.walk.alerts.l1Title': 'Ajoute le raccourci 6pm',
+  'capture.walk.alerts.l1Title': 'Ajoute le raccourci SpendMate',
   'capture.walk.alerts.l1Body':
-    'Touche « Obtenir le raccourci 6pm », puis Ajouter un raccourci. Il s’appelle « Catch a bank alert ».',
+    'Touche « Obtenir le raccourci SpendMate », puis Ajouter un raccourci. Il s’appelle « Catch a bank alert ».',
   'capture.walk.alerts.l2Title': 'Active l’automatisation',
   'capture.walk.alerts.l2Body':
     'Ouvre-le dans Raccourcis et touche › sur le déclencheur. Active Automatisation et laisse Notifier désactivé, pour que les alertes soient repérées sans bruit. Revenir en arrière l’enregistre.',
@@ -60,9 +60,9 @@ export const frCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
     'Ouvre-le dans Raccourcis, touche App en haut et choisis ta banque, puis + pour chaque autre banque et portefeuille.',
   'capture.walk.alerts.l3Title': 'Envoie une alerte de test',
   'capture.walk.alerts.l3Body':
-    'Reviens dans 6pm et touche « Envoyer une alerte de test ». 6pm s’en envoie une et te dit quand elle arrive.',
+    'Reviens dans SpendMate et touche « Envoyer une alerte de test ». SpendMate s’en envoie une et te dit quand elle arrive.',
   'capture.walk.alerts.addBank':
-    'Ta banque n’est pas dans la liste du raccourci ? Ouvre-le et touche + sur le déclencheur pour ajouter son app. Si iOS vide alors la liste, rajoute 6pm et chacune de tes banques avec +.',
+    'Ta banque n’est pas dans la liste du raccourci ? Ouvre-le et touche + sur le déclencheur pour ajouter son app. Si iOS vide alors la liste, rajoute SpendMate et chacune de tes banques avec +.',
   'capture.walk.alerts.mistake1':
     'Titre, Corps ou Date laissé vide. Touche chacun et choisis celui de la Notification, sinon les alertes ne notent rien.',
   'capture.walk.alerts.mistake2':
@@ -72,7 +72,7 @@ export const frCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.walk.alerts.linkedMistake1':
     'L’automatisation est restée désactivée. Le raccourci arrive ainsi : ouvre-le, touche › sur le déclencheur et active Automatisation.',
   'capture.walk.alerts.linkedMistake3':
-    '6pm ne figure plus sur le déclencheur. L’alerte de test n’arrive que si 6pm fait partie de ses apps : rajoute 6pm avec +.',
+    'SpendMate ne figure plus sur le déclencheur. L’alerte de test n’arrive que si SpendMate fait partie de ses apps : rajoute SpendMate avec +.',
   'capture.walk.ios.notification': 'Notification',
   'capture.walk.ios.notificationEx': '« Lorsque je reçois une notification de Météo »',
   'capture.walk.ios.whenNotified': 'Lorsque je reçois une notification de',
@@ -101,24 +101,24 @@ export const frCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.backTap.time': 'Trente secondes, une seule fois',
   'capture.backTap.step1': 'Ouvre Réglages, puis Accessibilité, Toucher, Toucher le dos',
   'capture.backTap.step1Chip': 'Toucher le dos',
-  'capture.backTap.step2': 'Choisis Toucher deux fois, puis Ajout rapide de 6pm',
+  'capture.backTap.step2': 'Choisis Toucher deux fois, puis Ajout rapide de SpendMate',
   'capture.backTap.step2Chip': 'Toucher deux fois → Ajout rapide',
   'capture.backTap.step3': 'Touche deux fois le dos de ton iPhone. Ajout rapide s’ouvre',
   'capture.backTap.step3Chip': 'Ajout rapide',
   'capture.backTap.tip':
-    'Tu ne vois pas Ajout rapide ? Dans Raccourcis, touche +, ajoute Ajout rapide de 6pm et enregistre. Toucher trois fois marche aussi.',
+    'Tu ne vois pas Ajout rapide ? Dans Raccourcis, touche +, ajoute Ajout rapide de SpendMate et enregistre. Toucher trois fois marche aussi.',
   'capture.walk.ios.notificationSubtitle': 'Notification › Sous-titre',
   'capture.walk.ios.notify': 'Notifier',
   'capture.walk.ios.cancel': 'Annuler',
 
   // Android: letting 6pm keep running, and bank alerts paused while access is off.
   'capture.alerts.keepRunning':
-    'Laisse 6pm tourner, pour que les alertes arrivent même quand ton téléphone dort. Certains téléphones appellent ça Démarrage auto ou Activité en arrière-plan.',
-  'capture.alerts.keepRunningChip': 'Batterie → 6pm',
+    'Laisse SpendMate tourner, pour que les alertes arrivent même quand ton téléphone dort. Certains téléphones appellent ça Démarrage auto ou Activité en arrière-plan.',
+  'capture.alerts.keepRunningChip': 'Batterie → SpendMate',
   'capture.alerts.keepRunningOpen': 'Ouvrir les réglages de batterie',
   'capture.alerts.paused.title': 'Les alertes bancaires sont en pause',
   'capture.alerts.paused.body':
-    '6pm ne voit plus tes notifications. Redonne-lui l’accès et tes paiements se noteront à nouveau tout seuls.',
+    'SpendMate ne voit plus tes notifications. Redonne-lui l’accès et tes paiements se noteront à nouveau tout seuls.',
   'capture.alerts.paused.action': 'Redonner l’accès',
   'capture.alerts.steps.headline':
     'Tes dépenses se notent toutes seules grâce aux alertes de ta banque.',
@@ -128,7 +128,7 @@ export const frCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.alerts.steps.onTitle': 'Active Automatisation',
   'capture.alerts.steps.onLine': 'Ouvre-le, touche › et active Automatisation.',
   'capture.alerts.steps.testTitle': 'Vérifie que ça marche',
-  'capture.alerts.steps.testLine': '6pm s’envoie une alerte de test. Rien n’est noté.',
+  'capture.alerts.steps.testLine': 'SpendMate s’envoie une alerte de test. Rien n’est noté.',
   'capture.alerts.steps.privacy': 'Les longs numéros sont masqués pour notre serveur.',
   'capture.alerts.steps.privacyDevice': 'Les alertes sont lues sur cet iPhone uniquement.',
   'capture.alerts.steps.done': 'Fait',

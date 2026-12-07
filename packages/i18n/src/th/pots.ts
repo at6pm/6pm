@@ -10,7 +10,7 @@ export const thPots: { readonly [Key in keyof typeof enPots]: Entry } = {
   'pots.all.title': 'กระปุก',
   'pots.all.line': '{amount} ลงกระปุก\nทุกเงินเดือนออก',
   'pots.all.new': 'กระปุกใหม่',
-  'pots.all.bank': 'เงินยังอยู่ในธนาคารของคุณ 6pm แค่ช่วยนับ',
+  'pots.all.bank': 'เงินยังอยู่ในธนาคารของคุณ SpendMate แค่ช่วยนับ',
   'pots.list.each': '{amount} ทุกเงินเดือนออก',
   'pots.list.eachDate': '{amount} ทุกเงินเดือนออก · {date}',
   'pots.list.eachAlone': 'ทุกเงินเดือนออก',

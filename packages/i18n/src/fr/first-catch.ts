@@ -27,11 +27,11 @@ export const frFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'firstCatch.path.wallet': 'Wallet',
   'firstCatch.path.receipt': 'Reçu',
   'firstCatch.path.share': 'Partage',
-  'firstCatch.path.app': '6pm',
+  'firstCatch.path.app': 'SpendMate',
   'firstCatch.stuck.alerts':
     'Rien n’est encore arrivé dans 6pm. Si l’alerte est venue, le raccourci ne la transmet peut-être pas.',
   'firstCatch.stuck.alertsAccess':
-    'Rien n’est encore arrivé dans 6pm. Si l’alerte est venue, vérifie que 6pm a toujours accès aux notifications.',
+    'Rien n’est encore arrivé dans 6pm. Si l’alerte est venue, vérifie que SpendMate a toujours accès aux notifications.',
   'firstCatch.stuck.alertSkipped':
     'Le raccourci a transmis une alerte, mais ce n’était pas un paiement.',
   'firstCatch.stuck.wallet':
@@ -103,19 +103,19 @@ export const frFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'testAlert.send': 'Envoyer une alerte de test',
   'testAlert.sent': 'Envoyée. J’attends qu’elle arrive…',
   'testAlert.works': 'Ça marche. Les vraies alertes bancaires arriveront de la même façon.',
-  'testAlert.nothing': 'Rien n’est arrivé. Vérifie que 6pm a toujours accès aux notifications.',
+  'testAlert.nothing': 'Rien n’est arrivé. Vérifie que SpendMate a toujours accès aux notifications.',
   'testAlert.nothingShortcut':
-    'Rien n’est arrivé. Dans Raccourcis, vérifie que l’automatisation est activée et que 6pm fait partie de ses apps.',
+    'Rien n’est arrivé. Dans Raccourcis, vérifie que l’automatisation est activée et que SpendMate fait partie de ses apps.',
   'testAlert.blocked':
-    '6pm n’a pas le droit d’envoyer des notifications, donc le test ne peut pas partir.',
+    'SpendMate n’a pas le droit d’envoyer des notifications, donc le test ne peut pas partir.',
   'testAlert.failed': 'Le test n’a pas pu partir. Réessaie.',
   'testAlert.retry': 'Renvoyer',
-  'testAlert.notice.title': '6pm · alerte de test',
+  'testAlert.notice.title': 'SpendMate · alerte de test',
   'testAlert.notice.body': 'Test : paiement de {amount}. Ce n’est pas un vrai paiement.',
   'testAlert.channel': 'Alertes de test',
   'testAlert.slip.note': 'Juste un test, pas un paiement. Rien n’a été noté.',
   'testAlert.firstTry':
     'Rien n’est arrivé. Après une installation ou une mise à jour, l’iPhone rate parfois le premier essai : renvoie le test.',
   'testAlert.stillNothing':
-    'Toujours rien ? Dans Raccourcis, vérifie qu’Automatisation est activée et que 6pm fait partie de ses apps.',
+    'Toujours rien ? Dans Raccourcis, vérifie qu’Automatisation est activée et que SpendMate fait partie de ses apps.',
 };

@@ -9,7 +9,7 @@ export const idQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = 
   'quick.tool.jar': 'Dari toples',
   'quick.tool.noJar': 'Bukan dari toples',
   'quick.todayStays': 'HARI INI TETAP {amount}',
-  'quick.in.ticket': '6pm · Uang masuk',
+  'quick.in.ticket': 'SpendMate · Uang masuk',
   'quick.in.whoFrom': 'Dari siapa',
   'quick.in.name': 'Nama',
   'quick.in.who': 'Dari siapa uangnya?',

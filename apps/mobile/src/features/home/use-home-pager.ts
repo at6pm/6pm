@@ -190,6 +190,11 @@ export function useHomePager({
               if (finished) resetPages(to);
             }),
           );
+        })
+        .onFinalize((_event, success) => {
+          if (!success) {
+            position.set(withSpring(tabIndex.get(), SETTLE));
+          }
         }),
     [tabIndex, built, lo, hi, grab, pageWidth, position, build, commit, resetPages],
   );

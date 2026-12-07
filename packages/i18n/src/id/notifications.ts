@@ -106,7 +106,7 @@ export const idNotifications: { readonly [Key in keyof typeof enNotifications]: 
   'notify.settings.turnOn': 'Nyalakan',
   'notify.settings.offInSettings': 'Mati di Pengaturan',
   'notify.settings.offSub': 'Tidak ada yang sampai sebelum dinyalakan.',
-  'notify.settings.kinds': 'Yang dikirim 6pm',
+  'notify.settings.kinds': 'Yang dikirim SpendMate',
   'notify.kind.close': 'Pengingat tutup hari',
   'notify.kind.close.sub': 'Setiap hari pukul {time}, dengan kabar hari itu',
   'notify.kind.payday': 'Hari gajian',

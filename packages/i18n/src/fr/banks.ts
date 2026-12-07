@@ -4,7 +4,7 @@ import type { enBanks } from '../en-banks';
 export const frBanks: { readonly [Key in keyof typeof enBanks]: Entry } = {
   'banks.title': 'Banques et portefeuilles',
   'banks.sub':
-    'Pour que 6pm reconnaisse leurs tickets et leurs codes QR. Choisis tous ceux que tu utilises.',
+    'Pour que SpendMate reconnaisse leurs tickets et leurs codes QR. Choisis tous ceux que tu utilises.',
   'banks.search': 'Chercher une banque ou un portefeuille',
   'banks.clear': 'Effacer la recherche',
   'banks.suggested': 'Suggestions pour toi',

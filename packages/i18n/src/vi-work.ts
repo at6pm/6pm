@@ -19,7 +19,7 @@ export const viWork: { readonly [Key in keyof typeof enWork]: Entry } = {
   'work.key.always': 'Luôn là tiền việc',
   'work.key.alwaysSub': 'về là có dấu',
   'work.key.sometimes': 'Thỉnh thoảng',
-  'work.key.sometimesSub': '6pm hỏi, chạm một lần',
+  'work.key.sometimesSub': 'SpendMate hỏi, chạm một lần',
   'work.key.never': 'Không bao giờ',
   'work.key.neverSub': 'không hỏi',
 

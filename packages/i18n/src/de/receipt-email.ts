@@ -8,9 +8,9 @@ export const deReceiptEmail: { readonly [Key in keyof typeof enReceiptEmail]: En
   'receiptEmail.from': 'Von {address}',
   'receiptEmail.deviceMode': 'Aus, solange die KI auf diesem iPhone bleibt',
   'receiptEmail.deviceMode.body':
-    'Für Beleg-E-Mails muss unser Server deine Mails lesen. Darum sind sie aus, solange 6pm die KI auf diesem iPhone hält. Teil stattdessen einen Beleg oder scann ihn.',
+    'Für Beleg-E-Mails muss unser Server deine Mails lesen. Darum sind sie aus, solange SpendMate die KI auf diesem iPhone hält. Teil stattdessen einen Beleg oder scann ihn.',
   'receiptEmail.check.title': '{provider} bittet um Bestätigung der Weiterleitung von {address}',
-  'receiptEmail.check.titleNoAddress': '{provider} bittet um Bestätigung der Weiterleitung an 6pm',
+  'receiptEmail.check.titleNoAddress': '{provider} bittet um Bestätigung der Weiterleitung an SpendMate',
   'receiptEmail.check.code': 'Bestätigungscode',
   'receiptEmail.check.copy': 'Kopieren',
   'receiptEmail.check.copyLabel': 'Bestätigungscode kopieren',

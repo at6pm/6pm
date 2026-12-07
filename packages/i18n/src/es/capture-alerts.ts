@@ -30,7 +30,7 @@ export const esCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.alerts.skip.balance': 'aviso de saldo, omitido',
   'capture.alerts.skip.security': 'aviso de seguridad, omitido',
   'capture.alerts.skip.unread': 'no es un pago, omitido',
-  'capture.alerts.actionAdd': 'Conseguir el atajo de 6pm',
+  'capture.alerts.actionAdd': 'Conseguir el atajo de SpendMate',
   'capture.alerts.actionOpen': 'Abrir Atajos',
   'capture.walk.alerts.s1Title': 'Abre Automatización y toca +',
   'capture.walk.alerts.s1Body':
@@ -50,9 +50,9 @@ export const esCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.walk.alerts.s6Title': 'Pruébalo',
   'capture.walk.alerts.s6Body':
     'Paga algo pequeño desde una de esas apps. Cuando llegue su aviso, el pago estará en tu Bandeja.',
-  'capture.walk.alerts.l1Title': 'Añade el atajo de 6pm',
+  'capture.walk.alerts.l1Title': 'Añade el atajo de SpendMate',
   'capture.walk.alerts.l1Body':
-    'Toca “Conseguir el atajo de 6pm” y luego Añadir atajo. Se llama “Catch a bank alert”.',
+    'Toca “Conseguir el atajo de SpendMate” y luego Añadir atajo. Se llama “Catch a bank alert”.',
   'capture.walk.alerts.l2Title': 'Activa la automatización',
   'capture.walk.alerts.l2Body':
     'Ábrelo en Atajos y toca › en el activador. Activa Automatización y deja Notificar desactivado, para que los avisos se pillen en silencio. Al volver atrás se guarda.',
@@ -60,9 +60,9 @@ export const esCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
     'Ábrelo en Atajos, toca App arriba y elige tu banco; luego toca + para cada uno de tus otros bancos y monederos.',
   'capture.walk.alerts.l3Title': 'Envía un aviso de prueba',
   'capture.walk.alerts.l3Body':
-    'Vuelve a 6pm y toca “Enviar un aviso de prueba”. 6pm se manda uno y te avisa cuando llegue.',
+    'Vuelve a SpendMate y toca “Enviar un aviso de prueba”. SpendMate se manda uno y te avisa cuando llegue.',
   'capture.walk.alerts.addBank':
-    '¿Tu banco no está en la lista del atajo? Ábrelo y toca + en el activador para añadir su app. Si iOS vacía entonces la lista, vuelve a añadir 6pm y cada banco que uses con +.',
+    '¿Tu banco no está en la lista del atajo? Ábrelo y toca + en el activador para añadir su app. Si iOS vacía entonces la lista, vuelve a añadir SpendMate y cada banco que uses con +.',
   'capture.walk.alerts.mistake1':
     'Título, Cuerpo o Fecha vacíos. Toca cada uno y elige el de la Notificación, o los avisos no apuntan nada.',
   'capture.walk.alerts.mistake2':
@@ -72,7 +72,7 @@ export const esCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.walk.alerts.linkedMistake1':
     'Automatización sin activar. El atajo llega desactivado: ábrelo, toca › en el activador y activa Automatización.',
   'capture.walk.alerts.linkedMistake3':
-    'Falta 6pm en el activador. El aviso de prueba solo llega si 6pm está entre sus apps: vuelve a añadir 6pm con +.',
+    'Falta SpendMate en el activador. El aviso de prueba solo llega si SpendMate está entre sus apps: vuelve a añadir SpendMate con +.',
   'capture.walk.ios.notification': 'Notificación',
   'capture.walk.ios.notificationEx': '“Cuando reciba una notificación de News”',
   'capture.walk.ios.whenNotified': 'Cuando reciba una notificación de',
@@ -101,24 +101,24 @@ export const esCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.backTap.time': 'Treinta segundos, una vez',
   'capture.backTap.step1': 'Abre Ajustes y luego Accesibilidad, Tocar, Tocar atrás',
   'capture.backTap.step1Chip': 'Tocar atrás',
-  'capture.backTap.step2': 'Elige Doble toque y luego Añadir rápido de 6pm',
+  'capture.backTap.step2': 'Elige Doble toque y luego Añadir rápido de SpendMate',
   'capture.backTap.step2Chip': 'Doble toque → Añadir rápido',
   'capture.backTap.step3': 'Toca dos veces la parte trasera del iPhone. Se abre Añadir rápido',
   'capture.backTap.step3Chip': 'Añadir rápido',
   'capture.backTap.tip':
-    '¿No ves Añadir rápido? En Atajos, toca +, añade Añadir rápido de 6pm y guárdalo. Triple toque también funciona.',
+    '¿No ves Añadir rápido? En Atajos, toca +, añade Añadir rápido de SpendMate y guárdalo. Triple toque también funciona.',
   'capture.walk.ios.notificationSubtitle': 'Notificación › Subtítulo',
   'capture.walk.ios.notify': 'Notificar',
   'capture.walk.ios.cancel': 'Cancelar',
 
   // Android: letting 6pm keep running, and bank alerts paused while access is off.
   'capture.alerts.keepRunning':
-    'Deja que 6pm siga funcionando para que los avisos lleguen aunque el móvil esté en reposo. Algunos móviles lo llaman Inicio automático o Actividad en segundo plano.',
-  'capture.alerts.keepRunningChip': 'Batería → 6pm',
+    'Deja que SpendMate siga funcionando para que los avisos lleguen aunque el móvil esté en reposo. Algunos móviles lo llaman Inicio automático o Actividad en segundo plano.',
+  'capture.alerts.keepRunningChip': 'Batería → SpendMate',
   'capture.alerts.keepRunningOpen': 'Abrir ajustes de batería',
   'capture.alerts.paused.title': 'Los avisos del banco están en pausa',
   'capture.alerts.paused.body':
-    '6pm no puede ver tus notificaciones. Vuelve a darle acceso y tus pagos se anotarán solos otra vez.',
+    'SpendMate no puede ver tus notificaciones. Vuelve a darle acceso y tus pagos se anotarán solos otra vez.',
   'capture.alerts.paused.action': 'Volver a dar acceso',
   'capture.alerts.steps.headline': 'Tus gastos se apuntan solos con los avisos de tu banco.',
   'capture.alerts.steps.addTitle': 'Añade el atajo',
@@ -127,7 +127,7 @@ export const esCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.alerts.steps.onTitle': 'Activa Automatización',
   'capture.alerts.steps.onLine': 'Ábrelo, toca › y activa Automatización.',
   'capture.alerts.steps.testTitle': 'Comprueba que funciona',
-  'capture.alerts.steps.testLine': '6pm se envía un aviso de prueba. No se apunta nada.',
+  'capture.alerts.steps.testLine': 'SpendMate se envía un aviso de prueba. No se apunta nada.',
   'capture.alerts.steps.privacy': 'Los números largos se ocultan a nuestro servidor.',
   'capture.alerts.steps.privacyDevice': 'Los avisos solo se leen en este iPhone.',
   'capture.alerts.steps.done': 'Hecho',

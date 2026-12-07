@@ -36,7 +36,7 @@ export const thAskLedger: { readonly [Key in keyof typeof enAskLedger]: Entry } 
   'ask.answer.noSuchCategory': 'หาหมวด {category} ไม่เจอ ลองถามถึงหมวดที่คุณมีนะ',
   'ask.answer.noRange': 'ช่วงนั้นยังไม่มีอะไรให้ดู',
   'ask.answer.chat': 'ยินดีเสมอ อยากถามเรื่องเงินเมื่อไหร่ก็ถามได้เลย',
-  'ask.answer.partial': 'นับเฉพาะที่ 6pm เก็บไว้ตั้งแต่ {since}',
+  'ask.answer.partial': 'นับเฉพาะที่ SpendMate เก็บไว้ตั้งแต่ {since}',
   'ask.row.total': 'รวม',
   'ask.row.before': 'ก่อนหน้า',
   'ask.answer.goalPace.months': {

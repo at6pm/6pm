@@ -14,7 +14,7 @@ export const jaTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.intro.sub':
     '一緒に貯める相手と瓶を共有できます。ふたりとも入金でき、誰がいくら入れたかがお互いに見えます。あなた自身の毎日の記録はあなたのスマホから出ません。',
   'together.intro.note':
-    'Appleでサインインは、ふたりで家計のためだけに使います。6pmが求めるのは名前（名）だけで、メールアドレスは求めません。',
+    'Appleでサインインは、ふたりで家計のためだけに使います。SpendMateが求めるのは名前（名）だけで、メールアドレスは求めません。',
   'together.signIn.failed': 'Appleでサインインできませんでした。もう一度お試しください。',
   'together.signIn.unavailable': 'このiPhoneではAppleでサインインを使えません。',
 
@@ -25,7 +25,7 @@ export const jaTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.paired.sub': { other: '共有の瓶{count}個' },
   'together.invite': '招待する',
   'together.invite.again': '新しい招待リンクを送る',
-  'together.invite.message': '6pmで一緒に貯めよう：{url}',
+  'together.invite.message': 'SpendMateで一緒に貯めよう：{url}',
   'together.invite.note': '招待リンクは1回だけ、7日間有効です。',
   'together.offline': 'オフラインです。前回表示した内容です。',
 
@@ -62,13 +62,13 @@ export const jaTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.deleteAccount': 'ふたりで家計のアカウントを削除',
   'together.deleteConfirm': 'もう一度タップしてアカウントを削除',
   'together.delete.note':
-    'サインイン情報と共有しているものすべてを削除し、6pmがあなたのAppleアカウントを使わなくなったことをAppleに伝えます。あなた自身の毎日の記録はこのスマホに残ります。',
+    'サインイン情報と共有しているものすべてを削除し、SpendMateがあなたのAppleアカウントを使わなくなったことをAppleに伝えます。あなた自身の毎日の記録はこのスマホに残ります。',
   'together.kept.title': 'このiPhoneに保存',
   'together.kept.sub': '共有の瓶に入れた額：{amount}。瓶がなくなっても、ここに残ります。',
 
   'together.join.title': 'ふたりで家計に参加',
   'together.join.sub':
-    '6pmで瓶を共有しようと招待されています。Appleでサインインして参加しましょう。あなた自身の毎日の記録はあなたのスマホから出ません。',
+    'SpendMateで瓶を共有しようと招待されています。Appleでサインインして参加しましょう。あなた自身の毎日の記録はあなたのスマホから出ません。',
   'together.join.button': '参加する',
   'together.join.expired': 'この招待は期限切れです。新しいリンクをもらってください。',
   'together.join.used': 'この招待はすでに使われています。新しいリンクをもらってください。',
@@ -78,7 +78,7 @@ export const jaTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
     'すでに瓶を共有しています。先にふたりで家計をやめてから、もう一度リンクを開いてください。',
   'together.join.missing': 'この招待リンクは使えません。新しいリンクをもらってください。',
 
-  'together.error.offline': '6pmに接続できませんでした。何も変更されていません。',
+  'together.error.offline': 'SpendMateに接続できませんでした。何も変更されていません。',
   'together.error.failed': 'うまくいきませんでした。何も変更されていません。',
   'together.ended': 'ふたりで家計は終了しました。あなたが入れた分はこのスマホに残ります。',
   'together.left': 'ふたりで家計をやめました。',

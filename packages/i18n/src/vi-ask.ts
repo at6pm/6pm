@@ -2,7 +2,7 @@ import type { Entry } from './catalogue-types';
 import type { enAsk } from './en-ask';
 
 export const viAsk: { readonly [Key in keyof typeof enAsk]: Entry } = {
-  'ask.title': 'Hỏi 6pm',
+  'ask.title': 'Hỏi SpendMate',
   'ask.sub': 'Có đủ không, nếu như, khi nào đủ',
   'ask.back': 'Quay lại',
   'ask.intro':

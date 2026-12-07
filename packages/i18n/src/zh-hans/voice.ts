@@ -9,7 +9,7 @@ export const zhHansVoice: { readonly [Key in keyof typeof enVoice]: Entry } = {
   'voice.unavailable': '语音需要这台 iPhone 支持{language}听写',
   'voice.language.vi': '越南语',
   'voice.language.en': '英语',
-  'voice.denied': '6pm 没有麦克风或语音识别权限。',
+  'voice.denied': 'SpendMate 没有麦克风或语音识别权限。',
   'voice.openSettings': '打开设置',
   'voice.tapHint': '说一笔现金支出',
   'voice.promptTap': '就像给朋友发消息那样说',

@@ -15,7 +15,7 @@ export const enOnboarding = {
   'onboarding.welcome.start': 'Get started',
 
   'onboarding.privacy.title': 'Your money stays on your phone.',
-  'onboarding.privacy.sub': '6pm keeps no copy of your spending. No ads, nothing sold.',
+  'onboarding.privacy.sub': 'SpendMate keeps no copy of your spending. No ads, nothing sold.',
   'onboarding.privacy.phone': 'Only on this iPhone',
   'onboarding.privacy.phoneSub': 'No account to make, nothing to sign up for',
   'onboarding.privacy.backup': 'Backups only you can open',
@@ -112,15 +112,15 @@ export const enOnboarding = {
   'onboarding.future.noteNone': 'That leaves nothing to spend. Try a smaller slice.',
 
   'onboarding.wallets.title': 'What do you pay with?',
-  'onboarding.wallets.sub': 'So 6pm recognises their receipts and QR codes. Pick all that apply.',
+  'onboarding.wallets.sub': 'So SpendMate recognises their receipts and QR codes. Pick all that apply.',
   'onboarding.wallets.cash': 'Cash',
 
-  'onboarding.catch.title': 'How 6pm catches spending',
+  'onboarding.catch.title': 'How SpendMate catches spending',
   'onboarding.catch.sub':
     'Most of it lands by itself, then waits in your Inbox for a one-minute check at {time}.',
   'onboarding.catch.auto.title': 'Let your payments log themselves',
   'onboarding.catch.auto.body':
-    'It takes a few steps to set up and check. It’s worth it: 6pm is most useful when payments arrive on their own. Give it a few days and you’ll see.',
+    'It takes a few steps to set up and check. It’s worth it: SpendMate is most useful when payments arrive on their own. Give it a few days and you’ll see.',
   'onboarding.catch.readyNothing': 'Ready, nothing to set up',
   'onboarding.catch.ready': 'Ready',
   'onboarding.catch.seeHow': 'See how',
@@ -132,7 +132,7 @@ export const enOnboarding = {
   'onboarding.catch.share.tab': 'Share',
   'onboarding.catch.share.title': 'Share receipts',
   'onboarding.catch.share.body':
-    'Share bank receipts, photos or PDFs to 6pm, several at once. Your iPhone reads them.',
+    'Share bank receipts, photos or PDFs to SpendMate, several at once. Your iPhone reads them.',
   'onboarding.catch.share.receipt': 'TRANSFER RECEIPT',
   'onboarding.catch.wallet.tab': 'Apple Pay',
   'onboarding.catch.wallet.title': 'Apple Pay taps',
@@ -147,7 +147,7 @@ export const enOnboarding = {
   'onboarding.catch.email.tab': 'Email',
   'onboarding.catch.email.title': 'Forward receipt emails',
   'onboarding.catch.email.body':
-    'Grab, Shopee and bank emails sent on to your own 6pm address log themselves.',
+    'Grab, Shopee and bank emails sent on to your own SpendMate address log themselves.',
   'onboarding.catch.email.receipt': 'Your receipt · {amount}',
   'onboarding.catch.email.order': 'Order paid · {amount}',
   'onboarding.catch.email.address': 'you@at6pm.app',
@@ -180,7 +180,7 @@ export const enOnboarding = {
 
   'onboarding.reveal.kicker': 'Safe to spend each day',
   'onboarding.reveal.seeYou': 'That’s it. See you at {time}.',
-  'onboarding.reveal.noReminder': 'No reminder set. Open 6pm around {time}.',
+  'onboarding.reveal.noReminder': 'No reminder set. Open SpendMate around {time}.',
   'onboarding.reveal.bills': 'Bills',
   'onboarding.reveal.future': 'Future you',
   'onboarding.reveal.spend': 'To spend',
@@ -188,7 +188,7 @@ export const enOnboarding = {
     one: '{income} in, minus bills and future you, spread over the {count} day to payday.',
     other: '{income} in, minus bills and future you, spread over the {count} days to payday.',
   },
-  'onboarding.reveal.open': 'Open 6pm',
+  'onboarding.reveal.open': 'Open SpendMate',
   'onboarding.reveal.sincePayday': 'Since payday on {date}, spent about {amount}',
   'onboarding.reveal.sincePaydayEdit': 'Change what you spent since payday',
   'onboarding.reveal.sincePaydayHint': 'Not counting bills. About is fine.',

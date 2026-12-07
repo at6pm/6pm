@@ -17,7 +17,7 @@ export const esOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
 
   'onboarding.privacy.title': 'Tu dinero se queda en tu teléfono.',
   'onboarding.privacy.sub':
-    '6pm no guarda ninguna copia de tus gastos. Sin anuncios, nada se vende.',
+    'SpendMate no guarda ninguna copia de tus gastos. Sin anuncios, nada se vende.',
   'onboarding.privacy.phone': 'Solo en este iPhone',
   'onboarding.privacy.phoneSub': 'Sin cuenta que crear ni nada a lo que apuntarse',
   'onboarding.privacy.backup': 'Copias que solo tú puedes abrir',
@@ -25,7 +25,7 @@ export const esOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.privacy.source': 'Código abierto',
   'onboarding.privacy.sourceSub': 'Lee cada línea en GitHub',
   'onboarding.privacy.foot':
-    'Los tickets que reenvías por correo, los avisos del banco y las preguntas a Pregunta a 6pm pasan por nuestro servidor para leerlos, y después se borran.',
+    'Los tickets que reenvías por correo, los avisos del banco y las preguntas a Pregunta a SpendMate pasan por nuestro servidor para leerlos, y después se borran.',
   'onboarding.privacy.cta': 'Entendido',
 
   'onboarding.income.title': 'Dinero que entra',
@@ -121,15 +121,15 @@ export const esOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
 
   'onboarding.wallets.title': '¿Con qué pagas?',
   'onboarding.wallets.sub':
-    'Así 6pm reconoce sus tickets y sus códigos QR. Elige todos los que uses.',
+    'Así SpendMate reconoce sus tickets y sus códigos QR. Elige todos los que uses.',
   'onboarding.wallets.cash': 'Efectivo',
 
-  'onboarding.catch.title': 'Cómo pilla 6pm tus gastos',
+  'onboarding.catch.title': 'Cómo pilla SpendMate tus gastos',
   'onboarding.catch.sub':
     'Casi todo llega solo y espera en tu Bandeja a un repaso de un minuto a las {time}.',
   'onboarding.catch.auto.title': 'Deja que tus pagos se apunten solos',
   'onboarding.catch.auto.body':
-    'Configurarlo y comprobarlo lleva unos pasos. Merece la pena: 6pm es más útil cuando los pagos llegan solos. Dale unos días y lo verás.',
+    'Configurarlo y comprobarlo lleva unos pasos. Merece la pena: SpendMate es más útil cuando los pagos llegan solos. Dale unos días y lo verás.',
   'onboarding.catch.readyNothing': 'Listo, nada que configurar',
   'onboarding.catch.ready': 'Listo',
   'onboarding.catch.seeHow': 'Ver cómo',
@@ -141,7 +141,7 @@ export const esOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.catch.share.tab': 'Compartir',
   'onboarding.catch.share.title': 'Comparte tickets',
   'onboarding.catch.share.body':
-    'Comparte con 6pm tickets del banco, fotos o PDF, varios a la vez. Tu iPhone los lee.',
+    'Comparte con SpendMate tickets del banco, fotos o PDF, varios a la vez. Tu iPhone los lee.',
   'onboarding.catch.share.receipt': 'JUSTIFICANTE DE TRANSFERENCIA',
   'onboarding.catch.wallet.tab': 'Apple Pay',
   'onboarding.catch.wallet.title': 'Pagos con Apple Pay',
@@ -156,14 +156,14 @@ export const esOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.catch.email.tab': 'Email',
   'onboarding.catch.email.title': 'Reenvía emails de tickets',
   'onboarding.catch.email.body':
-    'Los emails de Grab, Shopee y tu banco que reenvíes a tu dirección de 6pm se apuntan solos.',
+    'Los emails de Grab, Shopee y tu banco que reenvíes a tu dirección de SpendMate se apuntan solos.',
   'onboarding.catch.email.receipt': 'Tu ticket · {amount}',
   'onboarding.catch.email.order': 'Pedido pagado · {amount}',
   'onboarding.catch.email.address': 'tu@at6pm.app',
   'onboarding.catch.add.tab': 'Dilo',
   'onboarding.catch.add.title': 'Escríbelo o dilo',
   'onboarding.catch.add.body':
-    'Mantén pulsado el botón de escanear para Añadir rápido y di “café {amount}”, o dile a Siri “Apunta en 6pm”.',
+    'Mantén pulsado el botón de escanear para Añadir rápido y di “café {amount}”, o dile a Siri “Apunta en SpendMate”.',
   'onboarding.catch.add.said': '“Café, {amount}”',
   'onboarding.catch.add.amountDong': '35 mil',
   'onboarding.catch.add.item': 'Café',
@@ -189,7 +189,7 @@ export const esOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
 
   'onboarding.reveal.kicker': 'Puedes gastar cada día',
   'onboarding.reveal.seeYou': 'Ya está. Nos vemos a las {time}.',
-  'onboarding.reveal.noReminder': 'Sin aviso. Abre 6pm sobre las {time}.',
+  'onboarding.reveal.noReminder': 'Sin aviso. Abre SpendMate sobre las {time}.',
   'onboarding.reveal.bills': 'Facturas',
   'onboarding.reveal.future': 'Tu yo del futuro',
   'onboarding.reveal.spend': 'Para gastar',
@@ -198,7 +198,7 @@ export const esOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
     other:
       'Entran {income}, menos facturas y tu yo del futuro, repartido en los {count} días que quedan hasta el cobro.',
   },
-  'onboarding.reveal.open': 'Abrir 6pm',
+  'onboarding.reveal.open': 'Abrir SpendMate',
   'onboarding.reveal.sincePayday': 'Desde el cobro del {date}, has gastado unos {amount}',
   'onboarding.reveal.sincePaydayEdit': 'Cambia lo gastado desde el cobro',
   'onboarding.reveal.sincePaydayHint': 'Sin contar facturas. Vale con algo aproximado.',

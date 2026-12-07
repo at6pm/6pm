@@ -31,7 +31,7 @@ import {
   type PayPlanView,
 } from './income-plan-view';
 import { PanelSwitch, type PanelKind } from './panel-switch';
-import { PlanHeader } from './plan-header';
+import { BudgetCycleHeader } from './plan-header';
 import { usePlanFormat, type PlanFormat } from './plan-format';
 import { planRoutes } from './plan-routes';
 import { billViews, planJarsOf } from './plan-view';
@@ -336,7 +336,7 @@ export function IncomePlanContent({
 
   return (
     <>
-      <PlanHeader kicker={hero.kicker} y={y} />
+      <BudgetCycleHeader kicker={hero.kicker} />
       <SplitHero
         split={hero.split}
         bills={bills}

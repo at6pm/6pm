@@ -36,7 +36,7 @@ export const zhHansAskLedger: { readonly [Key in keyof typeof enAskLedger]: Entr
   'ask.answer.noSuchCategory': '我找不到“{category}”这个分类。问问你自己的分类吧。',
   'ask.answer.noRange': '这段时间还没有可以看的内容。',
   'ask.answer.chat': '随时都在。想问钱的事，随时来找我。',
-  'ask.answer.partial': '这里只算 6pm 从 {since} 起记下的内容。',
+  'ask.answer.partial': '这里只算 SpendMate 从 {since} 起记下的内容。',
   'ask.row.total': '合计',
   'ask.row.before': '之前',
   'ask.answer.goalPace.months': {

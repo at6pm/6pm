@@ -3,7 +3,7 @@ import type { enPrivacyAi } from '../en-privacy-ai';
 
 // AI is "KI" in German; Wi-Fi is "WLAN" as on the iPhone.
 export const dePrivacyAi: { readonly [Key in keyof typeof enPrivacyAi]: Entry } = {
-  'privacy.ai.title': 'Wo soll 6pm denken?',
+  'privacy.ai.title': 'Wo soll SpendMate denken?',
   'privacy.ai.sub':
     'Wo deine Fragen und die Sprüche deines Begleiters entstehen. Jederzeit in den Einstellungen änderbar.',
   'privacy.ai.server.title': 'Auf unserem Server, mit Claude',

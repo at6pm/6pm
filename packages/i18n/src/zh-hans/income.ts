@@ -88,7 +88,7 @@ export const zhHansIncome: { readonly [Key in keyof typeof enIncome]: Entry } = 
   'income.today.billsStillNeed': '账单还需要{amount}',
   'income.today.byDate': '{name}在{date}前',
   'income.today.cameIn': '有钱到账了？',
-  'income.today.cameInSub': '告诉 6pm，或等银行通知',
+  'income.today.cameInSub': '告诉 SpendMate，或等银行通知',
   'income.today.gotPaid': '我收到钱了',
   'income.today.covered': { other: '够用 {count} 天' },
   'income.today.coveredTo': ' · 到{date}',

@@ -21,9 +21,9 @@ export const thTravel: { readonly [Key in keyof typeof enTravel]: Entry } = {
   'travel.quick.underneathStale': 'ประมาณ {amount} · อัตราจาก {date}',
   'travel.quick.currency': 'เปลี่ยนสกุลเงิน',
   'travel.scan.body':
-    'จ่ายในแอปธนาคารของคุณได้เลย ธนาคารเวียดนามส่วนใหญ่รับโค้ดนี้ 6pm จะจดเป็น {symbol} และมี ₫ อยู่ด้านล่าง',
+    'จ่ายในแอปธนาคารของคุณได้เลย ธนาคารเวียดนามส่วนใหญ่รับโค้ดนี้ SpendMate จะจดเป็น {symbol} และมี ₫ อยู่ด้านล่าง',
   'travel.scan.bodyAway':
-    'จ่ายแบบที่คุณจ่ายกันที่นั่น 6pm จะจดเป็น {symbol} และมี {home} อยู่ด้านล่าง',
+    'จ่ายแบบที่คุณจ่ายกันที่นั่น SpendMate จะจดเป็น {symbol} และมี {home} อยู่ด้านล่าง',
   'travel.scan.keep': 'จ่ายแล้ว · เก็บไว้ {amount}',
   'travel.scan.logIn': 'จดเป็น {symbol}',
 };

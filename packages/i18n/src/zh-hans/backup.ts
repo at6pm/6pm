@@ -14,9 +14,9 @@ export const zhHansBackup: { readonly [Key in keyof typeof enBackup]: Entry } = 
   'backup.ago.days': { other: '{count} 天前' },
 
   'backup.status.on': '{when}已备份。',
-  'backup.status.sub': { other: 'iCloud · {count} 项 · 已加密。没有它，6pm 也照常运行。' },
+  'backup.status.sub': { other: 'iCloud · {count} 项 · 已加密。没有它，SpendMate 也照常运行。' },
   'backup.status.never': '随时可以开始。',
-  'backup.status.neverSub': 'iCloud · 已加密。没有它，6pm 也照常运行。',
+  'backup.status.neverSub': 'iCloud · 已加密。没有它，SpendMate 也照常运行。',
   'backup.off.title': '每一天，都永久留存。',
   'backup.off.sub':
     '离开 iPhone 之前就已在本机加密。密钥保存在你的 iCloud 钥匙串里，所以我们什么都看不到。',
@@ -31,7 +31,7 @@ export const zhHansBackup: { readonly [Key in keyof typeof enBackup]: Entry } = 
   'backup.delete': '删除备份',
   'backup.deleteConfirm': '再点一次删除你的备份',
   'backup.deleting': '正在删除…',
-  'backup.deletePending': '6pm 一联网就会删除你的备份。在此期间不会再发送任何内容。',
+  'backup.deletePending': 'SpendMate 一联网就会删除你的备份。在此期间不会再发送任何内容。',
 
   'backup.found.title': '你的 iCloud 里已经有一份备份。',
   'backup.found.sub': '它来自另一台 iPhone 或之前的一次安装。从这里备份会替换掉它。',
@@ -49,11 +49,11 @@ export const zhHansBackup: { readonly [Key in keyof typeof enBackup]: Entry } = 
   'backup.restore.freshNote': '重新开始会保留你的备份，直到你做的第一份新备份替换它。',
   'backup.restore.looking': '正在查找你的备份…',
   'backup.restore.none': '这个 iCloud 钥匙串下没有找到备份。',
-  'backup.restore.unsupported': '这份备份由更新版本的 6pm 创建。请更新 App 后再恢复。',
+  'backup.restore.unsupported': '这份备份由更新版本的 SpendMate 创建。请更新 App 后再恢复。',
   'backup.restore.wrongKey': '这台 iPhone 上的密钥打不开这份备份。',
   'backup.restore.damaged': '这份备份已损坏，无法恢复。',
 
-  'backup.error.network': '连不上 6pm。稍后再试。',
+  'backup.error.network': '连不上 SpendMate。稍后再试。',
   'backup.error.keychain':
     'iCloud 钥匙串没能保存密钥，所以什么都没备份。请在 iOS“设置”中确认它已打开。',
   'backup.error.tooLarge': '这份备份太大，无法发送。所有内容都还在这台 iPhone 上。',

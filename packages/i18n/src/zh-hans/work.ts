@@ -17,7 +17,7 @@ export const zhHansWork: { readonly [Key in keyof typeof enWork]: Entry } = {
   'work.key.always': '总是工作',
   'work.key.alwaysSub': '到账就盖章',
   'work.key.sometimes': '有时',
-  'work.key.sometimesSub': '6pm 问，点一下',
+  'work.key.sometimesSub': 'SpendMate 问，点一下',
   'work.key.never': '从不',
   'work.key.neverSub': '从不询问',
   'work.close.hint': '右滑保留 · 如果是工作支出，点一下印章',

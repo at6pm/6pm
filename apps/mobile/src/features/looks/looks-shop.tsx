@@ -152,7 +152,7 @@ export function LooksShop({
           backLabel={t('looks.back')}
           onBack={() => {
             haptics.tap();
-            router.replace('/settings');
+            onDone();
           }}
           onDone={() => {
             haptics.tap();

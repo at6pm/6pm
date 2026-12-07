@@ -8,9 +8,9 @@ export const idReceiptEmail: { readonly [Key in keyof typeof enReceiptEmail]: En
   'receiptEmail.from': 'Dari {address}',
   'receiptEmail.deviceMode': 'Mati selama AI tetap di iPhone ini',
   'receiptEmail.deviceMode.body':
-    'Email struk butuh server kami untuk membaca emailmu, jadi fitur ini mati selama 6pm menjaga AI tetap di iPhone ini. Bagikan atau pindai struknya saja.',
+    'Email struk butuh server kami untuk membaca emailmu, jadi fitur ini mati selama SpendMate menjaga AI tetap di iPhone ini. Bagikan atau pindai struknya saja.',
   'receiptEmail.check.title': '{provider} minta konfirmasi penerusan dari {address}',
-  'receiptEmail.check.titleNoAddress': '{provider} minta konfirmasi penerusan ke 6pm',
+  'receiptEmail.check.titleNoAddress': '{provider} minta konfirmasi penerusan ke SpendMate',
   'receiptEmail.check.code': 'Kode konfirmasi',
   'receiptEmail.check.copy': 'Salin',
   'receiptEmail.check.copyLabel': 'Salin kode konfirmasi',

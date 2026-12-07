@@ -4,20 +4,20 @@ import type { enAndroid } from '../en-android';
 // Android's own words: "dieses Handy", Google Play, "speichern" and "Galerie"; no Apple names at all.
 export const deAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'ask.howTo.ways':
-    'Drei Wege rein: „Schnell erfassen“ (getippt oder gesagt), einen QR-Code oder Beleg scannen und Beleg-E-Mails weiterleiten. Was 6pm erwischt, wartet in deinem Eingang bis zum Tagesabschluss.',
+    'Drei Wege rein: „Schnell erfassen“ (getippt oder gesagt), einen QR-Code oder Beleg scannen und Beleg-E-Mails weiterleiten. Was SpendMate erwischt, wartet in deinem Eingang bis zum Tagesabschluss.',
   'capture.share.headline':
     'Speicher den Beleg als Bild und wähl ihn dann unter „Scannen“ aus. Ich lese den Betrag.',
   'capture.wallet.headline':
     'Kartenzahlungen am Handy kann 6pm hier nicht mitlesen. Leite die Beleg-E-Mails deiner Karte weiter, dann kommen sie von selbst an.',
   'capture.widgets.headline':
-    'Halte eine freie Stelle auf dem Startbildschirm gedrückt, tippe auf „Widgets“ und füge 6pm hinzu. „QR scannen“ und „Schnell erfassen“ gibt es auch als Kacheln in den Schnelleinstellungen.',
+    'Halte eine freie Stelle auf dem Startbildschirm gedrückt, tippe auf „Widgets“ und füge SpendMate hinzu. „QR scannen“ und „Schnell erfassen“ gibt es auch als Kacheln in den Schnelleinstellungen.',
 
   'backup.row.on': 'Verschlüsselt · {when}',
   'backup.status.sub': {
-    one: '{count} Eintrag · verschlüsselt. 6pm läuft auch ohne.',
-    other: '{count} Einträge · verschlüsselt. 6pm läuft auch ohne.',
+    one: '{count} Eintrag · verschlüsselt. SpendMate läuft auch ohne.',
+    other: '{count} Einträge · verschlüsselt. SpendMate läuft auch ohne.',
   },
-  'backup.status.neverSub': 'Verschlüsselt. 6pm läuft auch ohne.',
+  'backup.status.neverSub': 'Verschlüsselt. SpendMate läuft auch ohne.',
   'backup.off.sub':
     'Auf diesem Handy versiegelt, bevor es rausgeht. Der Schlüssel bleibt auf diesem Handy, wir können also nichts lesen.',
   'backup.tooLarge': 'Das letzte Backup war zu groß zum Senden. Alles ist noch auf diesem Handy.',
@@ -67,15 +67,15 @@ export const deAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'privacy.leaves.device.none': 'Nichts für die KI. Alles wird auf diesem Handy berechnet.',
   'receiptEmail.deviceMode': 'Aus, solange die KI auf diesem Handy bleibt',
   'receiptEmail.deviceMode.body':
-    'Für Beleg-E-Mails muss unser Server deine Mails lesen. Darum sind sie aus, solange 6pm die KI auf diesem Handy hält. Scann stattdessen den Beleg.',
+    'Für Beleg-E-Mails muss unser Server deine Mails lesen. Darum sind sie aus, solange SpendMate die KI auf diesem Handy hält. Scann stattdessen den Beleg.',
   'settings.privacyBody':
-    'Dein Geld bleibt verschlüsselt auf diesem Handy. Um deine Fragen an „Frag 6pm“ zu verstehen und die Sprüche deines Begleiters zu schreiben, schickt 6pm die Frage oder ein paar Fakten über deinen Tag an Anthropic, einen KI-Dienst: Beträge, Orte und Kategorienamen, nie deine Liste der Ausgaben. Auch ein Belegfoto, das dein Handy nicht lesen kann, geht dorthin. Anthropic trainiert nicht damit und löscht alles innerhalb von 30 Tagen. Wenn du eine Ausgabe ansagst, geht deine Stimme an Deepgram und wird dort zu Text. Oben unter „KI“ kannst du all das auf diesem Handy behalten. Das Backup verlässt das Handy nur, wenn du es aktivierst, und zwar Ende-zu-Ende-verschlüsselt. Absturzberichte gehen ohne Beträge, Namen oder Notizen an Sentry, und RevenueCat wickelt Käufe ab.',
+    'Dein Geld bleibt verschlüsselt auf diesem Handy. Um deine Fragen an „Frag SpendMate“ zu verstehen und die Sprüche deines Begleiters zu schreiben, schickt SpendMate die Frage oder ein paar Fakten über deinen Tag an Anthropic, einen KI-Dienst: Beträge, Orte und Kategorienamen, nie deine Liste der Ausgaben. Auch ein Belegfoto, das dein Handy nicht lesen kann, geht dorthin. Anthropic trainiert nicht damit und löscht alles innerhalb von 30 Tagen. Wenn du eine Ausgabe ansagst, geht deine Stimme an Deepgram und wird dort zu Text. Oben unter „KI“ kannst du all das auf diesem Handy behalten. Das Backup verlässt das Handy nur, wenn du es aktivierst, und zwar Ende-zu-Ende-verschlüsselt. Absturzberichte gehen ohne Beträge, Namen oder Notizen an Sentry, und RevenueCat wickelt Käufe ab.',
 
   'scan.handoff.store': '{wallet} ist nicht auf diesem Handy',
   'scan.handoff.savedQr':
     'QR-Code in deiner Galerie gespeichert: Scanne ihn in der Banking-App aus deinen Fotos. Ich frag nach, wenn du zurück bist.',
   'sharing.saved': 'In deiner Galerie gespeichert.',
-  'sharing.photosOff': 'Der Zugriff auf Fotos ist für 6pm deaktiviert.',
+  'sharing.photosOff': 'Der Zugriff auf Fotos ist für SpendMate deaktiviert.',
 
   'startup.failedSub':
     'Nichts ist verloren. Versuch es noch mal, und wenn es wieder passiert, starte dein Handy neu.',
@@ -85,15 +85,15 @@ export const deAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'onboarding.privacy.backupSub': 'Verschlossen mit einem Schlüssel, der dieses Handy nie verlässt',
 
   'capture.alerts.time': 'Zehn Sekunden, einmal',
-  'capture.alerts.step1': 'Schalte 6pm unter Benachrichtigungszugriff ein',
-  'capture.alerts.step1Chip': 'Benachrichtigungszugriff → 6pm',
+  'capture.alerts.step1': 'Schalte SpendMate unter Benachrichtigungszugriff ein',
+  'capture.alerts.step1Chip': 'Benachrichtigungszugriff → SpendMate',
   'capture.alerts.step2': 'Lass die Mitteilungen deiner Bank- und Wallet-Apps an',
   'capture.alerts.step3': 'Jede Zahlung wartet im Eingang auf den Tagesabschluss',
   'capture.alerts.step3Chip': 'Eingang',
   'capture.alerts.tip':
     'Codes, fehlgeschlagene Zahlungen und Werbung werden übersprungen. Eine Zahlung, die schon per E-Mail erwischt wurde, kommt nicht doppelt.',
   'capture.alerts.privacy':
-    'Zuerst auf diesem Handy gelesen. 6pm liest nur die Mitteilungen deiner Banken und Wallets. Danach liest unser Server jede ein zweites Mal: Text und Beträge der Mitteilung, auch der Kontostand, wenn er dasteht. Lange Nummern wie Konto-, Karten- und Telefonnummern werden vorher verdeckt.',
+    'Zuerst auf diesem Handy gelesen. SpendMate liest nur die Mitteilungen deiner Banken und Wallets. Danach liest unser Server jede ein zweites Mal: Text und Beträge der Mitteilung, auch der Kontostand, wenn er dasteht. Lange Nummern wie Konto-, Karten- und Telefonnummern werden vorher verdeckt.',
   // Android has no model to keep on the phone, so the step's card does not offer that.
   'onboarding.catch.alerts.body':
     'Die Mitteilungen deiner Bank und Wallet halten fest, was sich bewegt hat. Auf diesem Handy gelesen, dann noch einmal auf unserem Server.',
@@ -121,7 +121,7 @@ export const deAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'notify.quiet.cheeky':
     'Seit {count} Tagen nichts von {way}. Sehr sparsam, oder hat 6pm keinen Benachrichtigungszugriff mehr?',
   'notify.quiet.roast':
-    'Seit {count} Tagen nichts von {way}. Entweder bist du ein Engel, oder 6pm hat keinen Benachrichtigungszugriff mehr.',
+    'Seit {count} Tagen nichts von {way}. Entweder bist du ein Engel, oder SpendMate hat keinen Benachrichtigungszugriff mehr.',
   'notify.quiet.plain':
-    'Seit {count} Tagen nichts von {way}. Prüf, ob 6pm noch Benachrichtigungszugriff hat.',
+    'Seit {count} Tagen nichts von {way}. Prüf, ob SpendMate noch Benachrichtigungszugriff hat.',
 };

@@ -39,9 +39,9 @@ export const viRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'request.remind.edit': 'Lời nhắn, sửa được',
   'request.remind.sendZalo': 'Gửi qua Zalo',
   'request.remind.send': 'Gửi',
-  'request.remind.footZalo': 'Gửi từ Zalo của bạn, bằng tên bạn. 6pm không bao giờ tự nhắn cho ai.',
+  'request.remind.footZalo': 'Gửi từ Zalo của bạn, bằng tên bạn. SpendMate không bao giờ tự nhắn cho ai.',
   'request.remind.foot':
-    'Gửi từ điện thoại của bạn, bằng tên bạn. 6pm không bao giờ tự nhắn cho ai.',
+    'Gửi từ điện thoại của bạn, bằng tên bạn. SpendMate không bao giờ tự nhắn cho ai.',
   'request.close.paid': '{name} đã trả tiền {job}.',
   'request.close.paidNoJob': '{name} đã trả.',
   'request.close.byCode': 'Khớp nhờ mã. Là tiền việc, như phần đòi đã ghi.',
@@ -81,6 +81,6 @@ export const viRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'heldBack.type': 'Tự nhập',
   'heldBack.typePlaceholder': 'Số tiền bị giữ lại',
   'heldBack.foot':
-    'Tiền khách giữ lại để nộp thuế không tính vào các ngày của bạn. 6pm ghi lại trong năm, kèm ai còn nợ bạn chứng từ.',
+    'Tiền khách giữ lại để nộp thuế không tính vào các ngày của bạn. SpendMate ghi lại trong năm, kèm ai còn nợ bạn chứng từ.',
   'heldBack.pill': 'Bị giữ lại thuế? Thêm 10%',
 };

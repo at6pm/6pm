@@ -40,8 +40,8 @@ export const jaRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'request.remind.sendZalo': 'Zaloで送る',
   'request.remind.send': '送る',
   'request.remind.footZalo':
-    'あなたのZaloから、あなたとして。6pmが誰かに連絡することはありません。',
-  'request.remind.foot': 'あなたのスマホから、あなたとして。6pmが誰かに連絡することはありません。',
+    'あなたのZaloから、あなたとして。SpendMateが誰かに連絡することはありません。',
+  'request.remind.foot': 'あなたのスマホから、あなたとして。SpendMateが誰かに連絡することはありません。',
   'request.close.paid': '{name}さんが{job}を支払いました。',
   'request.close.paidNoJob': '{name}さんが支払いました。',
   'request.close.byCode': 'コードで照合。短冊のとおり仕事のお金です。',
@@ -81,6 +81,6 @@ export const jaRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'heldBack.type': '入力',
   'heldBack.typePlaceholder': '徴収された金額',
   'heldBack.foot':
-    'クライアントが税金として差し引いたお金は、毎日のお金には入りません。6pmは年間の記録に残し、証明書がまだの相手も示します。',
+    'クライアントが税金として差し引いたお金は、毎日のお金には入りません。SpendMateは年間の記録に残し、証明書がまだの相手も示します。',
   'heldBack.pill': '源泉徴収あり？ 10%を追加',
 };

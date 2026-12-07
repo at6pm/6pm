@@ -48,32 +48,32 @@ export const enCaptureWalk = {
     'Forwarding can’t be set in the Gmail app. In Gmail on the web, click the gear, then See all settings.',
   'capture.walk.email.s2Title': 'Forwarding and POP/IMAP',
   'capture.walk.email.s2Body': 'Open that tab and click Add a forwarding address.',
-  'capture.walk.email.s3Title': 'Paste your 6pm address',
+  'capture.walk.email.s3Title': 'Paste your SpendMate address',
   'capture.walk.email.s3Body': 'Copy it with the button below, paste it, then Next and Proceed.',
-  'capture.walk.email.s4Title': 'Enter the code 6pm shows you',
+  'capture.walk.email.s4Title': 'Enter the code SpendMate shows you',
   'capture.walk.email.s4Body':
-    'Gmail sends a confirmation to your 6pm address and 6pm shows you the code. Type it next to Verify.',
+    'Gmail sends a confirmation to your SpendMate address and SpendMate shows you the code. Type it next to Verify.',
   'capture.walk.email.s5Title': 'Make a filter for receipts',
   'capture.walk.email.s5Body':
     'Don’t forward everything. Open the search options and put your receipt senders in From.',
-  'capture.walk.email.s6Title': 'Forward it to 6pm',
+  'capture.walk.email.s6Title': 'Forward it to SpendMate',
   'capture.walk.email.s6Body':
-    'Click Create filter, tick Forward it to, choose your 6pm address, and Create filter again.',
+    'Click Create filter, tick Forward it to, choose your SpendMate address, and Create filter again.',
   'capture.walk.email.otherTitle': 'Other mail',
   'capture.walk.email.outlook': 'Outlook.com',
   'capture.walk.email.outlook1': 'On the web, open Settings, then Mail, then Rules.',
   'capture.walk.email.outlook2':
-    'Add new rule: when it’s from your receipt senders, forward it to your 6pm address.',
+    'Add new rule: when it’s from your receipt senders, forward it to your SpendMate address.',
   'capture.walk.email.outlook3': 'Save. Outlook may ask you to sign in again first.',
   'capture.walk.email.icloud': 'iCloud Mail',
   'capture.walk.email.icloud1': 'On icloud.com/mail, open Settings, then Rules, then +.',
   'capture.walk.email.icloud2':
-    'If a message is from a receipt sender, forward it to your 6pm address.',
+    'If a message is from a receipt sender, forward it to your SpendMate address.',
   'capture.walk.email.icloud3': 'Add one rule per sender. It can take 15 minutes to start.',
 
   'capture.walk.share.s1Title': 'Open the receipt in your bank app',
   'capture.walk.share.s1Body': 'The screen after a transfer, or one from your history. Tap Share.',
-  'capture.walk.share.s2Title': 'Tap 6pm',
+  'capture.walk.share.s2Title': 'Tap SpendMate',
   'capture.walk.share.s2Body':
     'Scroll the app row if it’s not there. You can share one or more photos of receipts too.',
   'capture.walk.share.s3Title': 'Check it and confirm',

@@ -24,9 +24,9 @@ export const enAskActions = {
   'ask.howTo.negative':
     'It goes below zero when this cycle’s spending is more than its free money. Nothing breaks: the plan spreads it over the days left. Ease off for a few days, or take some from a jar.',
   'ask.howTo.pot':
-    'A jar is money set aside for one thing, like a trip or a new phone. 6pm puts a little in each payday and keeps it out of your daily number, so it’s there when you need it.',
+    'A jar is money set aside for one thing, like a trip or a new phone. SpendMate puts a little in each payday and keeps it out of your daily number, so it’s there when you need it.',
   'ask.howTo.close':
-    'At 6pm you close the day: keep or skip what was caught, then see where you landed. Miss it and nothing is lost; caught spends wait, and count, until you decide.',
+    'At SpendMate you close the day: keep or skip what was caught, then see where you landed. Miss it and nothing is lost; caught spends wait, and count, until you decide.',
   'ask.howTo.budget':
-    '6pm has no budget per category. Your daily number is the budget: bills, Future you and pots are already held back. To spend less on something, start a jar or give Future you more.',
+    'SpendMate has no budget per category. Your daily number is the budget: bills, Future you and pots are already held back. To spend less on something, start a jar or give Future you more.',
 } as const;

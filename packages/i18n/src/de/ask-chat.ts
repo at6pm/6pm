@@ -16,11 +16,11 @@ export const deAskChat: { readonly [Key in keyof typeof enAskChat]: Entry } = {
   'ask.chat.offTopic.cheeky': 'Nicht meine Abteilung. Frag mich lieber, wo dein Geld hin ist 👀',
   'ask.chat.offTopic.roast':
     'Ich bin ein Budget, keine Suchmaschine. Frag mich zu deinen Ausgaben.',
-  'ask.chat.offTopic.plain': 'Ich kann dir nur bei deinem Geld in 6pm helfen.',
+  'ask.chat.offTopic.plain': 'Ich kann dir nur bei deinem Geld in SpendMate helfen.',
   'ask.chat.identity':
     'Ich bin dein Begleiter in 6pm. Jede Zahl, die ich dir nenne, wird auf deinem Handy aus deinen eigenen Ausgaben berechnet. Ich bin ein Programm, kein Mensch.',
   'ask.chat.privacy':
-    'Ich sehe dein Bankkonto nicht. Ich kenne nur, was in 6pm steht, und das bleibt auf deinem Handy. Um eine Frage zu verstehen, sieht unser Server die Frage und die Namen deiner Kategorien und Gläser; für einen Spruch nur die paar Fakten darin.',
+    'Ich sehe dein Bankkonto nicht. Ich kenne nur, was in SpendMate steht, und das bleibt auf deinem Handy. Um eine Frage zu verstehen, sieht unser Server die Frage und die Namen deiner Kategorien und Gläser; für einen Spruch nur die paar Fakten darin.',
   'ask.chat.venting.soft': 'Das klingt schwer. Du trägst das nicht allein.',
   'ask.chat.venting.cheeky': 'Harter Tag. Atme durch: Das ist eine Zahl, kein Urteil.',
   'ask.chat.venting.plain': 'Geldstress ist real.',

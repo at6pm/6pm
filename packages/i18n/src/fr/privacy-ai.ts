@@ -3,7 +3,7 @@ import type { enPrivacyAi } from '../en-privacy-ai';
 
 // French writes sizes in « Go » and a space before « % ».
 export const frPrivacyAi: { readonly [Key in keyof typeof enPrivacyAi]: Entry } = {
-  'privacy.ai.title': 'Où 6pm doit-il réfléchir ?',
+  'privacy.ai.title': 'Où SpendMate doit-il réfléchir ?',
   'privacy.ai.sub':
     'Là où tes questions et les répliques de ton compagnon sont calculées. Modifiable à tout moment dans Réglages.',
   'privacy.ai.server.title': 'Sur notre serveur, avec Claude',

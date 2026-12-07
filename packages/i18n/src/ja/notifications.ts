@@ -104,7 +104,7 @@ export const jaNotifications: { readonly [Key in keyof typeof enNotifications]: 
   'notify.settings.turnOn': 'オンにする',
   'notify.settings.offInSettings': '設定でオフ',
   'notify.settings.offSub': 'オンにするまで何も届きません。',
-  'notify.settings.kinds': '6pmが送るもの',
+  'notify.settings.kinds': 'SpendMateが送るもの',
   'notify.kind.close': '締めの通知',
   'notify.kind.close.sub': '毎日{time}に、その日のお知らせと一緒に',
   'notify.kind.payday': '給料日',

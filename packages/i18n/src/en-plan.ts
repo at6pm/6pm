@@ -62,7 +62,7 @@ export const enPlan = {
   'plan.pot.tpl.phone': 'New phone',
   'plan.pot.tpl.wedding': 'Wedding gift',
   'plan.pot.tpl.course': 'Course',
-  'plan.sincePayday.title': 'Before 6pm',
+  'plan.sincePayday.title': 'Before SpendMate',
   'plan.sincePayday.question':
     'Since payday on {date}, about how much have you spent? Not counting bills.',
   'plan.sincePayday.save': 'Save',
@@ -95,4 +95,5 @@ export const enPlan = {
     'Only what pays off an old balance. New card spending counts the day it happens.',
   'plan.bill.monthsLeft': 'Months left',
   'plan.bill.noEnd': 'No end',
+  'plan.fixedBills.title': 'Recurring bills',
 } as const;

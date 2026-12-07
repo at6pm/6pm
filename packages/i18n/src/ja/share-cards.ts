@@ -18,7 +18,7 @@ export const jaShareCards: { readonly [Key in keyof typeof enShareCards]: Entry 
   'shareCards.split.bills': '固定費',
   'shareCards.split.free': '自由なお金',
   'shareCards.year.title': 'わたしの{year}年、レシートにして。',
-  'shareCards.year.receipt': '6pm · 年',
+  'shareCards.year.receipt': 'SpendMate · 年',
   'shareCards.year.no': 'No. {year}',
   'shareCards.year.closed': '締めた夜',
   'shareCards.year.noSpend': '使わなかった日',

@@ -10,7 +10,7 @@ export const zhHansPots: { readonly [Key in keyof typeof enPots]: Entry } = {
   'pots.all.title': '存钱罐',
   'pots.all.line': '每个发薪日\n存入 {amount}',
   'pots.all.new': '新存钱罐',
-  'pots.all.bank': '钱还在你的银行里，6pm 只帮你记数。',
+  'pots.all.bank': '钱还在你的银行里，SpendMate 只帮你记数。',
   'pots.list.each': '每个发薪日 {amount}',
   'pots.list.eachDate': '每个发薪日 {amount} · {date}',
   'pots.list.eachAlone': '每个发薪日',

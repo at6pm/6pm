@@ -35,7 +35,7 @@ export const frWorkYear: { readonly [Key in keyof typeof enWorkYear]: Entry } = 
   'yearFiles.more': { one: '… {count} LIGNE DE PLUS', other: '… {count} LIGNES DE PLUS' },
   'yearFiles.sub':
     'Une ligne par entrée d’argent du travail, avec la retenue et la date de son attestation. Les frais sont sur une deuxième feuille.',
-  'yearFiles.nothing': '6pm ne déclare rien et n’émet aucune facture.',
+  'yearFiles.nothing': 'SpendMate ne déclare rien et n’émet aucune facture.',
   'yearFiles.share': 'Partager la liste',
   'yearFiles.incomeFile': 'travail-{year}.csv',
   'yearFiles.costsFile': 'frais-travail-{year}.csv',

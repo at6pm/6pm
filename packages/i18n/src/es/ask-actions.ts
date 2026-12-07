@@ -20,7 +20,7 @@ export const esAskActions: { readonly [Key in keyof typeof enAskActions]: Entry 
   'ask.action.showMe': 'Enséñame cómo',
   'ask.action.openQuickAdd': 'Abrir Añadir rápido',
   'ask.howTo.ways':
-    'Seis formas de entrar: Añadir rápido (escrito o dicho), compartir con 6pm un comprobante del banco, reenviar correos de recibos, escanear un VietQR para pagar, los pagos con Apple Pay, que llegan solos, y los widgets y controles. Lo que 6pm pilla espera en tu Bandeja hasta el cierre.',
+    'Seis formas de entrar: Añadir rápido (escrito o dicho), compartir con SpendMate un comprobante del banco, reenviar correos de recibos, escanear un VietQR para pagar, los pagos con Apple Pay, que llegan solos, y los widgets y controles. Lo que SpendMate pilla espera en tu Bandeja hasta el cierre.',
   'ask.howTo.quickAdd':
     'Añadir rápido acepta un gasto escrito o dicho en voz alta, como “trà sữa 45k”. O dímelo aquí sin más: “vừa ăn phở 50k”.',
   'ask.howTo.dailyNumber':
@@ -28,9 +28,9 @@ export const esAskActions: { readonly [Key in keyof typeof enAskActions]: Entry 
   'ask.howTo.negative':
     'Baja de cero cuando lo gastado en este ciclo supera su dinero libre. No se rompe nada: el plan lo reparte entre los días que quedan. Afloja unos días, o saca algo de un frasco.',
   'ask.howTo.pot':
-    'Un frasco es dinero apartado para una cosa, como un viaje o un móvil nuevo. 6pm mete un poco cada día de cobro y lo deja fuera de tu número del día, para que esté ahí cuando lo necesites.',
+    'Un frasco es dinero apartado para una cosa, como un viaje o un móvil nuevo. SpendMate mete un poco cada día de cobro y lo deja fuera de tu número del día, para que esté ahí cuando lo necesites.',
   'ask.howTo.close':
-    'A las 6pm cierras el día: guardas o descartas lo que se ha pillado y ves dónde has quedado. Si te lo saltas, no se pierde nada; los gastos pillados esperan, y cuentan, hasta que decidas.',
+    'A las SpendMate cierras el día: guardas o descartas lo que se ha pillado y ves dónde has quedado. Si te lo saltas, no se pierde nada; los gastos pillados esperan, y cuentan, hasta que decidas.',
   'ask.howTo.budget':
-    '6pm no tiene presupuesto por categoría. Tu número del día es el presupuesto: las facturas, tu yo futuro y los frascos ya están apartados. Para gastar menos en algo, crea un frasco o dale más a tu yo futuro.',
+    'SpendMate no tiene presupuesto por categoría. Tu número del día es el presupuesto: las facturas, tu yo futuro y los frascos ya están apartados. Para gastar menos en algo, crea un frasco o dale más a tu yo futuro.',
 };

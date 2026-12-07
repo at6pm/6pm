@@ -7,15 +7,22 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: spendmate-ipa-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
+    if: github.repository == 'nbhoang100/6pm' && github.ref == 'refs/heads/spendmate-v2.3.0'
+    permissions:
+      contents: write
     runs-on: macos-26-intel
     timeout-minutes: 120
 
     env:
       APP_VARIANT: e2e-test
       APP_BUNDLE_ID: com.nbhoang.spendmate
-      APP_VERSION: "2.3.0"
+      APP_VERSION: "3.0.0"
       CI: "true"
       SENTRY_DISABLE_AUTO_UPLOAD: "true"
       SENTRY_ALLOW_FAILURE: "true"
@@ -190,10 +197,93 @@ jobs:
       - name: Upload IPA
         uses: actions/upload-artifact@v5
         with:
-          name: SpendMate-2.3.0-iOS
-          path: SpendMate-2.3.0.ipa
+          name: SpendMate-${{ env.APP_VERSION }}-iOS
+          path: SpendMate-${{ env.APP_VERSION }}.ipa
           retention-days: 14
           if-no-files-found: error
+
+      - name: Publish SpendMate Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          TAG="spendmate-v${APP_VERSION}"
+          IPA="SpendMate-${APP_VERSION}.ipa"
+          BASE="https://github.com/${GITHUB_REPOSITORY}/releases"
+
+          test -f "$IPA"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::error::Release already exists. Bump APP_VERSION before publishing."
+            exit 1
+          fi
+
+          export TAG IPA BASE
+
+          python3 - <<'PYTHON'
+          import json
+          import os
+          from pathlib import Path
+          from datetime import datetime, timezone
+
+          version = os.environ["APP_VERSION"]
+          bundle = os.environ["APP_BUNDLE_ID"]
+          tag = os.environ["TAG"]
+          ipa = Path(os.environ["IPA"])
+          base = os.environ["BASE"]
+
+          notes_file = Path("release-notes.md")
+          notes = notes_file.read_text(encoding="utf-8").strip()
+          date = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          download = f"{base}/download/{tag}/{ipa.name}"
+          source_url = f"{base}/latest/download/spendmate-source.json"
+
+          release = {
+              "version": version,
+              "date": date,
+              "localizedDescription": notes,
+              "downloadURL": download,
+              "size": ipa.stat().st_size,
+              "minOSVersion": "17.0"
+          }
+
+          source = {
+              "name": "SpendMate",
+              "identifier": "com.nbhoang.spendmate.source",
+              "sourceURL": source_url,
+              "apps": [{
+                  "name": "SpendMate",
+                  "bundleIdentifier": bundle,
+                  "developerName": "SpendMate",
+                  "subtitle": "Đồng hành quản lý chi tiêu",
+                  "localizedDescription": "SpendMate — Personal finance companion",
+                  "iconURL": f"{base}/download/{tag}/spendmate-icon.png",
+                  "tintColor": "005548",
+                  "versions": [release]
+              }]
+          }
+
+          Path("spendmate-source.json").write_text(
+              json.dumps(source, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          print(json.dumps(source, ensure_ascii=False, indent=2))
+          PYTHON
+
+          cp apps/mobile/assets/icon/icon.png spendmate-icon.png
+
+          gh release create "$TAG" \
+            "$IPA" \
+            spendmate-source.json \
+            spendmate-icon.png \
+            --target "$GITHUB_SHA" \
+            --title "SpendMate ${APP_VERSION}" \
+            --notes-file release-notes.md \
+            --draft
+
+          gh release edit "$TAG" --draft=false --latest
 
       - name: Upload build log
         if: always()

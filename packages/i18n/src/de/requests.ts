@@ -39,8 +39,8 @@ export const deRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'request.remind.edit': 'Die Nachricht, zum Bearbeiten',
   'request.remind.sendZalo': 'Über Zalo senden',
   'request.remind.send': 'Senden',
-  'request.remind.footZalo': 'Von deinem Zalo, als du. 6pm schreibt niemandem.',
-  'request.remind.foot': 'Von deinem Handy, als du. 6pm schreibt niemandem.',
+  'request.remind.footZalo': 'Von deinem Zalo, als du. SpendMate schreibt niemandem.',
+  'request.remind.foot': 'Von deinem Handy, als du. SpendMate schreibt niemandem.',
   'request.close.paid': '{name} hat für {job} bezahlt.',
   'request.close.paidNoJob': '{name} hat bezahlt.',
   'request.close.byCode': 'Über den Code gefunden. Arbeit, wie der Streifen sagt.',
@@ -83,6 +83,6 @@ export const deRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'heldBack.type': 'Eintippen',
   'heldBack.typePlaceholder': 'Einbehaltener Betrag',
   'heldBack.foot':
-    'Geld, das ein Kunde für die Steuer einbehält, erreicht deine Tage nie. 6pm führt es in deinem Jahr auf, mit wem du die Bescheinigung noch schuldig bist.',
+    'Geld, das ein Kunde für die Steuer einbehält, erreicht deine Tage nie. SpendMate führt es in deinem Jahr auf, mit wem du die Bescheinigung noch schuldig bist.',
   'heldBack.pill': 'Steuer einbehalten? 10 % hinzufügen',
 };

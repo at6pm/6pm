@@ -10,7 +10,7 @@ export const idPots: { readonly [Key in keyof typeof enPots]: Entry } = {
   'pots.all.title': 'Celengan',
   'pots.all.line': '{amount} ke celengan\ntiap gajian',
   'pots.all.new': 'Celengan baru',
-  'pots.all.bank': 'Uangnya tetap di bankmu. 6pm cuma menghitung.',
+  'pots.all.bank': 'Uangnya tetap di bankmu. SpendMate cuma menghitung.',
   'pots.list.each': '{amount} tiap gajian',
   'pots.list.eachDate': '{amount} tiap gajian · {date}',
   'pots.list.eachAlone': 'Tiap gajian',

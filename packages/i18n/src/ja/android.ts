@@ -5,19 +5,19 @@ import type { enAndroid } from '../en-android';
 // sheet, Apple Pay, widgets or Siri to point at.
 export const jaAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'ask.howTo.ways':
-    '入口は3つ：クイック追加（入力か音声）、QRやレシートのスキャン、レシートメールの転送です。6pmがキャッチしたものは、締めまでインボックスで待っています。',
+    '入口は3つ：クイック追加（入力か音声）、QRやレシートのスキャン、レシートメールの転送です。SpendMateがキャッチしたものは、締めまでインボックスで待っています。',
   'capture.share.headline':
     'レシートを画像で保存して、スキャンで選んでください。金額を読み取ります。',
   'capture.wallet.headline':
     'このスマホにはApple Payがありません。カードのレシートメールを転送すれば、自動で届きます。',
   'capture.widgets.headline':
-    'ホーム画面の空いている所を長押しし、「ウィジェット」から6pmを追加。QRをスキャンとクイック追加は、クイック設定のタイルにもなります。',
+    'ホーム画面の空いている所を長押しし、「ウィジェット」からSpendMateを追加。QRをスキャンとクイック追加は、クイック設定のタイルにもなります。',
 
   'backup.row.on': '暗号化済み · {when}',
   'backup.status.sub': {
-    other: '{count}件 · 暗号化済み。なくても6pmは使えます。',
+    other: '{count}件 · 暗号化済み。なくてもSpendMateは使えます。',
   },
-  'backup.status.neverSub': '暗号化。なくても6pmは使えます。',
+  'backup.status.neverSub': '暗号化。なくてもSpendMateは使えます。',
   'backup.off.sub':
     'スマホから出る前に暗号化されます。鍵はこのスマホにだけ残るので、私たちには何も読めません。',
   'backup.tooLarge':
@@ -59,20 +59,20 @@ export const jaAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'max.welcome.win.more': '瓶、旅行、イヤーブック',
 
   'privacy.ai.device.title': 'このスマホの中だけで',
-  'privacy.ai.device.unavailable': 'Androidでは、6pmにはスマホの中で動くモデルがありません。',
+  'privacy.ai.device.unavailable': 'Androidでは、SpendMateにはスマホの中で動くモデルがありません。',
   'settings.ai.device': 'このスマホ',
   'privacy.leaves.device.none': 'AIのためには何も出ません。すべてこのスマホの中で処理します。',
   'receiptEmail.deviceMode': 'AIがこのスマホの中だけの間はオフ',
   'receiptEmail.deviceMode.body':
-    'レシートメールはサーバーでメールを読む必要があるため、6pmがAIをこのスマホの中だけで使っている間はオフになります。代わりにレシートをスキャンしてください。',
+    'レシートメールはサーバーでメールを読む必要があるため、SpendMateがAIをこのスマホの中だけで使っている間はオフになります。代わりにレシートをスキャンしてください。',
   'settings.privacyBody':
-    'お金のデータは暗号化されて、このスマホに保存されます。「6pmに聞く」の質問を読んだり相棒のひとことを書いたりするために、6pmはAIサービスのAnthropicに、質問か、その日のいくつかの事実（金額、場所、カテゴリ名）を送ります。支出の一覧は送りません。スマホで読み取れなかったレシートの写真も送ります。Anthropicはそれらを学習に使わず、30日以内に削除します。支出を声で伝えると、音声は文字にするためにDeepgramに送られます。上の「AI」で、これらをすべてこのスマホの中だけにできます。バックアップはオンにしたときだけ、エンドツーエンドで暗号化して送ります。クラッシュレポートは金額・名前・メモを含まずにSentryへ送られ、購入はRevenueCatが処理します。',
+    'お金のデータは暗号化されて、このスマホに保存されます。「SpendMateに聞く」の質問を読んだり相棒のひとことを書いたりするために、SpendMateはAIサービスのAnthropicに、質問か、その日のいくつかの事実（金額、場所、カテゴリ名）を送ります。支出の一覧は送りません。スマホで読み取れなかったレシートの写真も送ります。Anthropicはそれらを学習に使わず、30日以内に削除します。支出を声で伝えると、音声は文字にするためにDeepgramに送られます。上の「AI」で、これらをすべてこのスマホの中だけにできます。バックアップはオンにしたときだけ、エンドツーエンドで暗号化して送ります。クラッシュレポートは金額・名前・メモを含まずにSentryへ送られ、購入はRevenueCatが処理します。',
 
   'scan.handoff.store': '{wallet}はこのスマホに入っていません',
   'scan.handoff.savedQr':
     'QRをギャラリーに保存しました。銀行アプリで写真から読み取ってください。戻ってきたら確認します。',
   'sharing.saved': 'ギャラリーに保存しました。',
-  'sharing.photosOff': '6pmの写真へのアクセスがオフになっています。',
+  'sharing.photosOff': 'SpendMateの写真へのアクセスがオフになっています。',
 
   'startup.failedSub':
     'データは失われていません。もう一度試して、それでも続くならスマホを再起動してください。',
@@ -82,15 +82,15 @@ export const jaAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'onboarding.privacy.backupSub': 'このスマホから出ない鍵でロック',
 
   'capture.alerts.time': '最初に10秒だけ',
-  'capture.alerts.step1': '「通知へのアクセス」で6pmをオンにする',
-  'capture.alerts.step1Chip': '通知へのアクセス → 6pm',
+  'capture.alerts.step1': '「通知へのアクセス」でSpendMateをオンにする',
+  'capture.alerts.step1Chip': '通知へのアクセス → SpendMate',
   'capture.alerts.step2': '銀行やウォレットのアプリの通知をオンのままにする',
   'capture.alerts.step3': '支払いはインボックスで締めを待ちます',
   'capture.alerts.step3Chip': 'インボックス',
   'capture.alerts.tip':
     '認証コード、失敗した支払い、プロモーションはスキップします。メールでキャッチ済みの支払いは二重に追加されません。',
   'capture.alerts.privacy':
-    'まずこのスマホの中で読み取ります。6pmが読むのは銀行とウォレットの通知だけです。そのあとサーバーでもう一度読みます。送るのは通知の文面と金額で、残高が書かれていればそれも含みます。口座番号・カード番号・電話番号などの長い番号は先に伏せます。',
+    'まずこのスマホの中で読み取ります。SpendMateが読むのは銀行とウォレットの通知だけです。そのあとサーバーでもう一度読みます。送るのは通知の文面と金額で、残高が書かれていればそれも含みます。口座番号・カード番号・電話番号などの長い番号は先に伏せます。',
   // Android has no model to keep on the phone, so the step's card does not offer that.
   'onboarding.catch.alerts.body':
     '銀行やウォレットの通知から、動いたお金を記録します。このスマホの中で読み取り、そのあとサーバーでもう一度読みます。',
@@ -102,7 +102,7 @@ export const jaAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'widgetsGuide.home.largeWhat':
     '残りの金額と今日の最新の支出、それに「QRをスキャン」と「クイック追加」。',
   'widgetsGuide.home.step1': 'ホーム画面の空いている所を長押しします。',
-  'widgetsGuide.home.step2': '「ウィジェット」をタップして6pmを探します。',
+  'widgetsGuide.home.step2': '「ウィジェット」をタップしてSpendMateを探します。',
   'widgetsGuide.home.step3':
     '「今日使えるお金」か「今日」を長押しして好きな場所へドラッグ。「今日使えるお金」は横に広げると「QRをスキャン」と「クイック追加」が付きます。',
   'capture.settings.widgetsValue': 'ホームとタイル',
@@ -114,11 +114,11 @@ export const jaAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft':
-    '{count}日間、{way}から何も届いていません。6pmに通知へのアクセスはまだありますか？',
+    '{count}日間、{way}から何も届いていません。SpendMateに通知へのアクセスはまだありますか？',
   'notify.quiet.cheeky':
-    '{count}日間、{way}から何も届いていません。節約中？それとも6pmの通知へのアクセスがオフ？',
+    '{count}日間、{way}から何も届いていません。節約中？それともSpendMateの通知へのアクセスがオフ？',
   'notify.quiet.roast':
-    '{count}日間、{way}から何も届いていません。聖人なのか、6pmの通知へのアクセスがオフなのか。',
+    '{count}日間、{way}から何も届いていません。聖人なのか、SpendMateの通知へのアクセスがオフなのか。',
   'notify.quiet.plain':
-    '{count}日間、{way}から何も届いていません。6pmに通知へのアクセスがあるか確認してください。',
+    '{count}日間、{way}から何も届いていません。SpendMateに通知へのアクセスがあるか確認してください。',
 };

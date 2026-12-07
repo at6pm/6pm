@@ -4,7 +4,7 @@ import type { enCaptureAlerts } from '../en-capture-alerts';
 export const jaCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: Entry } = {
   'native.intents.catchAlert.title': '銀行の通知をキャッチ',
   'native.intents.catchAlert.description':
-    'iPhoneに届いた銀行やウォレットの通知を読み取り、動いたお金を6pmのインボックスに入れます。認証コード、失敗した支払い、プロモーションはスキップします。',
+    'iPhoneに届いた銀行やウォレットの通知を読み取り、動いたお金をSpendMateのインボックスに入れます。認証コード、失敗した支払い、プロモーションはスキップします。',
   'native.intents.catchAlert.alertTitle': 'タイトル',
   'native.intents.catchAlert.subtitle': 'サブタイトル',
   'native.intents.catchAlert.body': '本文',
@@ -30,7 +30,7 @@ export const jaCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.alerts.skip.balance': '残高のお知らせのためスキップ',
   'capture.alerts.skip.security': 'セキュリティのお知らせのためスキップ',
   'capture.alerts.skip.unread': '支払いではないためスキップ',
-  'capture.alerts.actionAdd': '6pmのショートカットを追加',
+  'capture.alerts.actionAdd': 'SpendMateのショートカットを追加',
   'capture.alerts.actionOpen': 'ショートカットを開く',
   'capture.walk.alerts.s1Title': 'オートメーションを開いて＋をタップ',
   'capture.walk.alerts.s1Body':
@@ -43,16 +43,16 @@ export const jaCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
     '「App」をタップして銀行を選びます。支払いに使うほかの銀行やウォレットのアプリも、「＋」をタップして追加します。',
   'capture.walk.alerts.s4Title': '「銀行の通知をキャッチ」を追加',
   'capture.walk.alerts.s4Body':
-    '「検索」をタップして「銀行の通知」と入力し、6pmの「銀行の通知をキャッチ」をタップします。「タイトル」「サブタイトル」「本文」「日付」を、それぞれ通知の同じ項目に設定します。',
+    '「検索」をタップして「銀行の通知」と入力し、SpendMateの「銀行の通知をキャッチ」をタップします。「タイトル」「サブタイトル」「本文」「日付」を、それぞれ通知の同じ項目に設定します。',
   'capture.walk.alerts.s5Title': '「通知」をオフにして戻る',
   'capture.walk.alerts.s5Body':
     'トリガーの「›」をタップし、「オートメーション」はオン、「通知」はオフのままにします。これで銀行の通知が静かにキャッチされます。戻ると保存されます。',
   'capture.walk.alerts.s6Title': '試してみる',
   'capture.walk.alerts.s6Body':
     '選んだアプリのどれかで少額を支払ってください。通知が届けば、支払いはインボックスに入っています。',
-  'capture.walk.alerts.l1Title': '6pmのショートカットを追加',
+  'capture.walk.alerts.l1Title': 'SpendMateのショートカットを追加',
   'capture.walk.alerts.l1Body':
-    '「6pmのショートカットを追加」をタップし、「ショートカットを追加」をタップします。名前は「Catch a bank alert」です。',
+    '「SpendMateのショートカットを追加」をタップし、「ショートカットを追加」をタップします。名前は「Catch a bank alert」です。',
   'capture.walk.alerts.l2Title': 'オートメーションをオンにする',
   'capture.walk.alerts.l2Body':
     'ショートカットでそれを開き、トリガーの「›」をタップします。「オートメーション」をオンにし、「通知」はオフのままにします。これで銀行の通知が静かにキャッチされます。戻ると保存されます。',
@@ -60,9 +60,9 @@ export const jaCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
     'ショートカットでそれを開き、上の「App」をタップして銀行を選びます。ほかの銀行やウォレットも「＋」で追加します。',
   'capture.walk.alerts.l3Title': '通知をテストする',
   'capture.walk.alerts.l3Body':
-    '6pmに戻って「通知をテスト」をタップします。6pmが自分あてにテスト通知を送り、届いたらお知らせします。',
+    'SpendMateに戻って「通知をテスト」をタップします。SpendMateが自分あてにテスト通知を送り、届いたらお知らせします。',
   'capture.walk.alerts.addBank':
-    'お使いの銀行がショートカットのリストにないときは、ショートカットを開き、トリガーの「＋」でそのアプリを追加します。iOSがリストを空にした場合は、「＋」で6pmと使っている銀行をもう一度追加します。',
+    'お使いの銀行がショートカットのリストにないときは、ショートカットを開き、トリガーの「＋」でそのアプリを追加します。iOSがリストを空にした場合は、「＋」でSpendMateと使っている銀行をもう一度追加します。',
   'capture.walk.alerts.mistake1':
     '「タイトル」「本文」「日付」が空のまま。それぞれタップして通知の同じ項目を選ばないと、何も記録されません。',
   'capture.walk.alerts.mistake2':
@@ -72,7 +72,7 @@ export const jaCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.walk.alerts.linkedMistake1':
     '「オートメーション」がオフのまま。ショートカットはオフの状態で追加されます。開いてトリガーの「›」をタップし、「オートメーション」をオンにします。',
   'capture.walk.alerts.linkedMistake3':
-    'トリガーから6pmを外した。テスト通知は、6pmがトリガーのアプリに入っているときだけ届きます。「＋」で追加し直します。',
+    'トリガーからSpendMateを外した。テスト通知は、SpendMateがトリガーのアプリに入っているときだけ届きます。「＋」で追加し直します。',
   'capture.walk.ios.notification': '通知',
   'capture.walk.ios.notificationEx': '「“ニュース”から通知を受信したとき」',
   'capture.walk.ios.whenNotified': '次のAppから通知を受信したとき',
@@ -101,24 +101,24 @@ export const jaCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.backTap.time': '最初に30秒だけ',
   'capture.backTap.step1': '「設定」→「アクセシビリティ」→「タッチ」→「背面タップ」を開く',
   'capture.backTap.step1Chip': '背面タップ',
-  'capture.backTap.step2': '「ダブルタップ」を選び、6pmの「クイック追加」を選ぶ',
+  'capture.backTap.step2': '「ダブルタップ」を選び、SpendMateの「クイック追加」を選ぶ',
   'capture.backTap.step2Chip': 'ダブルタップ → クイック追加',
   'capture.backTap.step3': 'iPhoneの背面を2回タップ。クイック追加が開きます',
   'capture.backTap.step3Chip': 'クイック追加',
   'capture.backTap.tip':
-    'クイック追加が見つからない？ ショートカットで「＋」をタップし、6pmの「クイック追加」を追加して保存します。「トリプルタップ」でも使えます。',
+    'クイック追加が見つからない？ ショートカットで「＋」をタップし、SpendMateの「クイック追加」を追加して保存します。「トリプルタップ」でも使えます。',
   'capture.walk.ios.notificationSubtitle': '通知 › サブタイトル',
   'capture.walk.ios.notify': '通知',
   'capture.walk.ios.cancel': 'キャンセル',
 
   // Android: letting 6pm keep running, and bank alerts paused while access is off.
   'capture.alerts.keepRunning':
-    '6pmが動き続けられるようにすると、スマホがスリープ中でも通知が届きます。機種によっては「自動起動」や「バックグラウンドアクティビティ」という名前です。',
-  'capture.alerts.keepRunningChip': 'バッテリー → 6pm',
+    'SpendMateが動き続けられるようにすると、スマホがスリープ中でも通知が届きます。機種によっては「自動起動」や「バックグラウンドアクティビティ」という名前です。',
+  'capture.alerts.keepRunningChip': 'バッテリー → SpendMate',
   'capture.alerts.keepRunningOpen': 'バッテリー設定を開く',
   'capture.alerts.paused.title': '銀行の通知が止まっています',
   'capture.alerts.paused.body':
-    '6pmが通知を読めません。アクセスを戻すと、支払いがまた自動で記録されます。',
+    'SpendMateが通知を読めません。アクセスを戻すと、支払いがまた自動で記録されます。',
   'capture.alerts.paused.action': 'アクセスを戻す',
   'capture.alerts.steps.headline': '銀行の通知から、支出がひとりでに記録されます。',
   'capture.alerts.steps.addTitle': 'ショートカットを追加',
@@ -127,7 +127,7 @@ export const jaCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.alerts.steps.onTitle': 'オートメーションをオンに',
   'capture.alerts.steps.onLine': '開いて「›」をタップし、オートメーションをオンに。',
   'capture.alerts.steps.testTitle': '動くか確かめる',
-  'capture.alerts.steps.testLine': '6pmが自分にテスト通知を送ります。何も記録されません。',
+  'capture.alerts.steps.testLine': 'SpendMateが自分にテスト通知を送ります。何も記録されません。',
   'capture.alerts.steps.privacy': '長い番号は、サーバーが通知を読む前に伏せられます。',
   'capture.alerts.steps.privacyDevice': '通知はこのiPhoneの中だけで読みます。',
   'capture.alerts.steps.done': '完了',

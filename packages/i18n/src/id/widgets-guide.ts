@@ -5,7 +5,7 @@ import type { enWidgetsGuide } from '../en-widgets-guide';
 // Kontrol, Tombol Tindakan). Siri has no Indonesian, so the spoken phrase stays English.
 export const idWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: Entry } = {
   'widgetsGuide.title': 'Widget & kontrol',
-  'widgetsGuide.headline': '6pm, sekali lirik atau sekali tekan.',
+  'widgetsGuide.headline': 'SpendMate, sekali lirik atau sekali tekan.',
   'widgetsGuide.lede':
     'Taruh angka aman hari ini di tempat yang biasa kamu lihat, dan buka Pindai QR atau Tambah cepat tanpa mencari aplikasinya.',
   'widgetsGuide.lookMax': 'Digambar dengan tampilanmu.',
@@ -35,7 +35,7 @@ export const idWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.home.step1':
     'Sentuh dan tahan area kosong di Layar Utama sampai aplikasinya bergoyang.',
   'widgetsGuide.home.step2': 'Ketuk Edit di pojok atas, lalu Tambah Widget.',
-  'widgetsGuide.home.step3': 'Cari 6pm, geser ke ukuran yang kamu mau, lalu ketuk Tambah Widget.',
+  'widgetsGuide.home.step3': 'Cari SpendMate, geser ke ukuran yang kamu mau, lalu ketuk Tambah Widget.',
 
   'widgetsGuide.lock.title': 'Widget Layar Terkunci',
   'widgetsGuide.lock.what': 'Lihat sisa hari ini tanpa membuka kunci ponsel.',
@@ -43,7 +43,7 @@ export const idWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.lock.card': 'Kartu',
   'widgetsGuide.lock.step1': 'Sentuh dan tahan Layar Terkunci, lalu ketuk Sesuaikan.',
   'widgetsGuide.lock.step2': 'Pilih Layar Terkunci, lalu ketuk area di bawah jam.',
-  'widgetsGuide.lock.step3': 'Ketuk 6pm, lalu pilih cincin, angka dalam satu baris, atau stoples.',
+  'widgetsGuide.lock.step3': 'Ketuk SpendMate, lalu pilih cincin, angka dalam satu baris, atau stoples.',
 
   'widgetsGuide.control.title': 'Pusat Kontrol',
   'widgetsGuide.control.what':
@@ -51,7 +51,7 @@ export const idWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.control.needs': 'iOS 18 atau lebih baru',
   'widgetsGuide.control.step1': 'Geser ke bawah dari pojok kanan atas layar.',
   'widgetsGuide.control.step2': 'Sentuh dan tahan area kosong, lalu ketuk Tambah Kontrol.',
-  'widgetsGuide.control.step3': 'Cari 6pm dan pilih Pindai QR atau Tambah cepat.',
+  'widgetsGuide.control.step3': 'Cari SpendMate dan pilih Pindai QR atau Tambah cepat.',
   'widgetsGuide.control.note':
     'Keduanya juga bisa menggantikan senter atau kamera di bagian bawah Layar Terkunci.',
 
@@ -60,7 +60,7 @@ export const idWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.action.needs': 'iPhone 15 Pro dan yang lebih baru',
   'widgetsGuide.action.step1': 'Buka Pengaturan, lalu Tombol Tindakan.',
   'widgetsGuide.action.step2': 'Geser ke Kontrol, lalu ketuk nama kontrol di bawahnya.',
-  'widgetsGuide.action.step3': 'Cari 6pm dan pilih Pindai QR atau Tambah cepat.',
+  'widgetsGuide.action.step3': 'Cari SpendMate dan pilih Pindai QR atau Tambah cepat.',
   'widgetsGuide.action.note':
     'Lebih suka bicara? Bilang ke Siri “Log in 6pm”, lalu jumlahnya (Siri belum berbahasa Indonesia).',
 
@@ -71,7 +71,7 @@ export const idWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
     'Pindai QR lalu bayar di aplikasi bankmu. Pembayarannya menunggu di Layar Terkunci.',
   'widgetsGuide.live.step2': 'Ketuk Dibayar setelah uangnya terkirim. Tertutup sendiri.',
   'widgetsGuide.live.step3':
-    'Tidak muncul? Di Pengaturan, buka 6pm lalu nyalakan Aktivitas Langsung.',
+    'Tidak muncul? Di Pengaturan, buka SpendMate lalu nyalakan Aktivitas Langsung.',
 
   'widgetsGuide.home.addSafe': 'Tambah Aman hari ini',
   'widgetsGuide.lock.jar': 'Stoples',
@@ -83,7 +83,7 @@ export const idWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
     'Geser ke bawah, ketuk sekali, dan kamu langsung di Pindai QR atau Tambah cepat.',
   'widgetsGuide.tiles.step1': 'Geser ke bawah dua kali dari atas layar.',
   'widgetsGuide.tiles.step2': 'Ketuk ikon pensil untuk mengedit kartu.',
-  'widgetsGuide.tiles.step3': 'Cari Pindai QR dan Tambah cepat dari 6pm, lalu seret ke atas.',
+  'widgetsGuide.tiles.step3': 'Cari Pindai QR dan Tambah cepat dari SpendMate, lalu seret ke atas.',
   'widgetsGuide.tiles.addScan': 'Tambah kartu Pindai QR',
   'widgetsGuide.tiles.addQuickAdd': 'Tambah kartu Tambah cepat',
   'widgetsGuide.tiles.scanIn': 'Pindai QR sudah ada di Setelan Cepat',

@@ -18,7 +18,7 @@ export const thShareCards: { readonly [Key in keyof typeof enShareCards]: Entry 
   'shareCards.split.bills': 'บิล',
   'shareCards.split.free': 'เงินใช้อิสระ',
   'shareCards.year.title': 'ปี {year} ของฉัน ในรูปใบเสร็จ',
-  'shareCards.year.receipt': '6pm · ปี',
+  'shareCards.year.receipt': 'SpendMate · ปี',
   'shareCards.year.no': 'เลขที่ {year}',
   'shareCards.year.closed': 'คืนที่ปิดวัน',
   'shareCards.year.noSpend': 'วันที่ไม่ใช้เงิน',

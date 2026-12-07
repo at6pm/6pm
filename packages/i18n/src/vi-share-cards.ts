@@ -19,7 +19,7 @@ export const viShareCards: { readonly [Key in keyof typeof enShareCards]: Entry 
   'shareCards.split.bills': 'Hoá đơn',
   'shareCards.split.free': 'Tiền tiêu',
   'shareCards.year.title': 'Năm {year}, in thành hoá đơn.',
-  'shareCards.year.receipt': '6pm · năm',
+  'shareCards.year.receipt': 'SpendMate · năm',
   'shareCards.year.no': 'Số {year}',
   'shareCards.year.closed': 'Tối đã chốt',
   'shareCards.year.noSpend': 'Ngày không tiêu',

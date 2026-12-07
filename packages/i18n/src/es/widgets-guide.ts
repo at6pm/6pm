@@ -5,7 +5,7 @@ import type { enWidgetsGuide } from '../en-widgets-guide';
 // acción, Actividades en vivo). Siri's phrase is the Spanish App Shortcut phrase.
 export const esWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: Entry } = {
   'widgetsGuide.title': 'Widgets y controles',
-  'widgetsGuide.headline': '6pm, a un vistazo o a un toque.',
+  'widgetsGuide.headline': 'SpendMate, a un vistazo o a un toque.',
   'widgetsGuide.lede':
     'Ten el número de hoy donde ya miras, y abre Escanear QR o Añadir rápido sin buscar la app.',
   'widgetsGuide.lookMax': 'Con tu estilo.',
@@ -34,7 +34,7 @@ export const esWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.home.step1':
     'Mantén pulsado un espacio vacío de tu pantalla de inicio hasta que las apps se muevan.',
   'widgetsGuide.home.step2': 'Toca Editar en la esquina superior y luego Añadir widget.',
-  'widgetsGuide.home.step3': 'Busca 6pm, desliza hasta el tamaño que quieras y toca Añadir widget.',
+  'widgetsGuide.home.step3': 'Busca SpendMate, desliza hasta el tamaño que quieras y toca Añadir widget.',
 
   'widgetsGuide.lock.title': 'Widgets de la pantalla de bloqueo',
   'widgetsGuide.lock.what': 'Mira lo que te queda hoy sin desbloquear el teléfono.',
@@ -42,7 +42,7 @@ export const esWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.lock.card': 'Tarjeta',
   'widgetsGuide.lock.step1': 'Mantén pulsada la pantalla de bloqueo y toca Personalizar.',
   'widgetsGuide.lock.step2': 'Elige Pantalla de bloqueo y toca el espacio bajo el reloj.',
-  'widgetsGuide.lock.step3': 'Toca 6pm y elige el anillo, el número en una línea o un bote.',
+  'widgetsGuide.lock.step3': 'Toca SpendMate y elige el anillo, el número en una línea o un bote.',
 
   'widgetsGuide.control.title': 'Centro de control',
   'widgetsGuide.control.what':
@@ -50,7 +50,7 @@ export const esWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.control.needs': 'iOS 18 o posterior',
   'widgetsGuide.control.step1': 'Desliza hacia abajo desde la esquina superior derecha.',
   'widgetsGuide.control.step2': 'Mantén pulsado un espacio vacío y toca Añadir un control.',
-  'widgetsGuide.control.step3': 'Busca 6pm y elige Escanear QR o Añadir rápido.',
+  'widgetsGuide.control.step3': 'Busca SpendMate y elige Escanear QR o Añadir rápido.',
   'widgetsGuide.control.note':
     'Esos dos también pueden ocupar el sitio de la linterna o la cámara abajo en tu pantalla de bloqueo.',
 
@@ -59,8 +59,8 @@ export const esWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.action.needs': 'iPhone 15 Pro o posterior',
   'widgetsGuide.action.step1': 'Abre Ajustes y luego Botón de acción.',
   'widgetsGuide.action.step2': 'Desliza hasta Controles y toca el nombre del control debajo.',
-  'widgetsGuide.action.step3': 'Busca 6pm y elige Escanear QR o Añadir rápido.',
-  'widgetsGuide.action.note': '¿Prefieres decirlo? Dile a Siri “Apunta en 6pm” y luego el importe.',
+  'widgetsGuide.action.step3': 'Busca SpendMate y elige Escanear QR o Añadir rápido.',
+  'widgetsGuide.action.note': '¿Prefieres decirlo? Dile a Siri “Apunta en SpendMate” y luego el importe.',
 
   'widgetsGuide.live.title': 'Actividad en vivo',
   'widgetsGuide.live.what':
@@ -68,7 +68,7 @@ export const esWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.live.step1':
     'Escanea un QR y paga en la app de tu banco. El pago espera en tu pantalla de bloqueo.',
   'widgetsGuide.live.step2': 'Toca Pagado cuando haya salido el dinero. Se cierra sola.',
-  'widgetsGuide.live.step3': '¿No aparece? En Ajustes, abre 6pm y activa Actividades en vivo.',
+  'widgetsGuide.live.step3': '¿No aparece? En Ajustes, abre SpendMate y activa Actividades en vivo.',
 
   'widgetsGuide.home.addSafe': 'Añadir Puedes gastar hoy',
   'widgetsGuide.lock.jar': 'Bote',
@@ -82,7 +82,7 @@ export const esWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
     'Desliza dos veces hacia abajo desde la parte superior de la pantalla.',
   'widgetsGuide.tiles.step2': 'Toca el lápiz para editar tus recuadros.',
   'widgetsGuide.tiles.step3':
-    'Busca Escanear QR y Añadir rápido de 6pm y arrástralos hacia arriba.',
+    'Busca Escanear QR y Añadir rápido de SpendMate y arrástralos hacia arriba.',
   'widgetsGuide.tiles.addScan': 'Añadir el recuadro Escanear QR',
   'widgetsGuide.tiles.addQuickAdd': 'Añadir el recuadro Añadir rápido',
   'widgetsGuide.tiles.scanIn': 'Escanear QR ya está en Ajustes rápidos',

@@ -50,7 +50,7 @@ export const jaMoneyReaches: { readonly [Key in keyof typeof enMoneyReaches]: En
   'onboarding.line.payDay6': '毎週日曜。了解。',
   'onboarding.line.payTwice': '月2回。了解。',
   'onboarding.landed.title': '入るときに入る',
-  'onboarding.landed.sub': '入力はなし。6pmはお金が入ったときに数えます。',
+  'onboarding.landed.sub': '入力はなし。SpendMateはお金が入ったときに数えます。',
   'onboarding.landed.slipIn': '入金',
   'onboarding.landed.slipNotYet': 'まだ',
   'onboarding.landed.billsFirst': 'まず請求',

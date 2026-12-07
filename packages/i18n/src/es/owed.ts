@@ -56,7 +56,7 @@ export const esOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.ask.message':
     'Tu parte de {spend} son {amount}. Escanea el código en la app de tu banco para devolvérmelo.',
   'owed.ask.messagePlain': 'Tu parte de {spend} son {amount}.',
-  'owed.ask.madeWith': 'hecho con 6pm',
+  'owed.ask.madeWith': 'hecho con SpendMate',
   'owed.ask.noAccount': '¿Dónde te lo pagan? Añade primero tu cuenta.',
   'owed.ask.badAccount': 'Con esta cuenta no se puede crear un VietQR. Revísala en Ajustes.',
 

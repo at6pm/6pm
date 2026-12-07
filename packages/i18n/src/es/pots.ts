@@ -10,7 +10,7 @@ export const esPots: { readonly [Key in keyof typeof enPots]: Entry } = {
   'pots.all.title': 'Botes',
   'pots.all.line': '{amount} a los botes\ncada cobro',
   'pots.all.new': 'Bote nuevo',
-  'pots.all.bank': 'El dinero sigue en tu banco. 6pm solo lleva la cuenta.',
+  'pots.all.bank': 'El dinero sigue en tu banco. SpendMate solo lleva la cuenta.',
   'pots.list.each': '{amount} cada cobro',
   'pots.list.eachDate': '{amount} cada cobro · {date}',
   'pots.list.eachAlone': 'Cada cobro',

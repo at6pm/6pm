@@ -17,7 +17,7 @@ export const jaWork: { readonly [Key in keyof typeof enWork]: Entry } = {
   'work.key.always': 'いつも仕事',
   'work.key.alwaysSub': '届いたらスタンプ',
   'work.key.sometimes': 'ときどき',
-  'work.key.sometimesSub': '6pm が聞く、ワンタップ',
+  'work.key.sometimesSub': 'SpendMate が聞く、ワンタップ',
   'work.key.never': 'しない',
   'work.key.neverSub': '聞かない',
   'work.close.hint': '右にスワイプで残す · 仕事ならスタンプをタップ',

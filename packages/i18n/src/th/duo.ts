@@ -10,7 +10,7 @@ export const thDuo: { readonly [Key in keyof typeof enDuo]: Entry } = {
   'duo.day.previous': 'วันก่อนหน้า',
   'duo.day.next': 'วันถัดไป',
   'duo.ask.title': 'ถ้าคุณใช้ {amount}',
-  'duo.ask.from': 'ตัวอย่างจากถาม 6pm',
+  'duo.ask.from': 'ตัวอย่างจากถาม SpendMate',
   'duo.ask.spent': 'ใช้ไป {spent} · อีกราว {amount}',
   'duo.ask.left': 'เหลือ {left}',
   'duo.close.kept': 'เก็บไว้แล้ววันนี้',
@@ -27,7 +27,7 @@ export const thDuo: { readonly [Key in keyof typeof enDuo]: Entry } = {
   'duo.scan.to': 'ให้ {payee}',
   'duo.scan.paid': 'จ่ายแล้ว',
   'duo.drop.title': 'วางข้อความจากธนาคารตรงนี้',
-  'duo.drop.sub': '6pm จะอ่านชื่อร้านกับยอดเงิน แล้วจัดเข้าหมวดหมู่ที่ถูกต้อง',
+  'duo.drop.sub': 'SpendMate จะอ่านชื่อร้านกับยอดเงิน แล้วจัดเข้าหมวดหมู่ที่ถูกต้อง',
   'duo.drop.caught': 'จับได้ {merchant} · {amount} รอปิดวันอยู่นะ',
   'duo.drop.unread': 'ข้อความนั้นไม่มียอดเงิน',
 };

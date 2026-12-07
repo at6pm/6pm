@@ -18,7 +18,7 @@ export const esShareCards: { readonly [Key in keyof typeof enShareCards]: Entry 
   'shareCards.split.bills': 'Facturas',
   'shareCards.split.free': 'Dinero libre',
   'shareCards.year.title': 'Mi {year}, en un ticket.',
-  'shareCards.year.receipt': '6pm · año',
+  'shareCards.year.receipt': 'SpendMate · año',
   'shareCards.year.no': 'N.º {year}',
   'shareCards.year.closed': 'Noches cerradas',
   'shareCards.year.noSpend': 'Días sin gastar',

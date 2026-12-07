@@ -16,7 +16,7 @@ export const zhHansOnboarding: { readonly [Key in keyof typeof enOnboarding]: En
   'onboarding.welcome.start': '开始吧',
 
   'onboarding.privacy.title': '你的钱，只留在你的手机上。',
-  'onboarding.privacy.sub': '6pm 不保留你任何支出的副本。没有广告，什么都不卖。',
+  'onboarding.privacy.sub': 'SpendMate 不保留你任何支出的副本。没有广告，什么都不卖。',
   'onboarding.privacy.phone': '只在这台 iPhone 上',
   'onboarding.privacy.phoneSub': '不用建账户，也不用注册',
   'onboarding.privacy.backup': '只有你能打开的备份',
@@ -24,7 +24,7 @@ export const zhHansOnboarding: { readonly [Key in keyof typeof enOnboarding]: En
   'onboarding.privacy.source': '开源',
   'onboarding.privacy.sourceSub': '在 GitHub 上看每一行代码',
   'onboarding.privacy.foot':
-    '转发的小票邮件、银行通知和“问问 6pm”的问题会经过我们的服务器读取，读完就删除。',
+    '转发的小票邮件、银行通知和“问问 SpendMate”的问题会经过我们的服务器读取，读完就删除。',
   'onboarding.privacy.cta': '知道了',
 
   'onboarding.income.title': '进账',
@@ -106,14 +106,14 @@ export const zhHansOnboarding: { readonly [Key in keyof typeof enOnboarding]: En
   'onboarding.future.noteNone': '这样就没钱可花了。少留一点试试。',
 
   'onboarding.wallets.title': '你平时用什么付款？',
-  'onboarding.wallets.sub': '这样 6pm 才认得它们的小票和二维码。用到的都选上。',
+  'onboarding.wallets.sub': '这样 SpendMate 才认得它们的小票和二维码。用到的都选上。',
   'onboarding.wallets.cash': '现金',
 
-  'onboarding.catch.title': '6pm 怎么记下开销',
+  'onboarding.catch.title': 'SpendMate 怎么记下开销',
   'onboarding.catch.sub': '大部分会自己进来，在收件箱里等你 {time} 花一分钟确认。',
   'onboarding.catch.auto.title': '让付款自己记账',
   'onboarding.catch.auto.body':
-    '设置和检查要花几步，但值得。付款自己进来的时候，6pm 最有用。用上几天你就知道了。',
+    '设置和检查要花几步，但值得。付款自己进来的时候，SpendMate 最有用。用上几天你就知道了。',
   'onboarding.catch.readyNothing': '已就绪，无需设置',
   'onboarding.catch.ready': '已就绪',
   'onboarding.catch.seeHow': '看看怎么做',
@@ -124,7 +124,7 @@ export const zhHansOnboarding: { readonly [Key in keyof typeof enOnboarding]: En
   'onboarding.catch.share.tab': '共享',
   'onboarding.catch.share.title': '共享小票',
   'onboarding.catch.share.body':
-    '把银行小票、照片或 PDF 共享到 6pm，一次可以好几张。你的 iPhone 会读出来。',
+    '把银行小票、照片或 PDF 共享到 SpendMate，一次可以好几张。你的 iPhone 会读出来。',
   'onboarding.catch.share.receipt': '转账凭证',
   'onboarding.catch.wallet.tab': 'Apple Pay',
   'onboarding.catch.wallet.title': 'Apple Pay 付款',
@@ -138,14 +138,14 @@ export const zhHansOnboarding: { readonly [Key in keyof typeof enOnboarding]: En
   'onboarding.catch.alerts.alert': '付款 −{amount} · {merchant}',
   'onboarding.catch.email.tab': '邮件',
   'onboarding.catch.email.title': '转发小票邮件',
-  'onboarding.catch.email.body': 'Grab、Shopee 和银行的邮件，转发到你专属的 6pm 地址就会自动记下。',
+  'onboarding.catch.email.body': 'Grab、Shopee 和银行的邮件，转发到你专属的 SpendMate 地址就会自动记下。',
   'onboarding.catch.email.receipt': '你的小票 · {amount}',
   'onboarding.catch.email.order': '订单已付款 · {amount}',
   'onboarding.catch.email.address': 'ni@at6pm.app',
   'onboarding.catch.add.tab': '说出来',
   'onboarding.catch.add.title': '打字或说出来',
   'onboarding.catch.add.body':
-    '按住扫码按钮打开快速记账，说“咖啡 {amount}”，或者对 Siri 说“用 6pm 记账”。',
+    '按住扫码按钮打开快速记账，说“咖啡 {amount}”，或者对 Siri 说“用 SpendMate 记账”。',
   'onboarding.catch.add.said': '“咖啡，{amount}”',
   'onboarding.catch.add.amountDong': '三万五',
   'onboarding.catch.add.item': '咖啡',
@@ -154,7 +154,7 @@ export const zhHansOnboarding: { readonly [Key in keyof typeof enOnboarding]: En
   'onboarding.catch.lock.body': '今天的数字就在锁定屏幕上。从控制中心或操作按钮直接扫码。',
   'onboarding.catch.lock.safe': '今天可以花',
   'onboarding.catch.lock.ready': '已就绪，随时可以添加',
-  'onboarding.catch.setup.later': '“设置”里也有，在“6pm 怎么记下开销”下面。',
+  'onboarding.catch.setup.later': '“设置”里也有，在“SpendMate 怎么记下开销”下面。',
   'onboarding.catch.setup.copied': '已拷贝',
 
   'onboarding.close.title': '每天几点日结？',
@@ -170,14 +170,14 @@ export const zhHansOnboarding: { readonly [Key in keyof typeof enOnboarding]: En
 
   'onboarding.reveal.kicker': '每天可以花',
   'onboarding.reveal.seeYou': '就这样。{time} 见。',
-  'onboarding.reveal.noReminder': '没设提醒。{time} 左右记得打开 6pm。',
+  'onboarding.reveal.noReminder': '没设提醒。{time} 左右记得打开 SpendMate。',
   'onboarding.reveal.bills': '固定账单',
   'onboarding.reveal.future': '未来的你',
   'onboarding.reveal.spend': '可以花',
   'onboarding.reveal.math': {
     other: '进账 {income}，扣掉固定账单和未来的你，平均分到发薪日前的 {count} 天。',
   },
-  'onboarding.reveal.open': '打开 6pm',
+  'onboarding.reveal.open': '打开 SpendMate',
   'onboarding.reveal.sincePayday': '{date} 发薪以来，大约花了 {amount}',
   'onboarding.reveal.sincePaydayEdit': '修改发薪以来花的钱',
   'onboarding.reveal.sincePaydayHint': '不算固定账单。大概就行。',

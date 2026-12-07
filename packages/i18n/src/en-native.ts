@@ -5,19 +5,19 @@
  */
 export const enNative = {
   'native.permission.camera':
-    '6pm uses the camera to read the QR codes and receipts you scan, and to take a photo you keep with a spend. Photos stay on your iPhone, apart from a receipt that needs a closer look and your encrypted backup.',
+    'SpendMate uses the camera to read the QR codes and receipts you scan, and to take a photo you keep with a spend. Photos stay on your iPhone, apart from a receipt that needs a closer look and your encrypted backup.',
   'native.permission.microphone':
-    '6pm listens while you say a spend. Your voice goes to a speech-to-text service to be written down, or stays on this iPhone in on-device mode.',
-  'native.permission.speech': '6pm turns what you say into an amount and a name.',
+    'SpendMate listens while you say a spend. Your voice goes to a speech-to-text service to be written down, or stays on this iPhone in on-device mode.',
+  'native.permission.speech': 'SpendMate turns what you say into an amount and a name.',
   'native.permission.photos':
-    '6pm only saves your close receipt and money diary to Photos. It never looks through your library.',
+    'SpendMate only saves your close receipt and money diary to Photos. It never looks through your library.',
   'native.permission.photosAdd':
-    '6pm saves your close receipt and money diary to Photos when you ask it to.',
+    'SpendMate saves your close receipt and money diary to Photos when you ask it to.',
   'native.permission.location':
-    '6pm checks which country you are in so Travel mode can turn on by itself abroad.',
+    'SpendMate checks which country you are in so Travel mode can turn on by itself abroad.',
   'native.surfaces.safeToday.name': 'Safe today',
   'native.surfaces.safeToday.description': 'What you can spend today, at a glance.',
-  'native.surfaces.setUp': 'Open 6pm to set up',
+  'native.surfaces.setUp': 'Open SpendMate to set up',
   'native.surfaces.markPaid.title': 'Paid',
   'native.surfaces.jar.name': 'A jar',
   'native.surfaces.jar.description': 'One jar, counting down to its day.',
@@ -32,7 +32,7 @@ export const enNative = {
   'native.surfaces.receipt.description': 'Today’s spends printing as they’re caught.',
   'native.surfaces.todayList.name': 'Today',
   'native.surfaces.todayList.description': 'What you spent today, newest first.',
-  'native.share.title': 'Add to 6pm',
+  'native.share.title': 'Add to SpendMate',
   'native.share.readFromBank': 'Read on this iPhone from your {bank} receipt',
   'native.share.readHere': 'Read on this iPhone from your receipt',
   'native.share.unreadable': 'Couldn’t read this receipt. Type the amount.',
@@ -52,7 +52,7 @@ export const enNative = {
   'native.share.currencyUnsure': 'The receipt doesn’t print its currency. Tap it to check.',
   'native.share.checkCurrency': 'Check the currency',
   'native.share.inDong': '≈ {amount}',
-  'native.share.noRate': 'No rate yet. 6pm prices it at that day’s rate once it has one.',
+  'native.share.noRate': 'No rate yet. SpendMate prices it at that day’s rate once it has one.',
   'native.share.unknownCurrency': 'Couldn’t tell the currency. Type the amount in đồng.',
   'native.share.unknownCurrencyIn': 'Couldn’t tell the currency. Type the amount in {currency}.',
   'native.share.looking': 'Reading it more closely…',
@@ -62,11 +62,11 @@ export const enNative = {
   'native.intents.logSpend.amount': 'Amount',
   'native.intents.logSpend.merchant': 'Where',
   'native.intents.logSpend.description':
-    'Log a spend in 6pm: Apple Pay taps from Wallet, or what you say to Siri.',
+    'Log a spend in SpendMate: Apple Pay taps from Wallet, or what you say to Siri.',
   'native.intents.logSpend.short': 'Log a spend',
   'native.intents.logSpend.askAmount': 'How much was it?',
   'native.intents.logSpend.logged': 'Logged.',
-  'native.intents.logSpend.failed': '6pm could not log that. Open 6pm and try Quick add.',
+  'native.intents.logSpend.failed': 'SpendMate could not log that. Open SpendMate and try Quick add.',
   'native.intents.scan.title': 'Scan QR',
   'native.intents.scan.description': 'Open Scan to pay in 6pm.',
   'native.intents.quickAdd.title': 'Quick add',

@@ -53,7 +53,7 @@ export const enMoneyReaches = {
   'onboarding.line.payDay6': 'Sundays. Noted.',
   'onboarding.line.payTwice': 'Twice a month. Noted.',
   'onboarding.landed.title': 'It comes when it comes',
-  'onboarding.landed.sub': 'Nothing to enter. 6pm counts money as it lands.',
+  'onboarding.landed.sub': 'Nothing to enter. SpendMate counts money as it lands.',
   'onboarding.landed.slipIn': 'MONEY IN',
   'onboarding.landed.slipNotYet': 'NOT YET',
   'onboarding.landed.billsFirst': 'BILLS FIRST',

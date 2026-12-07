@@ -10,7 +10,7 @@ export const frDuo: { readonly [Key in keyof typeof enDuo]: Entry } = {
   'duo.day.previous': 'Jour d’avant',
   'duo.day.next': 'Jour d’après',
   'duo.ask.title': 'Si tu dépenses {amount}',
-  'duo.ask.from': 'aperçu de Demande à 6pm',
+  'duo.ask.from': 'aperçu de Demande à SpendMate',
   'duo.ask.spent': '{spent} dépensés · ~{amount} de plus',
   'duo.ask.left': 'Reste {left}',
   'duo.close.kept': 'Gardé aujourd’hui jusqu’ici',
@@ -27,7 +27,7 @@ export const frDuo: { readonly [Key in keyof typeof enDuo]: Entry } = {
   'duo.scan.to': 'à {payee}',
   'duo.scan.paid': 'Payé',
   'duo.drop.title': 'Dépose une ligne bancaire ici',
-  'duo.drop.sub': '6pm lit le marchand et le montant, et le range dans la bonne catégorie.',
+  'duo.drop.sub': 'SpendMate lit le marchand et le montant, et le range dans la bonne catégorie.',
   'duo.drop.caught': '{merchant} · {amount} repéré. Ça attend la clôture.',
   'duo.drop.unread': 'Il n’y a pas de montant dans cette ligne.',
 };

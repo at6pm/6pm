@@ -14,11 +14,11 @@ export const viAskChat: { readonly [Key in keyof typeof enAskChat]: Entry } = {
     'Cái này nằm ngoài chuyên môn của mình rồi. Còn chuyện tiền thì cứ hỏi nha.',
   'ask.chat.offTopic.cheeky': 'Ngoài phận sự của mình rồi. Hỏi mình tiền đi đâu hết đi 👀',
   'ask.chat.offTopic.roast': 'Mình là sổ chi tiêu chứ đâu phải Google. Hỏi chuyện tiền đi.',
-  'ask.chat.offTopic.plain': 'Mình chỉ giúp được chuyện tiền bạc trong 6pm thôi.',
+  'ask.chat.offTopic.plain': 'Mình chỉ giúp được chuyện tiền bạc trong SpendMate thôi.',
   'ask.chat.identity':
     'Mình là bạn đồng hành của bạn trong 6pm. Mọi con số mình đưa ra đều được tính ngay trên điện thoại, từ chính các khoản chi của bạn. Mình là chương trình, không phải người thật nha.',
   'ask.chat.privacy':
-    'Mình không thấy tài khoản ngân hàng của bạn. Mình chỉ biết những gì có trong 6pm, và chúng nằm trên điện thoại của bạn. Để hiểu câu hỏi, máy chủ chỉ nhận câu hỏi cùng tên danh mục và tên hũ; để viết một câu, chỉ vài thông tin trong câu đó.',
+    'Mình không thấy tài khoản ngân hàng của bạn. Mình chỉ biết những gì có trong SpendMate, và chúng nằm trên điện thoại của bạn. Để hiểu câu hỏi, máy chủ chỉ nhận câu hỏi cùng tên danh mục và tên hũ; để viết một câu, chỉ vài thông tin trong câu đó.',
   'ask.chat.venting.soft': 'Nghe mệt ghê. Bạn không phải gánh một mình đâu.',
   'ask.chat.venting.cheeky': 'Căng ha. Hít thở cái đã, chỉ là con số thôi, không phải bản án.',
   'ask.chat.venting.plain': 'Áp lực tiền bạc là có thật.',

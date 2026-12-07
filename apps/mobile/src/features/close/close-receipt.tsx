@@ -130,7 +130,7 @@ export function CloseReceipt(props: {
                 textAlign: 'center',
               }}
             >
-              6pm
+              SpendMate
             </Text>
             <Text style={{ ...mono(11, 400, 0.2), color: SOFT, textAlign: 'center' }}>
               {labels.daily}

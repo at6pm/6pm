@@ -42,7 +42,7 @@ export const esScan: { readonly [Key in keyof typeof enScan]: Entry } = {
   'scan.unreadable.body': 'Prueba con más luz o aléjate un poco. No se ha pagado nada.',
   'scan.typeIt': 'Escribirlo',
   'scan.tryAgain': 'Reintentar',
-  'scan.cameraOff.title': '6pm no tiene acceso a la cámara.',
+  'scan.cameraOff.title': 'SpendMate no tiene acceso a la cámara.',
   'scan.cameraOff.body': 'Actívala para escanear códigos QR, o escribe el importe.',
   'scan.cameraOff.settings': 'Abrir Ajustes',
   'scan.abroad.title': 'Este QR se paga con {scheme}.',

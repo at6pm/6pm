@@ -79,7 +79,7 @@ export function WalletDemo() {
       >
         <AppIconImage size={28} radius={7} />
         <View style={{ flex: 1 }}>
-          <Text style={{ ...body(11.5, 700), color: DEMO.paperInk }}>6pm</Text>
+          <Text style={{ ...body(11.5, 700), color: DEMO.paperInk }}>SpendMate</Text>
           <Text numberOfLines={1} style={{ ...body(11.5), color: DEMO.paperInk, opacity: 0.75 }}>
             {t('onboarding.catch.wallet.logged', {
               merchant: SAMPLE.tapMerchant,

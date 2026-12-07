@@ -52,7 +52,7 @@ export const idMoneyReaches: { readonly [Key in keyof typeof enMoneyReaches]: En
   'onboarding.line.payDay6': 'Tiap Minggu. Dicatat.',
   'onboarding.line.payTwice': 'Dua kali sebulan. Dicatat.',
   'onboarding.landed.title': 'Datang kapan saja',
-  'onboarding.landed.sub': 'Tak perlu isi apa pun. 6pm menghitung uang saat masuk.',
+  'onboarding.landed.sub': 'Tak perlu isi apa pun. SpendMate menghitung uang saat masuk.',
   'onboarding.landed.slipIn': 'UANG MASUK',
   'onboarding.landed.slipNotYet': 'BELUM ADA',
   'onboarding.landed.billsFirst': 'TAGIHAN DULU',

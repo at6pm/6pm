@@ -47,17 +47,17 @@ export const viCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
     'App Gmail không cài được chuyển tiếp. Mở Gmail trên web, bấm bánh răng, rồi Xem tất cả chế độ cài đặt.',
   'capture.walk.email.s2Title': 'Chuyển tiếp và POP/IMAP',
   'capture.walk.email.s2Body': 'Mở tab đó và bấm Thêm địa chỉ chuyển tiếp.',
-  'capture.walk.email.s3Title': 'Dán địa chỉ 6pm của bạn',
+  'capture.walk.email.s3Title': 'Dán địa chỉ SpendMate của bạn',
   'capture.walk.email.s3Body': 'Sao chép bằng nút bên dưới, dán vào, rồi Tiếp theo và Tiếp tục.',
-  'capture.walk.email.s4Title': 'Nhập mã 6pm đưa cho bạn',
+  'capture.walk.email.s4Title': 'Nhập mã SpendMate đưa cho bạn',
   'capture.walk.email.s4Body':
-    'Gmail gửi thư xác nhận tới địa chỉ 6pm và 6pm hiện mã cho bạn. Gõ mã vào cạnh nút Xác minh.',
+    'Gmail gửi thư xác nhận tới địa chỉ SpendMate và SpendMate hiện mã cho bạn. Gõ mã vào cạnh nút Xác minh.',
   'capture.walk.email.s5Title': 'Tạo bộ lọc cho biên lai',
   'capture.walk.email.s5Body':
     'Đừng chuyển tiếp mọi thư. Mở tuỳ chọn tìm kiếm và điền các nơi gửi biên lai vào ô Từ.',
-  'capture.walk.email.s6Title': 'Chuyển tiếp tới 6pm',
+  'capture.walk.email.s6Title': 'Chuyển tiếp tới SpendMate',
   'capture.walk.email.s6Body':
-    'Bấm Tạo bộ lọc, đánh dấu Chuyển tiếp thư tới, chọn địa chỉ 6pm, rồi Tạo bộ lọc lần nữa.',
+    'Bấm Tạo bộ lọc, đánh dấu Chuyển tiếp thư tới, chọn địa chỉ SpendMate, rồi Tạo bộ lọc lần nữa.',
   'capture.walk.email.otherTitle': 'Hộp thư khác',
   'capture.walk.email.outlook': 'Outlook.com',
   'capture.walk.email.outlook1': 'Trên web, mở Cài đặt, rồi Thư, rồi Quy tắc.',
@@ -72,7 +72,7 @@ export const viCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.share.s1Title': 'Mở biên lai trong app ngân hàng',
   'capture.walk.share.s1Body':
     'Màn hình sau khi chuyển khoản, hoặc một giao dịch cũ. Chạm Chia sẻ.',
-  'capture.walk.share.s2Title': 'Chạm 6pm',
+  'capture.walk.share.s2Title': 'Chạm SpendMate',
   'capture.walk.share.s2Body':
     'Chưa thấy thì vuốt hàng ứng dụng. Bạn cũng chia sẻ được một hay nhiều ảnh biên lai.',
   'capture.walk.share.s3Title': 'Xem lại và xác nhận',

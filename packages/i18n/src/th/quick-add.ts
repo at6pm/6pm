@@ -9,7 +9,7 @@ export const thQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = 
   'quick.tool.jar': 'จากโหล',
   'quick.tool.noJar': 'ไม่ใช้เงินในโหล',
   'quick.todayStays': 'วันนี้ยังเหลือ {amount}',
-  'quick.in.ticket': '6pm · เงินเข้า',
+  'quick.in.ticket': 'SpendMate · เงินเข้า',
   'quick.in.whoFrom': 'จากใคร',
   'quick.in.name': 'ชื่อ',
   'quick.in.who': 'ใครโอนมา?',

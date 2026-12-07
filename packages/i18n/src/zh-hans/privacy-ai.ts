@@ -2,7 +2,7 @@ import type { Entry } from '../catalogue-types';
 import type { enPrivacyAi } from '../en-privacy-ai';
 
 export const zhHansPrivacyAi: { readonly [Key in keyof typeof enPrivacyAi]: Entry } = {
-  'privacy.ai.title': '6pm 应该在哪里思考？',
+  'privacy.ai.title': 'SpendMate 应该在哪里思考？',
   'privacy.ai.sub': '你的问题和小伙伴的话在哪里生成。可以随时在“设置”中更改。',
   'privacy.ai.server.title': '在我们的服务器上，用 Claude',
   'privacy.ai.server.text':

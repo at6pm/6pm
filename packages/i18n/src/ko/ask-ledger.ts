@@ -36,7 +36,7 @@ export const koAskLedger: { readonly [Key in keyof typeof enAskLedger]: Entry } 
   'ask.answer.noSuchCategory': '{category} 카테고리를 못 찾았어요. 내 카테고리 중에서 물어보세요.',
   'ask.answer.noRange': '그 기간엔 아직 볼 게 없어요.',
   'ask.answer.chat': '언제든지요. 돈 얘기라면 언제든 물어보세요.',
-  'ask.answer.partial': '6pm이 {since}부터 기록한 것만 계산했어요.',
+  'ask.answer.partial': 'SpendMate이 {since}부터 기록한 것만 계산했어요.',
   'ask.row.total': '합계',
   'ask.row.before': '이전',
   'ask.answer.goalPace.months': {

@@ -90,7 +90,7 @@ export const koIncome: { readonly [Key in keyof typeof enIncome]: Entry } = {
   'income.today.billsStillNeed': '청구서에 아직 {amount}',
   'income.today.byDate': '{name} {date}까지',
   'income.today.cameIn': '돈이 들어왔나요?',
-  'income.today.cameInSub': '6pm에 알려 주거나 은행 알림을 기다려요',
+  'income.today.cameInSub': 'SpendMate에 알려 주거나 은행 알림을 기다려요',
   'income.today.gotPaid': '돈 받았어요',
   'income.today.covered': { other: '{count}일 충분' },
   'income.today.coveredTo': ' · {date}까지',

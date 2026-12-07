@@ -2,7 +2,7 @@ import type { Entry } from '../catalogue-types';
 import type { enPrivacyAi } from '../en-privacy-ai';
 
 export const idPrivacyAi: { readonly [Key in keyof typeof enPrivacyAi]: Entry } = {
-  'privacy.ai.title': 'Di mana 6pm sebaiknya berpikir?',
+  'privacy.ai.title': 'Di mana SpendMate sebaiknya berpikir?',
   'privacy.ai.sub':
     'Tempat pertanyaan dan kalimat temanmu diolah. Bisa diganti kapan saja di Pengaturan.',
   'privacy.ai.server.title': 'Di server kami, dengan Claude',

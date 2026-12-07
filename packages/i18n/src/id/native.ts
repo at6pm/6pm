@@ -3,19 +3,19 @@ import type { enNative } from '../en-native';
 
 export const idNative: { readonly [Key in keyof typeof enNative]: Entry } = {
   'native.permission.camera':
-    '6pm menggunakan kamera untuk membaca kode QR dan struk yang kamu pindai, dan untuk memotret foto yang kamu simpan bersama pengeluaran. Foto tetap di iPhone-mu, kecuali struk yang perlu dibaca lebih teliti dan cadangan terenkripsimu.',
+    'SpendMate menggunakan kamera untuk membaca kode QR dan struk yang kamu pindai, dan untuk memotret foto yang kamu simpan bersama pengeluaran. Foto tetap di iPhone-mu, kecuali struk yang perlu dibaca lebih teliti dan cadangan terenkripsimu.',
   'native.permission.microphone':
-    '6pm mendengarkan saat kamu mengucapkan pengeluaran. Suaramu dikirim ke layanan ucapan-ke-teks untuk ditulis, atau tetap di iPhone ini dalam mode di perangkat.',
-  'native.permission.speech': '6pm mengubah ucapanmu menjadi jumlah dan nama.',
+    'SpendMate mendengarkan saat kamu mengucapkan pengeluaran. Suaramu dikirim ke layanan ucapan-ke-teks untuk ditulis, atau tetap di iPhone ini dalam mode di perangkat.',
+  'native.permission.speech': 'SpendMate mengubah ucapanmu menjadi jumlah dan nama.',
   'native.permission.photos':
-    '6pm hanya menyimpan struk tutup hari dan diari uangmu ke Foto. 6pm tidak pernah melihat isi perpustakaanmu.',
+    'SpendMate hanya menyimpan struk tutup hari dan diari uangmu ke Foto. SpendMate tidak pernah melihat isi perpustakaanmu.',
   'native.permission.photosAdd':
-    '6pm menyimpan struk tutup hari dan diari uangmu ke Foto saat kamu memintanya.',
+    'SpendMate menyimpan struk tutup hari dan diari uangmu ke Foto saat kamu memintanya.',
   'native.permission.location':
-    '6pm memeriksa kamu sedang di negara mana agar Mode perjalanan bisa menyala sendiri di luar negeri.',
+    'SpendMate memeriksa kamu sedang di negara mana agar Mode perjalanan bisa menyala sendiri di luar negeri.',
   'native.surfaces.safeToday.name': 'Aman hari ini',
   'native.surfaces.safeToday.description': 'Yang bisa kamu pakai hari ini, sekali lirik.',
-  'native.surfaces.setUp': 'Buka 6pm untuk mengatur',
+  'native.surfaces.setUp': 'Buka SpendMate untuk mengatur',
   'native.surfaces.markPaid.title': 'Dibayar',
   'native.surfaces.jar.name': 'Satu stoples',
   'native.surfaces.jar.description': 'Satu stoples, menghitung mundur ke harinya.',
@@ -31,7 +31,7 @@ export const idNative: { readonly [Key in keyof typeof enNative]: Entry } = {
   'native.surfaces.receipt.description': 'Pengeluaran hari ini, tercetak begitu tercatat.',
   'native.surfaces.todayList.name': 'Hari ini',
   'native.surfaces.todayList.description': 'Pengeluaranmu hari ini, yang terbaru di atas.',
-  'native.share.title': 'Tambah ke 6pm',
+  'native.share.title': 'Tambah ke SpendMate',
   'native.share.readFromBank': 'Dibaca di iPhone ini dari struk {bank} kamu',
   'native.share.readHere': 'Dibaca di iPhone ini dari strukmu',
   'native.share.unreadable': 'Struk ini tidak terbaca. Ketik jumlahnya.',
@@ -53,21 +53,21 @@ export const idNative: { readonly [Key in keyof typeof enNative]: Entry } = {
   'native.share.checkCurrency': 'Periksa mata uang',
   'native.share.inDong': 'sekitar {amount}',
   'native.share.noRate':
-    'Belum ada kurs. 6pm akan menghitungnya dengan kurs hari itu begitu tersedia.',
+    'Belum ada kurs. SpendMate akan menghitungnya dengan kurs hari itu begitu tersedia.',
   'native.share.unknownCurrency': 'Mata uangnya tidak terbaca. Ketik jumlahnya dalam đồng.',
   'native.share.unknownCurrencyIn': 'Mata uangnya tidak terbaca. Ketik jumlahnya dalam {currency}.',
   'native.share.looking': 'Membaca lebih teliti…',
   'native.share.step': '{n} dari {total}',
   'native.share.skip': 'Lewati',
-  'native.intents.logSpend.title': 'Catat di 6pm',
+  'native.intents.logSpend.title': 'Catat di SpendMate',
   'native.intents.logSpend.amount': 'Jumlah',
   'native.intents.logSpend.merchant': 'Di mana',
   'native.intents.logSpend.description':
-    'Catat pengeluaran di 6pm: tap Apple Pay dari Dompet, atau yang kamu ucapkan ke Siri.',
+    'Catat pengeluaran di SpendMate: tap Apple Pay dari Dompet, atau yang kamu ucapkan ke Siri.',
   'native.intents.logSpend.short': 'Catat pengeluaran',
   'native.intents.logSpend.askAmount': 'Berapa jumlahnya?',
   'native.intents.logSpend.logged': 'Tercatat.',
-  'native.intents.logSpend.failed': '6pm belum bisa mencatatnya. Buka 6pm dan coba Tambah cepat.',
+  'native.intents.logSpend.failed': 'SpendMate belum bisa mencatatnya. Buka SpendMate dan coba Tambah cepat.',
   'native.intents.scan.title': 'Pindai QR',
   'native.intents.scan.description': 'Buka Pindai & bayar di 6pm.',
   'native.intents.quickAdd.title': 'Tambah cepat',

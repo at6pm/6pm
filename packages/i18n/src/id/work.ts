@@ -17,7 +17,7 @@ export const idWork: { readonly [Key in keyof typeof enWork]: Entry } = {
   'work.key.always': 'Selalu kerja',
   'work.key.alwaysSub': 'datang sudah dicap',
   'work.key.sometimes': 'Kadang-kadang',
-  'work.key.sometimesSub': '6pm bertanya, sekali ketuk',
+  'work.key.sometimesSub': 'SpendMate bertanya, sekali ketuk',
   'work.key.never': 'Tidak pernah',
   'work.key.neverSub': 'tidak pernah ditanya',
   'work.close.hint': 'Geser kanan untuk simpan · ketuk cap kalau untuk kerja',

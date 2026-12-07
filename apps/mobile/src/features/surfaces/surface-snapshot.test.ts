@@ -227,7 +227,7 @@ describe('surfaceSnapshot', () => {
   it('writes no entries before the month is set up, and the words to ask for it', () => {
     const snap = snapshotOf({ ...money(today, []), plan: null });
     expect(snap.entries).toEqual([]);
-    expect(snap.strings['setUp']).toBe('Open 6pm to set up');
+    expect(snap.strings['setUp']).toBe('Open SpendMate to set up');
   });
 
   it('words everything in the app’s language', () => {

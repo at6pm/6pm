@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { GestureDetector } from 'react-native-gesture-handler';
 import { memo, startTransition, useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import type Animated from 'react-native-reanimated';
@@ -99,7 +100,7 @@ function Shell({ day, initialTab }: { readonly day: DailyNumber; readonly initia
     [build],
   );
 
-  const { tabIndex, position, goTo } = useHomePager({
+  const { tabIndex, position, pan, goTo } = useHomePager({
     startIndex,
     refs,
     mounted,
@@ -159,7 +160,9 @@ function Shell({ day, initialTab }: { readonly day: DailyNumber; readonly initia
                   active={homeVisible}
                   header={skyHeader}
                 />
+                <GestureDetector gesture={pan}>
                   <View
+                    collapsable={false}
                     style={[
                       StyleSheet.absoluteFill,
                       spread ? { right: windowWidth - width, overflow: 'hidden' } : { right: rail },
@@ -202,6 +205,7 @@ function Shell({ day, initialTab }: { readonly day: DailyNumber; readonly initia
                       {mounted[2] ? <Diary scrollRef={diaryRef} /> : null}
                     </HomePage>
                   </View>
+                </GestureDetector>
                 {spread ? (
                   <View
                     style={{

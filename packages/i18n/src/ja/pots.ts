@@ -10,7 +10,7 @@ export const jaPots: { readonly [Key in keyof typeof enPots]: Entry } = {
   'pots.all.title': '貯金びん',
   'pots.all.line': '給料日ごとに\n{amount}をびんへ',
   'pots.all.new': '新しい貯金びん',
-  'pots.all.bank': 'お金は銀行にあるまま。6pmは数えるだけ。',
+  'pots.all.bank': 'お金は銀行にあるまま。SpendMateは数えるだけ。',
   'pots.list.each': '給料日ごとに{amount}',
   'pots.list.eachDate': '給料日ごとに{amount} · {date}',
   'pots.list.eachAlone': '給料日ごと',

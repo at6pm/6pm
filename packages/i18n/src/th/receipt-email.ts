@@ -4,14 +4,14 @@ import type { enReceiptEmail } from '../en-receipt-email';
 // Forwarding is การส่งต่อ, the word Gmail and Outlook use in Thai.
 export const thReceiptEmail: { readonly [Key in keyof typeof enReceiptEmail]: Entry } = {
   'receiptEmail.copy': 'คัดลอกที่อยู่',
-  'receiptEmail.share': 'แชร์ที่อยู่ 6pm ของคุณ',
+  'receiptEmail.share': 'แชร์ที่อยู่ SpendMate ของคุณ',
   'receiptEmail.offline': 'ที่อยู่ของคุณจะแสดงเมื่อออนไลน์',
   'receiptEmail.from': 'จาก {address}',
   'receiptEmail.deviceMode': 'ปิดอยู่ขณะที่ AI ทำงานบน iPhone เครื่องนี้',
   'receiptEmail.deviceMode.body':
-    'อีเมลใบเสร็จต้องให้เซิร์ฟเวอร์ของเราอ่านเมลของคุณ จึงปิดไว้ขณะที่ 6pm ให้ AI ทำงานบน iPhone เครื่องนี้ แชร์หรือสแกนใบเสร็จแทนได้',
+    'อีเมลใบเสร็จต้องให้เซิร์ฟเวอร์ของเราอ่านเมลของคุณ จึงปิดไว้ขณะที่ SpendMate ให้ AI ทำงานบน iPhone เครื่องนี้ แชร์หรือสแกนใบเสร็จแทนได้',
   'receiptEmail.check.title': '{provider} ขอให้ยืนยันการส่งต่อจาก {address}',
-  'receiptEmail.check.titleNoAddress': '{provider} ขอให้ยืนยันการส่งต่อมาที่ 6pm',
+  'receiptEmail.check.titleNoAddress': '{provider} ขอให้ยืนยันการส่งต่อมาที่ SpendMate',
   'receiptEmail.check.code': 'รหัสยืนยัน',
   'receiptEmail.check.copy': 'คัดลอก',
   'receiptEmail.check.copyLabel': 'คัดลอกรหัสยืนยัน',

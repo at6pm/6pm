@@ -1,10 +1,10 @@
 /** Max codes: Settings' Max rows, the friend link's message, and the Max sheet's redemption. */
 export const enMaxCodes = {
-  'maxCodes.section': '6pm Max',
+  'maxCodes.section': 'SpendMate Max',
   'maxCodes.give': 'Give a friend Max',
   'maxCodes.give.sub': 'Send a link to a Max offer',
   'maxCodes.give.message':
-    '6pm tells me how much I can spend today and logs my spending by itself. Here’s a 6pm Max offer for you: {url}',
+    'SpendMate tells me how much I can spend today and logs my spending by itself. Here’s a SpendMate Max offer for you: {url}',
   'maxCodes.give.failed': 'Couldn’t open sharing. Try again.',
   'maxCodes.redeem': 'Redeem a code',
   'maxCodes.head.friend': 'A friend sent you Max.',

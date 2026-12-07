@@ -76,12 +76,14 @@ export function ClockProvider({
   const [clock, setClock] = useState(() => read(clockNow()));
 
   useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
     const tick = () => {
       const now = clockNow();
 
       setClock(read(now));
+
+      if (AppState.currentState !== 'active') return;
 
       timer = setTimeout(
         tick,
@@ -96,10 +98,8 @@ export function ClockProvider({
     const subscription = AppState.addEventListener(
       'change',
       (state) => {
-        if (state === 'active') {
-          clearTimeout(timer);
-          tick();
-        }
+        clearTimeout(timer);
+        if (state === 'active') tick();
       },
     );
 

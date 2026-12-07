@@ -27,17 +27,17 @@ export const jaFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'firstCatch.path.wallet': 'Wallet',
   'firstCatch.path.receipt': '明細',
   'firstCatch.path.share': '共有',
-  'firstCatch.path.app': '6pm',
+  'firstCatch.path.app': 'SpendMate',
   'firstCatch.stuck.alerts':
-    'まだ6pmに何も届いていません。通知が来ていれば、ショートカットが渡していないのかもしれません。',
+    'まだSpendMateに何も届いていません。通知が来ていれば、ショートカットが渡していないのかもしれません。',
   'firstCatch.stuck.alertsAccess':
-    'まだ6pmに何も届いていません。通知が来ていれば、6pmに通知へのアクセスがあるか確認してください。',
+    'まだSpendMateに何も届いていません。通知が来ていれば、SpendMateに通知へのアクセスがあるか確認してください。',
   'firstCatch.stuck.alertSkipped':
     'ショートカットは通知を渡しましたが、支払いではありませんでした。',
   'firstCatch.stuck.wallet':
-    'まだ6pmに何も届いていません。支払ったなら、オートメーションが「6pmで記録」を実行するか確認してください。',
+    'まだSpendMateに何も届いていません。支払ったなら、オートメーションが「SpendMateで記録」を実行するか確認してください。',
   'firstCatch.stuck.share':
-    'まだ何も届いていません。写真から明細のスクリーンショットを共有して6pmを選んでください。',
+    'まだ何も届いていません。写真から明細のスクリーンショットを共有してSpendMateを選んでください。',
   'firstCatch.fix.shortcut': 'ショートカットを直す',
   'firstCatch.fix.access': 'アクセスを確認',
   'firstCatch.fix.share': 'やり方を見る',
@@ -73,7 +73,7 @@ export const jaFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'catch.health.why.shortcut': 'iOSはアップデート後にオートメーションをオフにすることがあります。',
   'catch.health.why.access':
     'Androidはアップデート後に通知へのアクセスをオフにすることがあります。',
-  'catch.health.why.email': 'メールが6pmに明細を転送し続けているか確認してください。',
+  'catch.health.why.email': 'メールがSpendMateに明細を転送し続けているか確認してください。',
   'catch.health.check.shortcut': 'ショートカットを確認',
   'catch.health.check.access': 'アクセスを確認',
   'catch.health.check.email': '転送を確認',
@@ -93,18 +93,18 @@ export const jaFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'testAlert.send': '通知をテスト',
   'testAlert.sent': '送信しました。届くのを待っています…',
   'testAlert.works': 'うまくいきました。本物の銀行の通知も同じように届きます。',
-  'testAlert.nothing': '何も届きませんでした。6pmに通知へのアクセスがあるか確認してください。',
+  'testAlert.nothing': '何も届きませんでした。SpendMateに通知へのアクセスがあるか確認してください。',
   'testAlert.nothingShortcut':
-    '何も届きませんでした。ショートカットで、オートメーションがオンになっているか、6pmがアプリのリストにあるか確認してください。',
-  'testAlert.blocked': '6pmは通知を送る許可がないため、テストを送れません。',
+    '何も届きませんでした。ショートカットで、オートメーションがオンになっているか、SpendMateがアプリのリストにあるか確認してください。',
+  'testAlert.blocked': 'SpendMateは通知を送る許可がないため、テストを送れません。',
   'testAlert.failed': 'テストを送れませんでした。もう一度お試しください。',
   'testAlert.retry': 'もう一度送る',
-  'testAlert.notice.title': '6pm · テスト通知',
+  'testAlert.notice.title': 'SpendMate · テスト通知',
   'testAlert.notice.body': 'テスト：{amount}の支払い。実際の支払いではありません。',
   'testAlert.channel': 'テスト通知',
   'testAlert.slip.note': 'テストです。支払いではないので、何も記録していません。',
   'testAlert.firstTry':
     '何も届きませんでした。インストールやアップデートの直後は、iPhoneが最初の1回を取りこぼすことがあります。もう一度送ってください。',
   'testAlert.stillNothing':
-    'それでも届かない？ショートカットで、オートメーションがオンか、6pmがアプリのリストにあるか確認してください。',
+    'それでも届かない？ショートカットで、オートメーションがオンか、SpendMateがアプリのリストにあるか確認してください。',
 };

@@ -27,11 +27,11 @@ export const esFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'firstCatch.path.wallet': 'Wallet',
   'firstCatch.path.receipt': 'Ticket',
   'firstCatch.path.share': 'Compartir',
-  'firstCatch.path.app': '6pm',
+  'firstCatch.path.app': 'SpendMate',
   'firstCatch.stuck.alerts':
     'Aún no ha llegado nada a 6pm. Si llegó el aviso, puede que el atajo no lo esté pasando.',
   'firstCatch.stuck.alertsAccess':
-    'Aún no ha llegado nada a 6pm. Si llegó el aviso, mira si 6pm sigue teniendo acceso a las notificaciones.',
+    'Aún no ha llegado nada a 6pm. Si llegó el aviso, mira si SpendMate sigue teniendo acceso a las notificaciones.',
   'firstCatch.stuck.alertSkipped': 'El atajo pasó un aviso, pero no era un pago.',
   'firstCatch.stuck.wallet':
     'Aún no ha llegado nada a 6pm. Si pagaste, mira si la automatización ejecuta Apuntar en 6pm.',
@@ -97,19 +97,19 @@ export const esFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'testAlert.sent': 'Enviado. Esperando a que llegue…',
   'testAlert.works': 'Funciona. Los avisos reales del banco llegarán igual.',
   'testAlert.nothing':
-    'No ha llegado nada. Mira si 6pm sigue teniendo acceso a las notificaciones.',
+    'No ha llegado nada. Mira si SpendMate sigue teniendo acceso a las notificaciones.',
   'testAlert.nothingShortcut':
-    'No ha llegado nada. En Atajos, mira si la automatización está activada y si 6pm está entre sus apps.',
+    'No ha llegado nada. En Atajos, mira si la automatización está activada y si SpendMate está entre sus apps.',
   'testAlert.blocked':
-    '6pm no tiene permiso para enviar notificaciones, así que la prueba no puede salir.',
+    'SpendMate no tiene permiso para enviar notificaciones, así que la prueba no puede salir.',
   'testAlert.failed': 'No se pudo enviar la prueba. Inténtalo otra vez.',
   'testAlert.retry': 'Enviar de nuevo',
-  'testAlert.notice.title': '6pm · aviso de prueba',
+  'testAlert.notice.title': 'SpendMate · aviso de prueba',
   'testAlert.notice.body': 'Prueba: pago de {amount}. No es un pago real.',
   'testAlert.channel': 'Avisos de prueba',
   'testAlert.slip.note': 'Solo una prueba, no un pago. No se ha apuntado nada.',
   'testAlert.firstTry':
     'No ha llegado nada. Tras instalar o actualizar, el iPhone a veces pierde el primer intento: envíalo de nuevo.',
   'testAlert.stillNothing':
-    '¿Sigue sin llegar? En Atajos, mira que Automatización esté activada y que 6pm esté entre sus apps.',
+    '¿Sigue sin llegar? En Atajos, mira que Automatización esté activada y que SpendMate esté entre sus apps.',
 };

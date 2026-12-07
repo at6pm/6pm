@@ -11,6 +11,44 @@ enum KeptPhoto {
   /// Tried in turn until the JPEG fits; the last is kept whatever its size.
   private static let qualities: [CGFloat] = [0.72, 0.6, 0.5, 0.4, 0.3]
 
+  /// A small display-only copy. The kept photo is never changed.
+  static func thumbnail(
+    from source: URL, to target: URL, pixels: Int
+  ) throws {
+    let manager = FileManager.default
+
+    if manager.fileExists(atPath: target.path) {
+      return
+    }
+
+    let options: [CFString: Any] = [
+      kCGImageSourceCreateThumbnailFromImageAlways: true,
+      kCGImageSourceCreateThumbnailWithTransform: true,
+      kCGImageSourceShouldCacheImmediately: true,
+      kCGImageSourceThumbnailMaxPixelSize: max(64, min(512, pixels))
+    ]
+
+    guard
+      let imageSource = CGImageSourceCreateWithURL(
+        source as CFURL, nil
+      ),
+      let image = CGImageSourceCreateThumbnailAtIndex(
+        imageSource, 0, options as CFDictionary
+      ),
+      let jpeg = UIImage(cgImage: image)
+        .jpegData(compressionQuality: 0.8)
+    else {
+      throw ScanCameraException("thumbnail")
+    }
+
+    try manager.createDirectory(
+      at: target.deletingLastPathComponent(),
+      withIntermediateDirectories: true
+    )
+
+    try jpeg.write(to: target, options: .atomic)
+  }
+
   /// Makes the folder a kept photo goes in, left out of device backups.
   static func prepare(folder: URL) throws {
     let manager = FileManager.default

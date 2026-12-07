@@ -51,7 +51,7 @@ export const koMoneyReaches: { readonly [Key in keyof typeof enMoneyReaches]: En
   'onboarding.line.payDay6': '매주 일요일. 알겠어요.',
   'onboarding.line.payTwice': '한 달에 두 번. 알겠어요.',
   'onboarding.landed.title': '들어올 때 들어와요',
-  'onboarding.landed.sub': '입력할 건 없어요. 6pm은 돈이 들어올 때 세요.',
+  'onboarding.landed.sub': '입력할 건 없어요. SpendMate은 돈이 들어올 때 세요.',
   'onboarding.landed.slipIn': '들어온 돈',
   'onboarding.landed.slipNotYet': '아직',
   'onboarding.landed.billsFirst': '고지서 먼저',

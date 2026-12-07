@@ -4,14 +4,14 @@ import type { enReceiptEmail } from '../en-receipt-email';
 // "Correo de recibos" is the feature; a mail service's own confirm step is named plainly.
 export const esReceiptEmail: { readonly [Key in keyof typeof enReceiptEmail]: Entry } = {
   'receiptEmail.copy': 'Copiar dirección',
-  'receiptEmail.share': 'Compartir tu dirección de 6pm',
+  'receiptEmail.share': 'Compartir tu dirección de SpendMate',
   'receiptEmail.offline': 'Tu dirección aparece cuando tengas conexión',
   'receiptEmail.from': 'De {address}',
   'receiptEmail.deviceMode': 'Desactivado mientras la IA siga en este iPhone',
   'receiptEmail.deviceMode.body':
-    'El correo de recibos necesita que nuestro servidor lea tu correo, así que está desactivado mientras 6pm mantenga la IA en este iPhone. Comparte el ticket o escanéalo.',
+    'El correo de recibos necesita que nuestro servidor lea tu correo, así que está desactivado mientras SpendMate mantenga la IA en este iPhone. Comparte el ticket o escanéalo.',
   'receiptEmail.check.title': '{provider} pide confirmar el reenvío desde {address}',
-  'receiptEmail.check.titleNoAddress': '{provider} pide confirmar el reenvío a 6pm',
+  'receiptEmail.check.titleNoAddress': '{provider} pide confirmar el reenvío a SpendMate',
   'receiptEmail.check.code': 'Código de confirmación',
   'receiptEmail.check.copy': 'Copiar',
   'receiptEmail.check.copyLabel': 'Copiar el código de confirmación',

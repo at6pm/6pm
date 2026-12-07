@@ -27,7 +27,7 @@ export const koCategories: { readonly [Key in keyof typeof enCategories]: Entry 
   'categories.edit.daily': '하루 금액에 포함',
   'categories.edit.dailySub': '업무 경비처럼 돌려받는 돈이면 꺼 두세요.',
   'categories.edit.delete': '삭제 · 지출은 {name} 카테고리로 옮겨요',
-  'categories.edit.locked': '6pm Max에 포함',
+  'categories.edit.locked': 'SpendMate Max에 포함',
   'categories.pack.free': '무료 · {count}',
   'categories.pack.max': 'MAX',
   'categories.pack.essentials': '기본',

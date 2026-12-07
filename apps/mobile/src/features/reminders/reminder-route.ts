@@ -12,7 +12,7 @@ export function deliveredAtOf(date: number): Date {
 
 /** Where a tapped notification leads, when it leads anywhere. */
 export type NotificationRoute =
-  | '/budget-plan'
+  | '/fixed-bills'
   | '/close'
   | `/missed-day?day=${string}`
   | '/pots'
@@ -41,7 +41,7 @@ export function routeForTappedNotification(
   data: Readonly<Record<string, unknown>> = {},
 ): NotificationRoute | null {
   if (snapshot.plan === null) return null;
-  if (identifier.startsWith('bill-remind:')) return '/budget-plan';
+  if (identifier.startsWith('bill-remind:')) return '/fixed-bills';
   if (identifier.startsWith('payday:')) return '/pots';
   if (identifier.startsWith('owed-remind:')) {
     return typeof data.person === 'string' && data.person !== ''

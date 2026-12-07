@@ -13,7 +13,7 @@ export const viTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.intro.sub':
     'Góp chung một hũ với người bạn cùng để dành. Cả hai cùng bỏ vào, và ai cũng thấy ai đã góp bao nhiêu. Những ngày của riêng bạn vẫn nằm trên điện thoại của bạn.',
   'together.intro.note':
-    'Đăng nhập bằng Apple chỉ dùng cho Cùng chia ngân sách. 6pm chỉ hỏi tên, không bao giờ hỏi email.',
+    'Đăng nhập bằng Apple chỉ dùng cho Cùng chia ngân sách. SpendMate chỉ hỏi tên, không bao giờ hỏi email.',
   'together.signIn.failed': 'Chưa đăng nhập được bằng Apple. Thử lại nhé.',
   'together.signIn.unavailable': 'iPhone này chưa dùng được Đăng nhập bằng Apple.',
 
@@ -24,7 +24,7 @@ export const viTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.paired.sub': { other: '{count} hũ chung' },
   'together.invite': 'Mời ai đó',
   'together.invite.again': 'Gửi link mời mới',
-  'together.invite.message': 'Cùng để dành với mình trên 6pm nhé: {url}',
+  'together.invite.message': 'Cùng để dành với mình trên SpendMate nhé: {url}',
   'together.invite.note': 'Mỗi link mời dùng được một lần, trong 7 ngày.',
   'together.offline': 'Đang ngoại tuyến. Đây là lần bạn xem gần nhất.',
 
@@ -61,7 +61,7 @@ export const viTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.deleteAccount': 'Xoá tài khoản Cùng chia ngân sách',
   'together.deleteConfirm': 'Chạm lần nữa để xoá tài khoản',
   'together.delete.note':
-    'Xoá đăng nhập của bạn và mọi thứ hai bạn chia sẻ, đồng thời báo Apple rằng 6pm không còn dùng Apple ID của bạn. Những ngày của riêng bạn vẫn nằm trên điện thoại này.',
+    'Xoá đăng nhập của bạn và mọi thứ hai bạn chia sẻ, đồng thời báo Apple rằng SpendMate không còn dùng Apple ID của bạn. Những ngày của riêng bạn vẫn nằm trên điện thoại này.',
   'together.kept.title': 'Giữ trên iPhone này',
   'together.kept.sub': 'Bạn đã góp vào các hũ chung: {amount}. Vẫn giữ ở đây khi hũ không còn.',
 

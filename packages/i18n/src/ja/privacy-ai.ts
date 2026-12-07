@@ -2,10 +2,10 @@ import type { Entry } from '../catalogue-types';
 import type { enPrivacyAi } from '../en-privacy-ai';
 
 export const jaPrivacyAi: { readonly [Key in keyof typeof enPrivacyAi]: Entry } = {
-  'privacy.ai.title': '6pmはどこで考える？',
+  'privacy.ai.title': 'SpendMateはどこで考える？',
   'privacy.ai.sub':
     '質問への答えや相棒のひとことを、どこで作るか。「設定」でいつでも変更できます。',
-  'privacy.ai.server.title': '6pmのサーバーで、Claudeと',
+  'privacy.ai.server.title': 'SpendMateのサーバーで、Claudeと',
   'privacy.ai.server.text':
     'いちばん的確な答えと、ベトナム語もきちんと聞き取る音声入力。スマホから出るのは質問かいくつかの事実だけで、支出の一覧は出ません。',
   'privacy.ai.server.tag': 'おすすめ',
@@ -26,7 +26,7 @@ export const jaPrivacyAi: { readonly [Key in keyof typeof enPrivacyAi]: Entry } 
   'privacy.model.delete': '削除',
   'privacy.model.later': 'ダウンロード中もそのまま使えます。',
   'settings.ai': 'AI',
-  'settings.ai.server': '6pmのサーバー',
+  'settings.ai.server': 'SpendMateのサーバー',
   'settings.ai.device': 'このiPhone',
   'privacy.leaves.title': 'スマホから出るもの',
   'privacy.leaves.server.ask': '質問と、それを読むためのカテゴリ名と瓶の名前',

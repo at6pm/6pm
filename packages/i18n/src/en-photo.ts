@@ -19,4 +19,13 @@ export const enPhoto = {
   'photo.clipOne': 'CLIP ONE',
   'photo.cameraOff': 'The camera is off for 6pm. Turn it on in Settings.',
   'photo.failed': 'That photo could not be kept.',
+  'photo.menu.title': "Photos",
+  'photo.menu.hint': "Choose how to add a transaction",
+  'photo.menu.camera': "Take an expense photo",
+  'photo.menu.cameraHint': "Capture an expense with a photo",
+  'photo.menu.qr': "Scan VietQR",
+  'photo.menu.qrHint': "Scan a bank QR code",
+  'photo.menu.library': "Choose from Photos",
+  'photo.menu.libraryHint': "Add an existing photo",
+  'photo.menu.cancel': "Cancel",
 } as const;

@@ -10,7 +10,7 @@ export const dePots: { readonly [Key in keyof typeof enPots]: Entry } = {
   'pots.all.title': 'Spargläser',
   'pots.all.line': '{amount} in die Gläser\npro Zahltag',
   'pots.all.new': 'Neues Sparglas',
-  'pots.all.bank': 'Das Geld bleibt auf deiner Bank. 6pm zählt nur mit.',
+  'pots.all.bank': 'Das Geld bleibt auf deiner Bank. SpendMate zählt nur mit.',
   'pots.list.each': '{amount} pro Zahltag',
   'pots.list.eachDate': '{amount} pro Zahltag · {date}',
   'pots.list.eachAlone': 'Pro Zahltag',

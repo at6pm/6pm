@@ -90,7 +90,7 @@ export const viIncome: { readonly [Key in keyof typeof enIncome]: Entry } = {
   'income.today.billsStillNeed': 'Hoá đơn còn cần {amount}',
   'income.today.byDate': '{name} trước {date}',
   'income.today.cameIn': 'Có tiền về?',
-  'income.today.cameInSub': 'Báo cho 6pm, hoặc chờ thông báo ngân hàng',
+  'income.today.cameInSub': 'Báo cho SpendMate, hoặc chờ thông báo ngân hàng',
   'income.today.gotPaid': 'Tôi vừa nhận tiền',
   'income.today.covered': { other: 'Đủ cho {count} ngày' },
   'income.today.coveredTo': ' · đến {date}',

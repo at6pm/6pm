@@ -5,7 +5,7 @@ import type { enAndroid } from '../en-android';
 // key that never leaves the phone, and no Apple product named anywhere.
 export const esAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'ask.howTo.ways':
-    'Tres formas de entrar: Añadir rápido (escrito o dicho), escanear un QR o un ticket, y reenviar correos de recibos. Lo que 6pm pilla espera en tu Bandeja hasta el cierre.',
+    'Tres formas de entrar: Añadir rápido (escrito o dicho), escanear un QR o un ticket, y reenviar correos de recibos. Lo que SpendMate pilla espera en tu Bandeja hasta el cierre.',
   'capture.share.headline':
     'Guarda el comprobante como imagen y elígelo en Escanear. Yo leo el importe.',
   'capture.wallet.headline':
@@ -15,10 +15,10 @@ export const esAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
 
   'backup.row.on': 'Cifrada · {when}',
   'backup.status.sub': {
-    one: '{count} elemento · cifrado. 6pm funciona igual sin ella.',
-    other: '{count} elementos · cifrados. 6pm funciona igual sin ella.',
+    one: '{count} elemento · cifrado. SpendMate funciona igual sin ella.',
+    other: '{count} elementos · cifrados. SpendMate funciona igual sin ella.',
   },
-  'backup.status.neverSub': 'Cifrada. 6pm funciona igual sin ella.',
+  'backup.status.neverSub': 'Cifrada. SpendMate funciona igual sin ella.',
   'backup.off.sub':
     'Se sella en este teléfono antes de salir. La clave se queda en este teléfono, así que no podemos leer nada.',
   'backup.tooLarge':
@@ -66,20 +66,20 @@ export const esAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
 
   'privacy.ai.device.title': 'Solo en este teléfono',
   'privacy.ai.device.unavailable':
-    'En Android, 6pm no tiene un modelo que funcione en el teléfono.',
+    'En Android, SpendMate no tiene un modelo que funcione en el teléfono.',
   'settings.ai.device': 'En este teléfono',
   'privacy.leaves.device.none': 'Nada de IA. Todo se calcula en este teléfono.',
   'receiptEmail.deviceMode': 'Desactivado mientras la IA siga en este teléfono',
   'receiptEmail.deviceMode.body':
-    'El correo de recibos necesita que nuestro servidor lea tu correo, así que está desactivado mientras 6pm mantenga la IA en este teléfono. Escanea el ticket en su lugar.',
+    'El correo de recibos necesita que nuestro servidor lea tu correo, así que está desactivado mientras SpendMate mantenga la IA en este teléfono. Escanea el ticket en su lugar.',
   'settings.privacyBody':
-    'Tu dinero se queda en este teléfono, cifrado. Para leer tus preguntas de Pregunta a 6pm y escribir las frases de tu compañero, 6pm envía a Anthropic, un servicio de IA, la pregunta o unos pocos datos de tu día: importes, lugares y nombres de categorías, nunca tu lista de gastos. Una foto de ticket que tu teléfono no pueda leer también va allí. Anthropic no entrena con ellos y los borra en 30 días. Cuando dices un gasto en voz alta, tu voz va a Deepgram para pasarla a texto. En IA, más arriba, puedes dejar todo esto en este teléfono. La copia de seguridad solo sale si la activas, con cifrado de extremo a extremo. Los informes de fallos van a Sentry sin importes, nombres ni notas, y RevenueCat gestiona las compras.',
+    'Tu dinero se queda en este teléfono, cifrado. Para leer tus preguntas de Pregunta a SpendMate y escribir las frases de tu compañero, SpendMate envía a Anthropic, un servicio de IA, la pregunta o unos pocos datos de tu día: importes, lugares y nombres de categorías, nunca tu lista de gastos. Una foto de ticket que tu teléfono no pueda leer también va allí. Anthropic no entrena con ellos y los borra en 30 días. Cuando dices un gasto en voz alta, tu voz va a Deepgram para pasarla a texto. En IA, más arriba, puedes dejar todo esto en este teléfono. La copia de seguridad solo sale si la activas, con cifrado de extremo a extremo. Los informes de fallos van a Sentry sin importes, nombres ni notas, y RevenueCat gestiona las compras.',
 
   'scan.handoff.store': '{wallet} no está en este teléfono',
   'scan.handoff.savedQr':
     'QR guardado en tu galería: escanéalo desde tus fotos en la app del banco. Te preguntaré cuando vuelvas.',
   'sharing.saved': 'Guardado en tu galería.',
-  'sharing.photosOff': '6pm no tiene acceso a tus fotos.',
+  'sharing.photosOff': 'SpendMate no tiene acceso a tus fotos.',
 
   'startup.failedSub':
     'No se ha perdido nada. Inténtalo de nuevo y, si sigue pasando, reinicia el teléfono.',
@@ -89,15 +89,15 @@ export const esAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'onboarding.privacy.backupSub': 'Cerradas con una clave que nunca sale de este teléfono',
 
   'capture.alerts.time': 'Diez segundos, una vez',
-  'capture.alerts.step1': 'Activa 6pm en Acceso a notificaciones',
-  'capture.alerts.step1Chip': 'Acceso a notificaciones → 6pm',
+  'capture.alerts.step1': 'Activa SpendMate en Acceso a notificaciones',
+  'capture.alerts.step1Chip': 'Acceso a notificaciones → SpendMate',
   'capture.alerts.step2': 'Deja activadas las notificaciones de tus apps de banco y billetera',
   'capture.alerts.step3': 'Cada pago espera en tu Bandeja hasta el cierre',
   'capture.alerts.step3Chip': 'Bandeja',
   'capture.alerts.tip':
     'Los códigos, los pagos fallidos y las promos se saltan. Un pago que ya pilló un correo no se añade dos veces.',
   'capture.alerts.privacy':
-    'Se leen primero en este teléfono. 6pm solo lee las notificaciones de tus bancos y billeteras. Después nuestro servidor lee cada una otra vez: recibe sus palabras y sus importes, y el saldo si aparece. Los números largos, como cuentas, tarjetas y teléfonos, se ocultan antes.',
+    'Se leen primero en este teléfono. SpendMate solo lee las notificaciones de tus bancos y billeteras. Después nuestro servidor lee cada una otra vez: recibe sus palabras y sus importes, y el saldo si aparece. Los números largos, como cuentas, tarjetas y teléfonos, se ocultan antes.',
   // Android has no model to keep on the phone, so the step's card does not offer that.
   'onboarding.catch.alerts.body':
     'Los avisos de tu banco y tu billetera anotan lo que se movió. Se leen en este teléfono y luego otra vez en nuestro servidor.',
@@ -121,11 +121,11 @@ export const esAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft':
-    'Nada de {way} en {count} días. ¿6pm sigue teniendo acceso a las notificaciones?',
+    'Nada de {way} en {count} días. ¿SpendMate sigue teniendo acceso a las notificaciones?',
   'notify.quiet.cheeky':
-    'Nada de {way} en {count} días. ¿Mucha calma, o 6pm perdió el acceso a las notificaciones?',
+    'Nada de {way} en {count} días. ¿Mucha calma, o SpendMate perdió el acceso a las notificaciones?',
   'notify.quiet.roast':
-    'Nada de {way} en {count} días. O eres pura disciplina o 6pm perdió el acceso a las notificaciones.',
+    'Nada de {way} en {count} días. O eres pura disciplina o SpendMate perdió el acceso a las notificaciones.',
   'notify.quiet.plain':
-    'Nada de {way} en {count} días. Comprueba que 6pm siga teniendo acceso a las notificaciones.',
+    'Nada de {way} en {count} días. Comprueba que SpendMate siga teniendo acceso a las notificaciones.',
 };

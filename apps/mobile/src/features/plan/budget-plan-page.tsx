@@ -16,7 +16,7 @@ import { WorkCard } from '../work/work-card';
 import { useI18n } from '../../i18n/i18n';
 import { useMoneyFormat } from '../../money/use-money-format';
 import { haptics } from '../../ui/haptics';
-import { useDesignInsets } from '../../ui/layout/design-insets';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../ui/theme/theme';
 import { IncomePlanContent } from './income-plan-content';
 import { incomePlanOf } from './income-plan-view';
@@ -24,7 +24,7 @@ import { markPaydayShown, paydayShown } from './payday-shown';
 import { usePlanFormat, type PlanFormat } from './plan-format';
 import { ShareChip } from '../sharing/share-chip';
 import { PanelSwitch } from './panel-switch';
-import { PlanHeader } from './plan-header';
+import { BudgetCycleHeader } from './plan-header';
 import { planRoutes } from './plan-routes';
 import { beforeEditable, billViews, planJarsOf, planSplitOf, type BillView } from './plan-view';
 import { PotsPanel } from './pots-panel';
@@ -45,7 +45,7 @@ export interface PlanPageProps {
 
 /** Plan: the pay split into Bills, Pots and Free, the one number it leaves, and each part's detail. */
 export function BudgetPlanPage({ scrollRef, active = true }: PlanPageProps) {
-  const { top } = useDesignInsets();
+  const { bottom } = useSafeAreaInsets();
   const snap = useMoney();
   // The page's own scroll offset, not the shared one the other tabs write.
   const y = useScrollOffset(scrollRef);
@@ -57,11 +57,11 @@ export function BudgetPlanPage({ scrollRef, active = true }: PlanPageProps) {
       scrollsToTop={active}
       contentInsetAdjustmentBehavior="never"
       showsVerticalScrollIndicator={false}
-      style={{ backgroundColor: 'transparent' }}
+      style={{ flex: 1, backgroundColor: 'transparent' }}
       contentContainerStyle={{
-        paddingTop: top(62),
+        paddingTop: 12,
         paddingHorizontal: 16,
-        paddingBottom: 124,
+        paddingBottom: bottom + 24,
         gap: 14,
       }}
     >
@@ -143,11 +143,10 @@ function PlanContent({
   if (!split) return null;
   const words = splitWords(split, bills, snap, format, t, (amount) => money.short(amount));
   const panel = selected === 'bills' || selected === 'pots' ? selected : 'free';
-  const paidCount = bills.filter((b) => b.paid).length;
 
   return (
     <>
-      <PlanHeader kicker={kickerOf(split, snap, format, t)} y={y} />
+      <BudgetCycleHeader kicker={kickerOf(split, snap, format, t)} />
 
       <SplitHero
         split={split}
@@ -178,13 +177,7 @@ function PlanContent({
           kind === 'bills' ? (
             <SplitPanel
               title={t('potsPlan.bills.title')}
-              note={
-                bills.length === 0
-                  ? t('potsPlan.bills.none')
-                  : paidCount === bills.length
-                    ? t('potsPlan.bills.allPaid')
-                    : t('potsPlan.bills.paidOf', { paid: paidCount, total: bills.length })
-              }
+              {...(bills.length === 0 ? { note: t('potsPlan.bills.none') } : {})}
             >
               <BillsPanel bills={bills} colours={colours} format={format} />
             </SplitPanel>

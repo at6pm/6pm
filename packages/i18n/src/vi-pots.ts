@@ -10,7 +10,7 @@ export const viPots: { readonly [Key in keyof typeof enPots]: Entry } = {
   'pots.all.title': 'Hũ',
   'pots.all.line': '{amount} vào hũ\nmỗi kỳ lương',
   'pots.all.new': 'Hũ mới',
-  'pots.all.bank': 'Tiền vẫn nằm trong ngân hàng của bạn. 6pm chỉ đếm giúp.',
+  'pots.all.bank': 'Tiền vẫn nằm trong ngân hàng của bạn. SpendMate chỉ đếm giúp.',
   'pots.list.each': '{amount} mỗi kỳ lương',
   'pots.list.eachDate': '{amount} mỗi kỳ lương · {date}',
   'pots.list.eachAlone': 'Mỗi kỳ lương',

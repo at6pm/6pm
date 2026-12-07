@@ -4,7 +4,7 @@ import type { enBanks } from '../en-banks';
 // A wallet here is an e-wallet ("dompet digital"), not Apple's Wallet app.
 export const idBanks: { readonly [Key in keyof typeof enBanks]: Entry } = {
   'banks.title': 'Bank dan dompet digital',
-  'banks.sub': 'Supaya 6pm mengenali struk dan kode QR-nya. Pilih semua yang kamu pakai.',
+  'banks.sub': 'Supaya SpendMate mengenali struk dan kode QR-nya. Pilih semua yang kamu pakai.',
   'banks.search': 'Cari bank dan dompet digital',
   'banks.clear': 'Hapus pencarian',
   'banks.suggested': 'Disarankan untukmu',

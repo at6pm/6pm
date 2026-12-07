@@ -18,4 +18,13 @@ export const esPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
   'photo.clipOne': 'SUJETA UNA',
   'photo.cameraOff': 'La cámara está desactivada para 6pm. Actívala en Ajustes.',
   'photo.failed': 'No se pudo guardar esa foto.',
+  'photo.menu.title': "Fotos",
+  'photo.menu.hint': "Elige cómo añadir una transacción",
+  'photo.menu.camera': "Fotografiar un gasto",
+  'photo.menu.cameraHint': "Registra un gasto con una foto",
+  'photo.menu.qr': "Escanear VietQR",
+  'photo.menu.qrHint': "Escanea un código QR bancario",
+  'photo.menu.library': "Elegir de la galería",
+  'photo.menu.libraryHint': "Añade una foto del teléfono",
+  'photo.menu.cancel': "Cancelar",
 };

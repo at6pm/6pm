@@ -50,7 +50,7 @@ export const zhHansMoneyReaches: { readonly [Key in keyof typeof enMoneyReaches]
   'onboarding.line.payDay6': '每周日。记下了。',
   'onboarding.line.payTwice': '每月两次。记下了。',
   'onboarding.landed.title': '有钱就来',
-  'onboarding.landed.sub': '什么都不用填。钱到账时 6pm 才算。',
+  'onboarding.landed.sub': '什么都不用填。钱到账时 SpendMate 才算。',
   'onboarding.landed.slipIn': '收入',
   'onboarding.landed.slipNotYet': '还没有',
   'onboarding.landed.billsFirst': '先付账单',

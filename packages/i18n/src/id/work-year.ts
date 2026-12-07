@@ -35,7 +35,7 @@ export const idWorkYear: { readonly [Key in keyof typeof enWorkYear]: Entry } = 
   'yearFiles.more': { other: '… {count} BARIS LAGI' },
   'yearFiles.sub':
     'Satu baris untuk tiap uang kerja yang masuk, dengan potongannya dan kapan bukti potongnya datang. Biaya ada di lembar kedua.',
-  'yearFiles.nothing': '6pm tidak melaporkan apa pun dan tidak menerbitkan faktur.',
+  'yearFiles.nothing': 'SpendMate tidak melaporkan apa pun dan tidak menerbitkan faktur.',
   'yearFiles.share': 'Bagikan daftar',
   'yearFiles.incomeFile': 'kerja-{year}.csv',
   'yearFiles.costsFile': 'biaya-kerja-{year}.csv',

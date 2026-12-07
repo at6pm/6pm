@@ -9,7 +9,7 @@ export const viVoice: { readonly [Key in keyof typeof enVoice]: Entry } = {
   'voice.unavailable': 'Giọng nói cần tính năng đọc chính tả {language} trên iPhone này',
   'voice.language.vi': 'tiếng Việt',
   'voice.language.en': 'tiếng Anh',
-  'voice.denied': '6pm chưa được dùng micrô hoặc nhận dạng giọng nói.',
+  'voice.denied': 'SpendMate chưa được dùng micrô hoặc nhận dạng giọng nói.',
   'voice.openSettings': 'Mở Cài đặt',
   'voice.tapHint': 'Nói khoản tiền mặt',
   'voice.promptTap': 'Nói như đang nhắn cho bạn',

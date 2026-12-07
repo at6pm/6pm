@@ -12,11 +12,11 @@ export const enBackup = {
 
   'backup.status.on': 'Backed up {when}.',
   'backup.status.sub': {
-    one: 'iCloud · {count} item · encrypted. 6pm still works without it.',
-    other: 'iCloud · {count} items · encrypted. 6pm still works without it.',
+    one: 'iCloud · {count} item · encrypted. SpendMate still works without it.',
+    other: 'iCloud · {count} items · encrypted. SpendMate still works without it.',
   },
   'backup.status.never': 'Ready when you are.',
-  'backup.status.neverSub': 'iCloud · encrypted. 6pm still works without it.',
+  'backup.status.neverSub': 'iCloud · encrypted. SpendMate still works without it.',
   'backup.off.title': 'Keep every day, forever.',
   'backup.off.sub':
     'Sealed on this iPhone before it leaves. The key stays in your iCloud Keychain, so we can’t read a thing.',
@@ -33,7 +33,7 @@ export const enBackup = {
   'backup.deleteConfirm': 'Tap again to delete your backup',
   'backup.deleting': 'Deleting…',
   'backup.deletePending':
-    'Your backup will be deleted as soon as 6pm is online. Nothing more is sent meanwhile.',
+    'Your backup will be deleted as soon as SpendMate is online. Nothing more is sent meanwhile.',
 
   'backup.found.title': 'There’s already a backup in your iCloud.',
   'backup.found.sub':

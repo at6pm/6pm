@@ -21,9 +21,9 @@ export const frTravel: { readonly [Key in keyof typeof enTravel]: Entry } = {
   'travel.quick.underneathStale': '≈ {amount} · taux du {date}',
   'travel.quick.currency': 'Changer de devise',
   'travel.scan.body':
-    'Paie-le dans ton app bancaire : la plupart des banques vietnamiennes l’acceptent. 6pm le garde en {symbol} avec ₫ en dessous.',
+    'Paie-le dans ton app bancaire : la plupart des banques vietnamiennes l’acceptent. SpendMate le garde en {symbol} avec ₫ en dessous.',
   'travel.scan.bodyAway':
-    'Paie comme on paie là-bas. 6pm le garde en {symbol} avec {home} en dessous.',
+    'Paie comme on paie là-bas. SpendMate le garde en {symbol} avec {home} en dessous.',
   'travel.scan.keep': 'Payé · garder {amount}',
   'travel.scan.logIn': 'Le noter en {symbol}',
 };

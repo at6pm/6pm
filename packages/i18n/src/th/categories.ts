@@ -27,7 +27,7 @@ export const thCategories: { readonly [Key in keyof typeof enCategories]: Entry 
   'categories.edit.daily': 'นับรวมในยอดรายวัน',
   'categories.edit.dailySub': 'ปิดไว้สำหรับค่าใช้จ่ายที่เบิกคืนได้ เช่น ค่างาน',
   'categories.edit.delete': 'ลบ · รายการในหมวดนี้จะย้ายไปที่ {name}',
-  'categories.edit.locked': 'มากับ 6pm Max',
+  'categories.edit.locked': 'มากับ SpendMate Max',
   'categories.pack.free': 'ฟรี · {count}',
   'categories.pack.max': 'MAX',
   'categories.pack.essentials': 'พื้นฐาน',

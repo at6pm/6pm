@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, {
+  cancelAnimation,
   Easing,
   useAnimatedStyle,
   useReducedMotion,
@@ -11,6 +12,7 @@ import Animated, {
 
 import { seasonInk } from '@6pm/theme';
 
+import { useScreenActive } from '../../ui/sky/screen-activity';
 import { useTheme } from '../../ui/theme/theme';
 import { useNewYear } from '../pots/use-new-year';
 
@@ -39,8 +41,12 @@ function Blossom({
 }) {
   const p = useSharedValue(still ? 1 : 0);
   useEffect(() => {
-    if (still) return;
+    if (still) {
+      cancelAnimation(p);
+      return;
+    }
     p.set(withRepeat(withTiming(1, { duration: ms, easing: Easing.inOut(Easing.ease) }), -1, true));
+    return () => cancelAnimation(p);
   }, [p, ms, still]);
   const twinkle = useAnimatedStyle(() => ({
     opacity: 0.5 + 0.5 * p.get(),
@@ -71,6 +77,7 @@ export function HoaMai() {
   const { look, serious } = useTheme();
   const { day } = useNewYear();
   const reduceMotion = useReducedMotion();
+  const active = useScreenActive();
   if (serious || day === null || !SEASON_LOOKS.has(look)) return null;
   return (
     <View
@@ -80,7 +87,7 @@ export function HoaMai() {
       style={{ position: 'absolute', right: 18, top: -16, flexDirection: 'row', gap: 2 }}
     >
       {BLOSSOMS.map((b, i) => (
-        <Blossom key={i} size={b.size} top={b.top} ms={b.ms} still={reduceMotion} />
+        <Blossom key={i} size={b.size} top={b.top} ms={b.ms} still={reduceMotion || !active} />
       ))}
     </View>
   );

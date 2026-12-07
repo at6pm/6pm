@@ -15,11 +15,11 @@ export const esBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
 
   'backup.status.on': 'Copia hecha {when}.',
   'backup.status.sub': {
-    one: 'iCloud · {count} elemento · cifrado. 6pm funciona igual sin ella.',
-    other: 'iCloud · {count} elementos · cifrados. 6pm funciona igual sin ella.',
+    one: 'iCloud · {count} elemento · cifrado. SpendMate funciona igual sin ella.',
+    other: 'iCloud · {count} elementos · cifrados. SpendMate funciona igual sin ella.',
   },
   'backup.status.never': 'Lista cuando tú quieras.',
-  'backup.status.neverSub': 'iCloud · cifrada. 6pm funciona igual sin ella.',
+  'backup.status.neverSub': 'iCloud · cifrada. SpendMate funciona igual sin ella.',
   'backup.off.title': 'Guarda cada día, para siempre.',
   'backup.off.sub':
     'Se sella en este iPhone antes de salir. La clave se queda en tu Llavero de iCloud, así que no podemos leer nada.',
@@ -38,7 +38,7 @@ export const esBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
   'backup.deleteConfirm': 'Toca otra vez para eliminar tu copia',
   'backup.deleting': 'Eliminando…',
   'backup.deletePending':
-    'Tu copia se eliminará en cuanto 6pm tenga conexión. Mientras tanto no se envía nada más.',
+    'Tu copia se eliminará en cuanto SpendMate tenga conexión. Mientras tanto no se envía nada más.',
 
   'backup.found.title': 'Ya hay una copia de seguridad en tu iCloud.',
   'backup.found.sub':
@@ -62,7 +62,7 @@ export const esBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
   'backup.restore.looking': 'Buscando tu copia…',
   'backup.restore.none': 'No hay ninguna copia para este Llavero de iCloud.',
   'backup.restore.unsupported':
-    'Esta copia se hizo con un 6pm más nuevo. Actualiza la app para restaurarla.',
+    'Esta copia se hizo con un SpendMate más nuevo. Actualiza la app para restaurarla.',
   'backup.restore.wrongKey': 'La clave de este iPhone no puede abrir esta copia.',
   'backup.restore.damaged': 'Esta copia está dañada y no se puede restaurar.',
 

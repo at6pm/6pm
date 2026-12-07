@@ -27,11 +27,11 @@ export const idFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'firstCatch.path.wallet': 'Wallet',
   'firstCatch.path.receipt': 'Struk',
   'firstCatch.path.share': 'Bagikan',
-  'firstCatch.path.app': '6pm',
+  'firstCatch.path.app': 'SpendMate',
   'firstCatch.stuck.alerts':
     'Belum ada yang sampai ke 6pm. Kalau notifikasinya sudah datang, mungkin pintasannya belum meneruskannya.',
   'firstCatch.stuck.alertsAccess':
-    'Belum ada yang sampai ke 6pm. Kalau notifikasinya sudah datang, cek apakah 6pm masih punya akses notifikasi.',
+    'Belum ada yang sampai ke 6pm. Kalau notifikasinya sudah datang, cek apakah SpendMate masih punya akses notifikasi.',
   'firstCatch.stuck.alertSkipped':
     'Pintasan meneruskan satu notifikasi, tapi itu bukan pembayaran.',
   'firstCatch.stuck.wallet':
@@ -93,19 +93,19 @@ export const idFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'testAlert.send': 'Kirim notifikasi uji coba',
   'testAlert.sent': 'Terkirim. Menunggu notifikasinya masuk…',
   'testAlert.works': 'Berhasil. Notifikasi bank yang asli akan masuk dengan cara yang sama.',
-  'testAlert.nothing': 'Belum ada yang masuk. Cek apakah 6pm masih punya akses notifikasi.',
+  'testAlert.nothing': 'Belum ada yang masuk. Cek apakah SpendMate masih punya akses notifikasi.',
   'testAlert.nothingShortcut':
-    'Belum ada yang masuk. Di Pintasan, cek apakah otomatisasinya menyala dan 6pm ada di daftar app-nya.',
+    'Belum ada yang masuk. Di Pintasan, cek apakah otomatisasinya menyala dan SpendMate ada di daftar app-nya.',
   'testAlert.blocked':
-    '6pm belum diizinkan mengirim notifikasi, jadi uji cobanya tidak bisa dikirim.',
+    'SpendMate belum diizinkan mengirim notifikasi, jadi uji cobanya tidak bisa dikirim.',
   'testAlert.failed': 'Tes belum bisa dikirim. Coba sekali lagi.',
   'testAlert.retry': 'Kirim lagi',
-  'testAlert.notice.title': '6pm · notifikasi uji coba',
+  'testAlert.notice.title': 'SpendMate · notifikasi uji coba',
   'testAlert.notice.body': 'Uji coba: pembayaran {amount}. Ini bukan pembayaran sungguhan.',
   'testAlert.channel': 'Notifikasi uji coba',
   'testAlert.slip.note': 'Hanya uji coba, bukan pembayaran. Tidak ada yang dicatat.',
   'testAlert.firstTry':
     'Belum ada yang masuk. Setelah instal atau pembaruan, iPhone kadang melewatkan percobaan pertama, jadi kirim lagi.',
   'testAlert.stillNothing':
-    'Masih belum? Di Pintasan, cek apakah Otomatisasi menyala dan 6pm ada di daftar app-nya.',
+    'Masih belum? Di Pintasan, cek apakah Otomatisasi menyala dan SpendMate ada di daftar app-nya.',
 };

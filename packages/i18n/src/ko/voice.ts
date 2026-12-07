@@ -10,7 +10,7 @@ export const koVoice: { readonly [Key in keyof typeof enVoice]: Entry } = {
   'voice.unavailable': '음성 입력에는 이 iPhone의 {language} 받아쓰기가 필요해요',
   'voice.language.vi': '베트남어',
   'voice.language.en': '영어',
-  'voice.denied': '6pm의 마이크 또는 음성 인식 접근이 꺼져 있어요.',
+  'voice.denied': 'SpendMate의 마이크 또는 음성 인식 접근이 꺼져 있어요.',
   'voice.openSettings': '설정 열기',
   'voice.tapHint': '현금 지출 말하기',
   'voice.promptTap': '친구한테 문자 보내듯 말해 보세요',

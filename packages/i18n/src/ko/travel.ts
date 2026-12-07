@@ -21,9 +21,9 @@ export const koTravel: { readonly [Key in keyof typeof enTravel]: Entry } = {
   'travel.quick.underneathStale': '약 {amount} · {date} 환율',
   'travel.quick.currency': '통화 바꾸기',
   'travel.scan.body':
-    '은행 앱으로 결제하세요. 베트남 은행 대부분이 받아 줘요. 6pm은 {symbol} 기준으로 기록하고 아래에 ₫ 금액도 보여 줘요.',
+    '은행 앱으로 결제하세요. 베트남 은행 대부분이 받아 줘요. SpendMate은 {symbol} 기준으로 기록하고 아래에 ₫ 금액도 보여 줘요.',
   'travel.scan.bodyAway':
-    '그곳에서 결제하던 방법대로 결제하세요. 6pm은 {symbol} 기준으로 기록하고 아래에 {home} 금액도 보여 줘요.',
+    '그곳에서 결제하던 방법대로 결제하세요. SpendMate은 {symbol} 기준으로 기록하고 아래에 {home} 금액도 보여 줘요.',
   'travel.scan.keep': '결제 완료 · {amount} 기록',
   'travel.scan.logIn': '{symbol} 기준으로 기록',
 };

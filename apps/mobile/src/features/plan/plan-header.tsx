@@ -92,3 +92,24 @@ export function PlanHeader({
     </Animated.View>
   );
 }
+
+/** Cycle information inside the standalone budget screen. */
+export function BudgetCycleHeader({
+  kicker,
+}: {
+  readonly kicker: string;
+}) {
+  const { palette } = useTheme();
+
+  return (
+    <View style={{ paddingHorizontal: 6, paddingVertical: 4 }}>
+      <Text style={{
+        ...body(13, 600, 0.06),
+        textTransform: 'uppercase',
+        color: palette.inkSoft,
+      }}>
+        {kicker}
+      </Text>
+    </View>
+  );
+}

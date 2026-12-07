@@ -34,7 +34,7 @@ export const thWorkYear: { readonly [Key in keyof typeof enWorkYear]: Entry } = 
   'yearFiles.more': { other: '… อีก {count} แถว' },
   'yearFiles.sub':
     'หนึ่งแถวต่อเงินงานแต่ละก้อน พร้อมส่วนที่ถูกหักและวันที่ได้หนังสือรับรอง ค่าใช้จ่ายอยู่ในชีตที่สอง',
-  'yearFiles.nothing': '6pm ไม่ยื่นภาษีและไม่ออกใบแจ้งหนี้',
+  'yearFiles.nothing': 'SpendMate ไม่ยื่นภาษีและไม่ออกใบแจ้งหนี้',
   'yearFiles.share': 'แชร์รายการ',
   'yearFiles.incomeFile': 'work-{year}.csv',
   'yearFiles.costsFile': 'work-costs-{year}.csv',

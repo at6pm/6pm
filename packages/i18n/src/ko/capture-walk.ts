@@ -47,32 +47,32 @@ export const koCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
     'Gmail 앱에서는 전달을 설정할 수 없어요. 웹 Gmail에서 톱니바퀴를 클릭한 다음 모든 설정 보기를 클릭하세요.',
   'capture.walk.email.s2Title': '전달 및 POP/IMAP',
   'capture.walk.email.s2Body': '그 탭을 열고 전달 주소 추가를 클릭하세요.',
-  'capture.walk.email.s3Title': '6pm 주소 붙여넣기',
+  'capture.walk.email.s3Title': 'SpendMate 주소 붙여넣기',
   'capture.walk.email.s3Body': '아래 버튼으로 복사해 붙여넣고, 다음과 계속을 클릭하세요.',
-  'capture.walk.email.s4Title': '6pm이 보여 주는 코드 입력하기',
+  'capture.walk.email.s4Title': 'SpendMate이 보여 주는 코드 입력하기',
   'capture.walk.email.s4Body':
-    'Gmail이 6pm 주소로 확인 메일을 보내면 6pm이 코드를 보여 줘요. 확인 옆에 입력하세요.',
+    'Gmail이 SpendMate 주소로 확인 메일을 보내면 SpendMate이 코드를 보여 줘요. 확인 옆에 입력하세요.',
   'capture.walk.email.s5Title': '영수증용 필터 만들기',
   'capture.walk.email.s5Body':
     '모든 메일을 전달하진 마세요. 검색 옵션을 열고 보낸사람에 영수증 발신처를 넣으세요.',
-  'capture.walk.email.s6Title': '6pm으로 전달하기',
+  'capture.walk.email.s6Title': 'SpendMate으로 전달하기',
   'capture.walk.email.s6Body':
-    '필터 만들기를 클릭하고, 다음 주소로 전달을 체크해 6pm 주소를 고른 다음, 필터 만들기를 한 번 더 클릭하세요.',
+    '필터 만들기를 클릭하고, 다음 주소로 전달을 체크해 SpendMate 주소를 고른 다음, 필터 만들기를 한 번 더 클릭하세요.',
   'capture.walk.email.otherTitle': '다른 메일',
   'capture.walk.email.outlook': 'Outlook.com',
   'capture.walk.email.outlook1': '웹에서 설정, 메일, 규칙 순서로 여세요.',
   'capture.walk.email.outlook2':
-    '새 규칙 추가: 영수증 발신처에서 온 메일이면 6pm 주소로 전달하게 하세요.',
+    '새 규칙 추가: 영수증 발신처에서 온 메일이면 SpendMate 주소로 전달하게 하세요.',
   'capture.walk.email.outlook3': '저장하세요. Outlook이 먼저 다시 로그인하라고 할 수 있어요.',
   'capture.walk.email.icloud': 'iCloud Mail',
   'capture.walk.email.icloud1': 'icloud.com/mail에서 설정, 규칙, + 순서로 여세요.',
-  'capture.walk.email.icloud2': '영수증 발신처에서 온 메일이면 6pm 주소로 전달하게 하세요.',
+  'capture.walk.email.icloud2': '영수증 발신처에서 온 메일이면 SpendMate 주소로 전달하게 하세요.',
   'capture.walk.email.icloud3':
     '발신처마다 규칙을 하나씩 추가하세요. 작동하기까지 15분쯤 걸릴 수 있어요.',
 
   'capture.walk.share.s1Title': '은행 앱에서 영수증 열기',
   'capture.walk.share.s1Body': '이체 직후 화면이나 거래 내역의 한 건을 열고 공유를 탭하세요.',
-  'capture.walk.share.s2Title': '6pm 탭하기',
+  'capture.walk.share.s2Title': 'SpendMate 탭하기',
   'capture.walk.share.s2Body':
     '안 보이면 앱 줄을 넘겨 보세요. 영수증 사진을 한 장 이상 공유해도 돼요.',
   'capture.walk.share.s3Title': '확인하고 저장하기',

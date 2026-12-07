@@ -4,7 +4,7 @@ import type { enWidgetsGuide } from '../en-widgets-guide';
 // Steps use iOS's own Chinese labels in “ ” (编辑, 添加小组件, 自定, 添加控制, 操作按钮, 实时活动).
 export const zhHansWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: Entry } = {
   'widgetsGuide.title': '小组件和控制',
-  'widgetsGuide.headline': '6pm，看一眼或按一下就到。',
+  'widgetsGuide.headline': 'SpendMate，看一眼或按一下就到。',
   'widgetsGuide.lede': '把今天可以花的数字放在你常看的地方，不用找 App 就能打开扫码或快速记账。',
   'widgetsGuide.lookMax': '以你的外观绘制。',
   'widgetsGuide.lookFree': '免费，Golden Hour 配色。有 Max 就会换上你的外观。',
@@ -27,7 +27,7 @@ export const zhHansWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]
   'widgetsGuide.home.actions': '一下就能记一笔：中号和大号小组件上有“扫码”和“+”。',
   'widgetsGuide.home.step1': '按住主屏幕上的空白处，直到 App 开始晃动。',
   'widgetsGuide.home.step2': '轻点顶部角落的“编辑”，然后轻点“添加小组件”。',
-  'widgetsGuide.home.step3': '搜索 6pm，滑到想要的尺寸，然后轻点“添加小组件”。',
+  'widgetsGuide.home.step3': '搜索 SpendMate，滑到想要的尺寸，然后轻点“添加小组件”。',
 
   'widgetsGuide.lock.title': '锁定屏幕小组件',
   'widgetsGuide.lock.what': '不用解锁，就能看到今天还剩多少。',
@@ -35,14 +35,14 @@ export const zhHansWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]
   'widgetsGuide.lock.card': '卡片',
   'widgetsGuide.lock.step1': '按住锁定屏幕，然后轻点“自定”。',
   'widgetsGuide.lock.step2': '选择“锁定屏幕”，然后轻点时间下方的区域。',
-  'widgetsGuide.lock.step3': '点 6pm，然后选圆环、一行数字或一个罐子。',
+  'widgetsGuide.lock.step3': '点 SpendMate，然后选圆环、一行数字或一个罐子。',
 
   'widgetsGuide.control.title': '控制中心',
   'widgetsGuide.control.what': '向下轻扫，轻点一下，就进入扫码或快速记账。',
   'widgetsGuide.control.needs': 'iOS 18 或更高版本',
   'widgetsGuide.control.step1': '从屏幕右上角向下轻扫。',
   'widgetsGuide.control.step2': '按住空白处，然后轻点“添加控制”。',
-  'widgetsGuide.control.step3': '搜索 6pm，然后选择扫码或快速记账。',
+  'widgetsGuide.control.step3': '搜索 SpendMate，然后选择扫码或快速记账。',
   'widgetsGuide.control.note': '这两个也可以替换锁定屏幕底部的手电筒或相机。',
 
   'widgetsGuide.action.title': '操作按钮',
@@ -50,15 +50,15 @@ export const zhHansWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]
   'widgetsGuide.action.needs': 'iPhone 15 Pro 及更新机型',
   'widgetsGuide.action.step1': '打开“设置”，然后轻点“操作按钮”。',
   'widgetsGuide.action.step2': '滑到“控制”，然后轻点下方的控制名称。',
-  'widgetsGuide.action.step3': '搜索 6pm，然后选择扫码或快速记账。',
-  'widgetsGuide.action.note': '更想用说的？对 Siri 说“用 6pm 记账”，再说出金额。',
+  'widgetsGuide.action.step3': '搜索 SpendMate，然后选择扫码或快速记账。',
+  'widgetsGuide.action.note': '更想用说的？对 Siri 说“用 SpendMate 记账”，再说出金额。',
 
   'widgetsGuide.live.title': '实时活动',
   'widgetsGuide.live.what':
     '六点时，结算出现在锁定屏幕上；有 QR 付款待确认或旅行时，它也在那里等着。',
   'widgetsGuide.live.step1': '扫二维码，在银行 App 里付款。这笔付款会在锁定屏幕上等你。',
   'widgetsGuide.live.step2': '钱付出去后，轻点“已付”。它会自动关闭。',
-  'widgetsGuide.live.step3': '没有显示？在“设置”里打开 6pm，开启“实时活动”。',
+  'widgetsGuide.live.step3': '没有显示？在“设置”里打开 SpendMate，开启“实时活动”。',
 
   'widgetsGuide.home.addSafe': '添加“今天可以花”',
   'widgetsGuide.lock.jar': '罐子',
@@ -69,7 +69,7 @@ export const zhHansWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]
   'widgetsGuide.tiles.what': '下拉一次、点一下，就能进入扫码或快速记账。',
   'widgetsGuide.tiles.step1': '从屏幕顶部向下滑动两次。',
   'widgetsGuide.tiles.step2': '点铅笔图标编辑图块。',
-  'widgetsGuide.tiles.step3': '找到 6pm 的“扫码”和“快速记账”，拖到上面。',
+  'widgetsGuide.tiles.step3': '找到 SpendMate 的“扫码”和“快速记账”，拖到上面。',
   'widgetsGuide.tiles.addScan': '添加“扫码”图块',
   'widgetsGuide.tiles.addQuickAdd': '添加“快速记账”图块',
   'widgetsGuide.tiles.scanIn': '“扫码”已在快捷设置里',

@@ -35,7 +35,7 @@ export const viWorkYear: { readonly [Key in keyof typeof enWorkYear]: Entry } = 
   'yearFiles.more': { other: '… CÒN {count} DÒNG' },
   'yearFiles.sub':
     'Mỗi khoản tiền việc là một dòng, kèm phần bị giữ lại và ngày nhận chứng từ. Chi phí nằm ở trang thứ hai.',
-  'yearFiles.nothing': '6pm không khai thuế và không xuất hoá đơn.',
+  'yearFiles.nothing': 'SpendMate không khai thuế và không xuất hoá đơn.',
   'yearFiles.share': 'Chia sẻ danh sách',
   'yearFiles.incomeFile': 'tien-viec-{year}.csv',
   'yearFiles.costsFile': 'chi-cho-viec-{year}.csv',

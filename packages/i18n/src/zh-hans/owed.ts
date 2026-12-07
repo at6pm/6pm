@@ -33,8 +33,8 @@ export const zhHansOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
 
   'owed.cover.title': '请{name}的 {amount}？',
   'owed.cover.titleNoName': '请这 {amount}？',
-  'owed.cover.sub': '6pm 不会告诉{name}任何事。',
-  'owed.cover.subNoName': '6pm 不会告诉任何人。',
+  'owed.cover.sub': 'SpendMate 不会告诉{name}任何事。',
+  'owed.cover.subNoName': 'SpendMate 不会告诉任何人。',
   'owed.cover.yours': '你的',
   'owed.cover.theirs': '{name}的',
   'owed.cover.today': '今天 +{amount}',
@@ -55,7 +55,7 @@ export const zhHansOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.ask.close': '关闭',
   'owed.ask.message': '{spend}你的那份是 {amount}。用银行 App 扫码转给我就好。',
   'owed.ask.messagePlain': '{spend}你的那份是 {amount}。',
-  'owed.ask.madeWith': '用 6pm 制作',
+  'owed.ask.madeWith': '用 SpendMate 制作',
   'owed.ask.noAccount': '钱打到哪里？先添加你的账户。',
   'owed.ask.badAccount': '这个账户无法生成 VietQR，请在设置中检查。',
 

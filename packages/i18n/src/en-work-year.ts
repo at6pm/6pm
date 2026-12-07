@@ -41,7 +41,7 @@ export const enWorkYear = {
   'yearFiles.more': { one: '… {count} MORE ROW', other: '… {count} MORE ROWS' },
   'yearFiles.sub':
     'One row for each piece of work money in, with what was held back and when its certificate came. Costs are on a second sheet.',
-  'yearFiles.nothing': '6pm files nothing and issues no invoices.',
+  'yearFiles.nothing': 'SpendMate files nothing and issues no invoices.',
   'yearFiles.share': 'Share the list',
   'yearFiles.incomeFile': 'work-{year}.csv',
   'yearFiles.costsFile': 'work-costs-{year}.csv',

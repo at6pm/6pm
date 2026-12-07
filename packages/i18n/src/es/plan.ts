@@ -67,7 +67,7 @@ export const esPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
   'plan.pot.tpl.phone': 'Móvil nuevo',
   'plan.pot.tpl.wedding': 'Regalo de boda',
   'plan.pot.tpl.course': 'Curso',
-  'plan.sincePayday.title': 'Antes de 6pm',
+  'plan.sincePayday.title': 'Antes de SpendMate',
   'plan.sincePayday.question':
     'Desde el cobro del {date}, ¿cuánto has gastado más o menos? Sin contar facturas.',
   'plan.sincePayday.save': 'Guardar',
@@ -100,4 +100,5 @@ export const esPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
     'Solo lo que paga un saldo antiguo. Lo nuevo que gastes con la tarjeta cuenta el día que pasa.',
   'plan.bill.monthsLeft': 'Meses que quedan',
   'plan.bill.noEnd': 'Sin fin',
+  'plan.fixedBills.title': 'Facturas recurrentes',
 };

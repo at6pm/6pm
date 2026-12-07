@@ -102,7 +102,7 @@ export const thNotifications: { readonly [Key in keyof typeof enNotifications]: 
   'notify.settings.turnOn': 'เปิดใช้',
   'notify.settings.offInSettings': 'ปิดอยู่ในการตั้งค่า',
   'notify.settings.offSub': 'จะไม่มีอะไรส่งถึงคุณจนกว่าจะเปิด',
-  'notify.settings.kinds': 'สิ่งที่ 6pm ส่ง',
+  'notify.settings.kinds': 'สิ่งที่ SpendMate ส่ง',
   'notify.kind.close': 'เตือนปิดวัน',
   'notify.kind.close.sub': 'ทุกวันเวลา {time} พร้อมข่าวของวันนั้น',
   'notify.kind.payday': 'วันเงินเดือนออก',

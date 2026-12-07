@@ -30,7 +30,7 @@ export const idCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.alerts.skip.balance': 'info saldo, dilewati',
   'capture.alerts.skip.security': 'info keamanan, dilewati',
   'capture.alerts.skip.unread': 'bukan pembayaran, dilewati',
-  'capture.alerts.actionAdd': 'Ambil pintasan 6pm',
+  'capture.alerts.actionAdd': 'Ambil pintasan SpendMate',
   'capture.alerts.actionOpen': 'Buka Pintasan',
   'capture.walk.alerts.s1Title': 'Buka Otomatisasi dan ketuk +',
   'capture.walk.alerts.s1Body':
@@ -50,9 +50,9 @@ export const idCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.walk.alerts.s6Title': 'Coba sekarang',
   'capture.walk.alerts.s6Body':
     'Bayar sedikit dari salah satu app itu. Begitu notifikasinya datang, pembayarannya sudah ada di Kotak masuk.',
-  'capture.walk.alerts.l1Title': 'Tambahkan pintasan 6pm',
+  'capture.walk.alerts.l1Title': 'Tambahkan pintasan SpendMate',
   'capture.walk.alerts.l1Body':
-    'Ketuk “Ambil pintasan 6pm”, lalu Tambah Pintasan. Namanya “Catch a bank alert”.',
+    'Ketuk “Ambil pintasan SpendMate”, lalu Tambah Pintasan. Namanya “Catch a bank alert”.',
   'capture.walk.alerts.l2Title': 'Nyalakan otomatisasinya',
   'capture.walk.alerts.l2Body':
     'Buka di Pintasan dan ketuk › di pemicu. Nyalakan Otomatisasi dan biarkan Beri Tahu mati, supaya notifikasi ditangkap diam-diam. Kembali berarti tersimpan.',
@@ -60,9 +60,9 @@ export const idCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
     'Buka di Pintasan, ketuk App di atas dan pilih bankmu, lalu + untuk setiap bank dan e-wallet lain.',
   'capture.walk.alerts.l3Title': 'Kirim notifikasi uji coba',
   'capture.walk.alerts.l3Body':
-    'Kembali ke 6pm dan ketuk “Kirim notifikasi uji coba”. 6pm mengirim satu ke dirinya sendiri dan memberi tahu kamu saat notifikasinya masuk.',
+    'Kembali ke SpendMate dan ketuk “Kirim notifikasi uji coba”. SpendMate mengirim satu ke dirinya sendiri dan memberi tahu kamu saat notifikasinya masuk.',
   'capture.walk.alerts.addBank':
-    'Bankmu belum ada di daftar pintasannya? Buka pintasannya dan ketuk + di pemicu untuk menambahkan app-nya. Kalau iOS lalu mengosongkan daftarnya, tambahkan lagi 6pm dan tiap bank yang kamu pakai dengan +.',
+    'Bankmu belum ada di daftar pintasannya? Buka pintasannya dan ketuk + di pemicu untuk menambahkan app-nya. Kalau iOS lalu mengosongkan daftarnya, tambahkan lagi SpendMate dan tiap bank yang kamu pakai dengan +.',
   'capture.walk.alerts.mistake1':
     'Judul, Isi, atau Tanggal dibiarkan kosong. Ketuk masing-masing dan pilih milik Notifikasi, kalau tidak notifikasi tidak mencatat apa-apa.',
   'capture.walk.alerts.mistake2':
@@ -72,7 +72,7 @@ export const idCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.walk.alerts.linkedMistake1':
     'Otomatisasi belum dinyalakan. Pintasannya datang dalam keadaan mati: buka, ketuk › di pemicu, lalu nyalakan Otomatisasi.',
   'capture.walk.alerts.linkedMistake3':
-    '6pm terhapus dari pemicu. Notifikasi uji coba hanya masuk kalau 6pm ada di daftar app-nya: tambahkan lagi dengan +.',
+    'SpendMate terhapus dari pemicu. Notifikasi uji coba hanya masuk kalau SpendMate ada di daftar app-nya: tambahkan lagi dengan +.',
   'capture.walk.ios.notification': 'Notifikasi',
   'capture.walk.ios.notificationEx': '“Saat saya menerima notifikasi dari Berita”',
   'capture.walk.ios.whenNotified': 'Saat saya menerima notifikasi dari',
@@ -101,24 +101,24 @@ export const idCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.backTap.time': 'Tiga puluh detik, sekali saja',
   'capture.backTap.step1': 'Buka Pengaturan, lalu Aksesibilitas, Sentuh, Ketuk Belakang',
   'capture.backTap.step1Chip': 'Ketuk Belakang',
-  'capture.backTap.step2': 'Pilih Ketuk Dua Kali, lalu Tambah cepat dari 6pm',
+  'capture.backTap.step2': 'Pilih Ketuk Dua Kali, lalu Tambah cepat dari SpendMate',
   'capture.backTap.step2Chip': 'Ketuk Dua Kali → Tambah cepat',
   'capture.backTap.step3': 'Ketuk punggung iPhone dua kali. Tambah cepat terbuka',
   'capture.backTap.step3Chip': 'Tambah cepat',
   'capture.backTap.tip':
-    'Tidak ada Tambah cepat? Di Pintasan, ketuk +, tambahkan Tambah cepat dari 6pm, lalu simpan. Ketuk Tiga Kali juga bisa.',
+    'Tidak ada Tambah cepat? Di Pintasan, ketuk +, tambahkan Tambah cepat dari SpendMate, lalu simpan. Ketuk Tiga Kali juga bisa.',
   'capture.walk.ios.notificationSubtitle': 'Notifikasi › Subjudul',
   'capture.walk.ios.notify': 'Beri Tahu',
   'capture.walk.ios.cancel': 'Batal',
 
   // Android: letting 6pm keep running, and bank alerts paused while access is off.
   'capture.alerts.keepRunning':
-    'Biarkan 6pm tetap berjalan, supaya notifikasi tetap masuk saat ponselmu tidur. Di beberapa ponsel namanya Mulai otomatis atau Aktivitas latar belakang.',
-  'capture.alerts.keepRunningChip': 'Baterai → 6pm',
+    'Biarkan SpendMate tetap berjalan, supaya notifikasi tetap masuk saat ponselmu tidur. Di beberapa ponsel namanya Mulai otomatis atau Aktivitas latar belakang.',
+  'capture.alerts.keepRunningChip': 'Baterai → SpendMate',
   'capture.alerts.keepRunningOpen': 'Buka pengaturan baterai',
   'capture.alerts.paused.title': 'Notifikasi bank sedang terjeda',
   'capture.alerts.paused.body':
-    '6pm tidak bisa melihat notifikasimu. Nyalakan lagi aksesnya supaya pembayaranmu tercatat sendiri lagi.',
+    'SpendMate tidak bisa melihat notifikasimu. Nyalakan lagi aksesnya supaya pembayaranmu tercatat sendiri lagi.',
   'capture.alerts.paused.action': 'Nyalakan lagi akses',
   'capture.alerts.steps.headline': 'Pengeluaranmu tercatat sendiri dari notifikasi bank.',
   'capture.alerts.steps.addTitle': 'Tambahkan pintasannya',
@@ -128,7 +128,7 @@ export const idCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.alerts.steps.onLine': 'Buka, ketuk ›, lalu nyalakan Otomatisasi.',
   'capture.alerts.steps.testTitle': 'Cek apakah sudah jalan',
   'capture.alerts.steps.testLine':
-    '6pm mengirim notifikasi uji coba ke dirinya sendiri. Tidak ada yang dicatat.',
+    'SpendMate mengirim notifikasi uji coba ke dirinya sendiri. Tidak ada yang dicatat.',
   'capture.alerts.steps.privacy': 'Nomor panjang disamarkan dari server kami.',
   'capture.alerts.steps.privacyDevice': 'Notifikasi hanya dibaca di iPhone ini.',
   'capture.alerts.steps.done': 'Selesai',

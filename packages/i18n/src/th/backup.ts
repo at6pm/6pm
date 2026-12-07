@@ -15,10 +15,10 @@ export const thBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
 
   'backup.status.on': 'สำรองข้อมูลแล้ว {when}',
   'backup.status.sub': {
-    other: 'iCloud · {count} รายการ · เข้ารหัสแล้ว ไม่มีก็ยังใช้ 6pm ได้ตามปกติ',
+    other: 'iCloud · {count} รายการ · เข้ารหัสแล้ว ไม่มีก็ยังใช้ SpendMate ได้ตามปกติ',
   },
   'backup.status.never': 'พร้อมเมื่อคุณพร้อม',
-  'backup.status.neverSub': 'iCloud · เข้ารหัสแล้ว ไม่มีก็ยังใช้ 6pm ได้ตามปกติ',
+  'backup.status.neverSub': 'iCloud · เข้ารหัสแล้ว ไม่มีก็ยังใช้ SpendMate ได้ตามปกติ',
   'backup.off.title': 'เก็บทุกวันไว้ตลอดไป',
   'backup.off.sub':
     'ปิดผนึกบน iPhone ก่อนส่งออกไป กุญแจอยู่ในพวงกุญแจ iCloud ของคุณ เราจึงอ่านอะไรไม่ได้เลย',
@@ -34,7 +34,7 @@ export const thBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
   'backup.delete': 'ลบข้อมูลสำรอง',
   'backup.deleteConfirm': 'แตะอีกครั้งเพื่อลบข้อมูลสำรอง',
   'backup.deleting': 'กำลังลบ…',
-  'backup.deletePending': 'ข้อมูลสำรองจะถูกลบทันทีที่ 6pm ออนไลน์ ระหว่างนี้จะไม่มีอะไรถูกส่งเพิ่ม',
+  'backup.deletePending': 'ข้อมูลสำรองจะถูกลบทันทีที่ SpendMate ออนไลน์ ระหว่างนี้จะไม่มีอะไรถูกส่งเพิ่ม',
 
   'backup.found.title': 'มีข้อมูลสำรองอยู่ใน iCloud ของคุณแล้ว',
   'backup.found.sub':
@@ -55,11 +55,11 @@ export const thBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
   'backup.restore.looking': 'กำลังหาข้อมูลสำรองของคุณ…',
   'backup.restore.none': 'ไม่พบข้อมูลสำรองสำหรับพวงกุญแจ iCloud นี้',
   'backup.restore.unsupported':
-    'ข้อมูลสำรองนี้สร้างจาก 6pm เวอร์ชันใหม่กว่า อัปเดตแอปก่อนแล้วค่อยกู้คืน',
+    'ข้อมูลสำรองนี้สร้างจาก SpendMate เวอร์ชันใหม่กว่า อัปเดตแอปก่อนแล้วค่อยกู้คืน',
   'backup.restore.wrongKey': 'กุญแจบน iPhone เครื่องนี้เปิดข้อมูลสำรองนี้ไม่ได้',
   'backup.restore.damaged': 'ข้อมูลสำรองนี้เสียหาย กู้คืนไม่ได้',
 
-  'backup.error.network': 'ติดต่อ 6pm ไม่ได้ ลองใหม่อีกสักครู่นะ',
+  'backup.error.network': 'ติดต่อ SpendMate ไม่ได้ ลองใหม่อีกสักครู่นะ',
   'backup.error.keychain':
     'พวงกุญแจ iCloud ไม่ยอมเก็บกุญแจ เลยยังไม่ได้สำรองอะไร ตรวจดูว่าเปิดไว้ในการตั้งค่าของ iOS แล้ว',
   'backup.error.tooLarge': 'ข้อมูลสำรองนี้ใหญ่เกินกว่าจะส่ง ทุกอย่างยังอยู่บน iPhone เครื่องนี้',

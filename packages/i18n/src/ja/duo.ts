@@ -10,7 +10,7 @@ export const jaDuo: { readonly [Key in keyof typeof enDuo]: Entry } = {
   'duo.day.previous': '前の日',
   'duo.day.next': '次の日',
   'duo.ask.title': '{amount}使ったら',
-  'duo.ask.from': '「6pmに聞く」のプレビュー',
+  'duo.ask.from': '「SpendMateに聞く」のプレビュー',
   'duo.ask.spent': '{spent}使用 · あと約{amount}',
   'duo.ask.left': '残り{left}',
   'duo.close.kept': '今日ここまで残した額',
@@ -27,7 +27,7 @@ export const jaDuo: { readonly [Key in keyof typeof enDuo]: Entry } = {
   'duo.scan.to': '{payee}へ',
   'duo.scan.paid': '支払い済み',
   'duo.drop.title': '銀行の明細行をここにドロップ',
-  'duo.drop.sub': '6pmがお店と金額を読み取って、正しいカテゴリに振り分けます。',
+  'duo.drop.sub': 'SpendMateがお店と金額を読み取って、正しいカテゴリに振り分けます。',
   'duo.drop.caught': '{merchant} · {amount}をキャッチ。締めで確認します。',
   'duo.drop.unread': 'その行には金額がありません。',
 };

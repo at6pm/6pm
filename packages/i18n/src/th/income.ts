@@ -90,7 +90,7 @@ export const thIncome: { readonly [Key in keyof typeof enIncome]: Entry } = {
   'income.today.billsStillNeed': 'บิลยังต้องใช้ {amount}',
   'income.today.byDate': '{name} ภายใน{date}',
   'income.today.cameIn': 'มีเงินเข้าไหม?',
-  'income.today.cameInSub': 'บอก 6pm หรือรอการแจ้งเตือนจากธนาคาร',
+  'income.today.cameInSub': 'บอก SpendMate หรือรอการแจ้งเตือนจากธนาคาร',
   'income.today.gotPaid': 'ได้เงินแล้ว',
   'income.today.covered': { other: 'พอสำหรับ {count} วัน' },
   'income.today.coveredTo': ' · ถึง{date}',

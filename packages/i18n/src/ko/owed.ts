@@ -33,8 +33,8 @@ export const koOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
 
   'owed.cover.title': '{name}의 {amount}, 내가 낼까요?',
   'owed.cover.titleNoName': '이 {amount}, 내가 낼까요?',
-  'owed.cover.sub': '6pm은 {name}에게 아무것도 알리지 않아요.',
-  'owed.cover.subNoName': '6pm은 누구에게도 알리지 않아요.',
+  'owed.cover.sub': 'SpendMate은 {name}에게 아무것도 알리지 않아요.',
+  'owed.cover.subNoName': 'SpendMate은 누구에게도 알리지 않아요.',
   'owed.cover.yours': '내 몫',
   'owed.cover.theirs': '{name}의 몫',
   'owed.cover.today': '오늘에 +{amount}',
@@ -55,7 +55,7 @@ export const koOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.ask.close': '닫기',
   'owed.ask.message': '{spend} 네 몫은 {amount}이야. 은행 앱으로 코드를 스캔해서 보내 줘.',
   'owed.ask.messagePlain': '{spend} 네 몫은 {amount}이야.',
-  'owed.ask.madeWith': '6pm으로 만듦',
+  'owed.ask.madeWith': 'SpendMate으로 만듦',
   'owed.ask.noAccount': '어디로 받을까요? 먼저 계좌를 추가하세요.',
   'owed.ask.badAccount': '이 계좌로는 VietQR을 만들 수 없어요. 설정에서 확인하세요.',
 

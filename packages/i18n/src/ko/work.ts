@@ -17,7 +17,7 @@ export const koWork: { readonly [Key in keyof typeof enWork]: Entry } = {
   'work.key.always': '항상 업무',
   'work.key.alwaysSub': '들어오면 도장',
   'work.key.sometimes': '가끔',
-  'work.key.sometimesSub': '6pm이 물어봐요, 한 번 탭',
+  'work.key.sometimesSub': 'SpendMate이 물어봐요, 한 번 탭',
   'work.key.never': '안 함',
   'work.key.neverSub': '묻지 않음',
   'work.close.hint': '오른쪽으로 밀어 유지 · 업무용이었다면 도장을 탭',

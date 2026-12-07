@@ -3,7 +3,7 @@ import type { enAsk } from '../en-ask';
 
 // "Pregunta a 6pm" is the feature; answers speak in the first person and show the sums plainly.
 export const esAsk: { readonly [Key in keyof typeof enAsk]: Entry } = {
-  'ask.title': 'Pregunta a 6pm',
+  'ask.title': 'Pregunta a SpendMate',
   'ask.sub': 'Qué cabe, qué pasaría si, cuándo se cubre',
   'ask.back': 'Atrás',
   'ask.intro':

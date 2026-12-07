@@ -90,7 +90,7 @@ export const ShopMaxCard = memo(function ShopMaxCard({
       >
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Text style={{ ...leading(display(22, 700, -0.02, MAX_FONT), 22), color: MAX_CREAM }}>
-            6pm
+            SpendMate
           </Text>
           <View
             style={{

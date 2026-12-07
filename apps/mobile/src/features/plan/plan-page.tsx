@@ -5,6 +5,8 @@ import Animated, {
 import { useDesignInsets } from '../../ui/layout/design-insets';
 import { useHomePageScroll } from '../home/home-scroll';
 import { SpendingReport } from './spending-report';
+import { View } from 'react-native';
+import { useTheme } from '../../ui/theme/theme';
 
 export interface PlanPageProps {
   readonly scrollRef: AnimatedRef<Animated.ScrollView>;
@@ -12,25 +14,35 @@ export interface PlanPageProps {
 }
 
 export function PlanPage({ scrollRef, active = true }: PlanPageProps) {
-  const { top } = useDesignInsets();
+  const { top, bottom } = useDesignInsets();
+  const { palette } = useTheme();
   const onScroll = useHomePageScroll('plan');
 
   return (
+    <View style={{ flex: 1 }}>
+      <View pointerEvents="none" style={{
+        height: Math.max(0, top(62)),
+        backgroundColor: palette.st[0],
+      }} />
+      <SpendingReport renderSections={(sections) => (
     <Animated.ScrollView
       ref={scrollRef}
       onScroll={onScroll}
       scrollEventThrottle={16}
+      stickyHeaderIndices={[1]}
       scrollsToTop={active}
       contentInsetAdjustmentBehavior="never"
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{
-        paddingTop: top(62),
+        paddingTop: 6,
         paddingHorizontal: 16,
-        paddingBottom: 124,
+        paddingBottom: bottom(124),
         gap: 14,
       }}
     >
-      <SpendingReport />
+      {sections}
     </Animated.ScrollView>
+      )} />
+    </View>
   );
 }

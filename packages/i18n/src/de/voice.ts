@@ -9,7 +9,7 @@ export const deVoice: { readonly [Key in keyof typeof enVoice]: Entry } = {
   'voice.unavailable': 'Spracheingabe braucht {language} als Diktiersprache auf diesem iPhone',
   'voice.language.vi': 'Vietnamesisch',
   'voice.language.en': 'Englisch',
-  'voice.denied': 'Mikrofon oder Spracherkennung ist für 6pm aus.',
+  'voice.denied': 'Mikrofon oder Spracherkennung ist für SpendMate aus.',
   'voice.openSettings': 'Einstellungen öffnen',
   'voice.tapHint': 'Barausgabe ansagen',
   'voice.promptTap': 'Sag es so, wie du es einem Freund schreiben würdest',

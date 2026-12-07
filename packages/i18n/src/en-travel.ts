@@ -20,9 +20,9 @@ export const enTravel = {
   'travel.quick.currency': 'Switch currency',
   // A đồng home: Vietnamese banks pay the region's QRs. Any other home pays the local way.
   'travel.scan.body':
-    'Pay it in your bank app: most Vietnamese banks take it. 6pm keeps it in {symbol} with ₫ underneath.',
+    'Pay it in your bank app: most Vietnamese banks take it. SpendMate keeps it in {symbol} with ₫ underneath.',
   'travel.scan.bodyAway':
-    'Pay it the way you pay there. 6pm keeps it in {symbol} with {home} underneath.',
+    'Pay it the way you pay there. SpendMate keeps it in {symbol} with {home} underneath.',
   'travel.scan.keep': 'Paid · keep {amount}',
   'travel.scan.logIn': 'Log it in {symbol}',
 } as const;

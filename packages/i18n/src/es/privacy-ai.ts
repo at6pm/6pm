@@ -3,7 +3,7 @@ import type { enPrivacyAi } from '../en-privacy-ai';
 
 // Plain and exact: what runs where and what leaves the phone. "IA" for AI, as Spanish iOS writes it.
 export const esPrivacyAi: { readonly [Key in keyof typeof enPrivacyAi]: Entry } = {
-  'privacy.ai.title': '¿Dónde debería pensar 6pm?',
+  'privacy.ai.title': '¿Dónde debería pensar SpendMate?',
   'privacy.ai.sub':
     'Dónde se preparan tus respuestas y las frases de tu compañero. Puedes cambiarlo cuando quieras en Ajustes.',
   'privacy.ai.server.title': 'En nuestro servidor, con Claude',

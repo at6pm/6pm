@@ -4,7 +4,7 @@ import type { enWidgetsGuide } from '../en-widgets-guide';
 // Steps use the names iOS shows in French (Modifier, Ajouter un widget, Personnaliser, Réglages).
 export const frWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: Entry } = {
   'widgetsGuide.title': 'Widgets et commandes',
-  'widgetsGuide.headline': '6pm, à un coup d’œil ou une pression.',
+  'widgetsGuide.headline': 'SpendMate, à un coup d’œil ou une pression.',
   'widgetsGuide.lede':
     'Garde le chiffre du jour là où tu regardes déjà, et ouvre Scanner QR ou Ajout rapide sans chercher l’app.',
   'widgetsGuide.lookMax': 'Dessinés dans ton look.',
@@ -36,7 +36,7 @@ export const frWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
     'Touche et maintiens un espace vide de l’écran d’accueil jusqu’à ce que les apps bougent.',
   'widgetsGuide.home.step2': 'Touche Modifier en haut, puis Ajouter un widget.',
   'widgetsGuide.home.step3':
-    'Cherche 6pm, balaie jusqu’à la taille voulue, puis touche Ajouter un widget.',
+    'Cherche SpendMate, balaie jusqu’à la taille voulue, puis touche Ajouter un widget.',
 
   'widgetsGuide.lock.title': 'Widgets de l’écran verrouillé',
   'widgetsGuide.lock.what': 'Vois ce qui reste aujourd’hui sans déverrouiller ton iPhone.',
@@ -45,7 +45,7 @@ export const frWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.lock.step1': 'Touche et maintiens l’écran verrouillé, puis touche Personnaliser.',
   'widgetsGuide.lock.step2': 'Choisis Écran verrouillé, puis touche l’espace sous l’heure.',
   'widgetsGuide.lock.step3':
-    'Touche 6pm, puis choisis l’anneau, le nombre sur une ligne ou un bocal.',
+    'Touche SpendMate, puis choisis l’anneau, le nombre sur une ligne ou un bocal.',
 
   'widgetsGuide.control.title': 'Centre de contrôle',
   'widgetsGuide.control.what':
@@ -54,7 +54,7 @@ export const frWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.control.step1': 'Balaie vers le bas depuis le coin supérieur droit de l’écran.',
   'widgetsGuide.control.step2':
     'Touche et maintiens un espace vide, puis touche Ajouter une commande.',
-  'widgetsGuide.control.step3': 'Cherche 6pm et choisis Scanner QR ou Ajout rapide.',
+  'widgetsGuide.control.step3': 'Cherche SpendMate et choisis Scanner QR ou Ajout rapide.',
   'widgetsGuide.control.note':
     'Ces deux-là peuvent aussi remplacer la lampe torche ou l’appareil photo en bas de ton écran verrouillé.',
 
@@ -64,9 +64,9 @@ export const frWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.action.step1': 'Ouvre Réglages, puis Bouton Action.',
   'widgetsGuide.action.step2':
     'Balaie jusqu’à Commandes, puis touche le nom de la commande en dessous.',
-  'widgetsGuide.action.step3': 'Cherche 6pm et choisis Scanner QR ou Ajout rapide.',
+  'widgetsGuide.action.step3': 'Cherche SpendMate et choisis Scanner QR ou Ajout rapide.',
   'widgetsGuide.action.note':
-    'Tu préfères le dire ? Dis à Siri « Noter dans 6pm », puis le montant.',
+    'Tu préfères le dire ? Dis à Siri « Noter dans SpendMate », puis le montant.',
 
   'widgetsGuide.live.title': 'Activité en direct',
   'widgetsGuide.live.what':
@@ -75,7 +75,7 @@ export const frWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
     'Scanne un QR et paie dans ton app bancaire. Le paiement attend sur ton écran verrouillé.',
   'widgetsGuide.live.step2': 'Touche Payé une fois l’argent parti. Elle se ferme toute seule.',
   'widgetsGuide.live.step3':
-    'Elle ne s’affiche pas ? Dans Réglages, ouvre 6pm et active Activités en direct.',
+    'Elle ne s’affiche pas ? Dans Réglages, ouvre SpendMate et active Activités en direct.',
 
   'widgetsGuide.home.addSafe': 'Ajouter À dépenser aujourd’hui',
   'widgetsGuide.lock.jar': 'Bocal',
@@ -88,7 +88,7 @@ export const frWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.tiles.step1': 'Glisse deux fois vers le bas depuis le haut de l’écran.',
   'widgetsGuide.tiles.step2': 'Touche le crayon pour modifier tes blocs.',
   'widgetsGuide.tiles.step3':
-    'Trouve Scanner QR et Ajout rapide de 6pm, puis fais-les glisser vers le haut.',
+    'Trouve Scanner QR et Ajout rapide de SpendMate, puis fais-les glisser vers le haut.',
   'widgetsGuide.tiles.addScan': 'Ajouter le bloc Scanner QR',
   'widgetsGuide.tiles.addQuickAdd': 'Ajouter le bloc Ajout rapide',
   'widgetsGuide.tiles.scanIn': 'Scanner QR est dans les Réglages rapides',

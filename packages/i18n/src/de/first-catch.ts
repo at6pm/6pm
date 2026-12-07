@@ -27,15 +27,15 @@ export const deFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'firstCatch.path.wallet': 'Wallet',
   'firstCatch.path.receipt': 'Beleg',
   'firstCatch.path.share': 'Teilen',
-  'firstCatch.path.app': '6pm',
+  'firstCatch.path.app': 'SpendMate',
   'firstCatch.stuck.alerts':
-    'Noch ist nichts bei 6pm angekommen. Kam die Mitteilung, gibt der Kurzbefehl sie vielleicht nicht weiter.',
+    'Noch ist nichts bei SpendMate angekommen. Kam die Mitteilung, gibt der Kurzbefehl sie vielleicht nicht weiter.',
   'firstCatch.stuck.alertsAccess':
-    'Noch ist nichts bei 6pm angekommen. Kam die Mitteilung, prüf, ob 6pm noch Zugriff auf Mitteilungen hat.',
+    'Noch ist nichts bei SpendMate angekommen. Kam die Mitteilung, prüf, ob SpendMate noch Zugriff auf Mitteilungen hat.',
   'firstCatch.stuck.alertSkipped':
     'Der Kurzbefehl hat eine Mitteilung weitergegeben, aber es war keine Zahlung.',
   'firstCatch.stuck.wallet':
-    'Noch ist nichts bei 6pm angekommen. Hast du bezahlt, prüf, ob die Automation „In 6pm erfassen“ ausführt.',
+    'Noch ist nichts bei SpendMate angekommen. Hast du bezahlt, prüf, ob die Automation „In SpendMate erfassen“ ausführt.',
   'firstCatch.stuck.share':
     'Noch ist nichts angekommen. Teile einen Screenshot eines Belegs aus Fotos und wähl 6pm.',
   'firstCatch.fix.shortcut': 'Kurzbefehl reparieren',
@@ -77,7 +77,7 @@ export const deFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'catch.health.why.shortcut': 'iOS schaltet Automationen nach einem Update manchmal aus.',
   'catch.health.why.access':
     'Android schaltet den Zugriff auf Mitteilungen nach einem Update manchmal aus.',
-  'catch.health.why.email': 'Prüf, ob dein Postfach Belege noch an 6pm weiterleitet.',
+  'catch.health.why.email': 'Prüf, ob dein Postfach Belege noch an SpendMate weiterleitet.',
   'catch.health.check.shortcut': 'Kurzbefehl prüfen',
   'catch.health.check.access': 'Zugriff prüfen',
   'catch.health.check.email': 'Weiterleitung prüfen',
@@ -98,18 +98,18 @@ export const deFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'testAlert.send': 'Testmitteilung senden',
   'testAlert.sent': 'Gesendet. Ich warte, bis sie ankommt…',
   'testAlert.works': 'Es klappt. Echte Bankmitteilungen kommen genauso an.',
-  'testAlert.nothing': 'Nichts angekommen. Prüf, ob 6pm noch Benachrichtigungszugriff hat.',
+  'testAlert.nothing': 'Nichts angekommen. Prüf, ob SpendMate noch Benachrichtigungszugriff hat.',
   'testAlert.nothingShortcut':
-    'Nichts angekommen. Prüf in Kurzbefehle, ob die Automation eingeschaltet ist und 6pm bei ihren Apps steht.',
-  'testAlert.blocked': '6pm darf keine Mitteilungen senden, deshalb kann der Test nicht raus.',
+    'Nichts angekommen. Prüf in Kurzbefehle, ob die Automation eingeschaltet ist und SpendMate bei ihren Apps steht.',
+  'testAlert.blocked': 'SpendMate darf keine Mitteilungen senden, deshalb kann der Test nicht raus.',
   'testAlert.failed': 'Der Test konnte nicht gesendet werden. Versuch es noch einmal.',
   'testAlert.retry': 'Erneut senden',
-  'testAlert.notice.title': '6pm · Testmitteilung',
+  'testAlert.notice.title': 'SpendMate · Testmitteilung',
   'testAlert.notice.body': 'Test: {amount} bezahlt. Das ist keine echte Zahlung.',
   'testAlert.channel': 'Testmitteilungen',
   'testAlert.slip.note': 'Nur ein Test, keine Zahlung. Nichts wurde eingetragen.',
   'testAlert.firstTry':
     'Nichts angekommen. Nach einer Installation oder einem Update verpasst das iPhone manchmal den ersten Versuch. Schick ihn einfach noch mal.',
   'testAlert.stillNothing':
-    'Immer noch nichts? Prüf in Kurzbefehle, ob Automation an ist und 6pm bei den Apps steht.',
+    'Immer noch nichts? Prüf in Kurzbefehle, ob Automation an ist und SpendMate bei den Apps steht.',
 };

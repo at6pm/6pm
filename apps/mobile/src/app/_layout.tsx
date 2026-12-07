@@ -7,6 +7,7 @@ import { KeyboardProvider } from 'react-native-keyboard-controller';
 
 import { MoneyProvider, useMoney } from '../data/money-provider';
 import { DatabaseGate } from '../db/database-gate';
+import { UpdateHost } from '../features/updates/update-host';
 import { BackupHost } from '../features/backup/backup-host';
 import { DevCommands } from '../features/dev/dev-commands';
 import { CloseReminderSync } from '../features/reminders/close-reminder-sync';
@@ -75,16 +76,18 @@ function Screens() {
       >
         <Stack.Screen name="index" />
         <Stack.Screen name="onboarding" options={{ animation: 'fade', gestureEnabled: false }} />
-        <Stack.Screen name="settings" options={sheet} />
+        <Stack.Screen name="settings" options={takeover} />
         <Stack.Screen name="budget-plan" options={takeover} />
+        <Stack.Screen name="fixed-bills" options={takeover} />
         <Stack.Screen name="capture-guide" options={sheet} />
-        <Stack.Screen name="categories" options={sheet} />
-        <Stack.Screen name="banks" options={sheet} />
-        <Stack.Screen name="ai" options={sheet} />
-        <Stack.Screen name="language" options={sheet} />
+        <Stack.Screen name="categories" options={takeover} />
+        <Stack.Screen name="banks" options={takeover} />
+        <Stack.Screen name="ai" options={takeover} />
+        <Stack.Screen name="language" options={takeover} />
         <Stack.Screen name="currency" options={drawnSheet} />
         <Stack.Screen name="category/[id]" options={sheet} />
         <Stack.Screen name="quick-add" options={edgeSheet} />
+        <Stack.Screen name="photo-menu" options={edgeSheet} />
         <Stack.Screen name="scan" options={hinged ? takeover : pageSheet} />
         <Stack.Screen name="ask" options={pageSheet} />
         <Stack.Screen name="inbox" options={edgeSheet} />
@@ -128,13 +131,13 @@ function Screens() {
         <Stack.Screen
           name="backup"
           options={({ route }) =>
-            (route.params as { restore?: string } | undefined)?.restore === '1' ? edgeSheet : sheet
+            (route.params as { restore?: string } | undefined)?.restore === '1' ? edgeSheet : takeover
           }
         />
-        <Stack.Screen name="read-on-phone" options={sheet} />
-        <Stack.Screen name="notifications" options={sheet} />
-        <Stack.Screen name="privacy" options={sheet} />
-        <Stack.Screen name="travel" options={sheet} />
+        <Stack.Screen name="read-on-phone" options={takeover} />
+        <Stack.Screen name="notifications" options={takeover} />
+        <Stack.Screen name="privacy" options={takeover} />
+        <Stack.Screen name="travel" options={takeover} />
         <Stack.Screen name="import" options={sheet} />
         <Stack.Screen name="together/index" options={edgeSheet} />
         <Stack.Screen name="together/[code]" options={edgeSheet} />
@@ -177,6 +180,7 @@ function RootLayout() {
                         <TravelProvider>
                           <PlanTheme>
                             <ToastHost>
+                              <UpdateHost>
                               <TogetherProvider>
                                 <UndoHost>
                                   <Screens />
@@ -190,6 +194,7 @@ function RootLayout() {
                               <ImportRepairSync />
                               <FunnelSync />
                               {__DEV__ ? <DevCommands /> : null}
+                              </UpdateHost>
                             </ToastHost>
                           </PlanTheme>
                         </TravelProvider>

@@ -28,7 +28,7 @@ export const jaCategories: { readonly [Key in keyof typeof enCategories]: Entry 
   'categories.edit.daily': '今日の数字に含める',
   'categories.edit.dailySub': '仕事の経費など、精算するものはオフに。',
   'categories.edit.delete': '削除 · 支出は{name}に移動',
-  'categories.edit.locked': '6pm Maxで利用可',
+  'categories.edit.locked': 'SpendMate Maxで利用可',
   'categories.pack.free': '無料 · {count}',
   'categories.pack.max': 'MAX',
   'categories.pack.essentials': '基本',

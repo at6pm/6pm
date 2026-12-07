@@ -3,7 +3,7 @@ import type { enBanks } from '../en-banks';
 
 export const koBanks: { readonly [Key in keyof typeof enBanks]: Entry } = {
   'banks.title': '은행과 지갑',
-  'banks.sub': '6pm이 영수증과 QR 코드를 알아볼 수 있게요. 쓰는 건 전부 고르세요.',
+  'banks.sub': 'SpendMate이 영수증과 QR 코드를 알아볼 수 있게요. 쓰는 건 전부 고르세요.',
   'banks.search': '은행, 지갑 검색',
   'banks.clear': '검색 지우기',
   'banks.suggested': '추천',

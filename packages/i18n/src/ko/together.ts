@@ -15,7 +15,7 @@ export const koTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.intro.sub':
     '함께 모으는 사람과 저금통을 공유하세요. 둘 다 돈을 넣을 수 있고, 누가 얼마를 넣었는지 서로 볼 수 있어요. 각자의 하루 기록은 각자의 폰에만 남아요.',
   'together.intro.note':
-    'Apple로 로그인은 함께 예산에만 쓰여요. 6pm은 이름만 물어보고, 이메일은 절대 묻지 않아요.',
+    'Apple로 로그인은 함께 예산에만 쓰여요. SpendMate은 이름만 물어보고, 이메일은 절대 묻지 않아요.',
   'together.signIn.failed': 'Apple로 로그인하지 못했어요. 다시 시도해 주세요.',
   'together.signIn.unavailable': '이 iPhone에서는 Apple로 로그인을 쓸 수 없어요.',
 
@@ -25,7 +25,7 @@ export const koTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.paired.sub': { other: '공동 저금통 {count}개' },
   'together.invite': '초대하기',
   'together.invite.again': '새 초대 링크 보내기',
-  'together.invite.message': '6pm에서 같이 모아요: {url}',
+  'together.invite.message': 'SpendMate에서 같이 모아요: {url}',
   'together.invite.note': '초대 링크는 7일 동안, 한 번만 쓸 수 있어요.',
   'together.offline': '오프라인이에요. 마지막으로 본 내용이에요.',
 
@@ -62,13 +62,13 @@ export const koTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.deleteAccount': '함께 예산 계정 삭제',
   'together.deleteConfirm': '한 번 더 탭하면 계정이 삭제돼요',
   'together.delete.note':
-    '로그인 정보와 공유한 모든 것을 삭제하고, 6pm이 더 이상 내 Apple ID를 쓰지 않는다고 Apple에 알려요. 내 하루 기록은 이 폰에 그대로 남아요.',
+    '로그인 정보와 공유한 모든 것을 삭제하고, SpendMate이 더 이상 내 Apple ID를 쓰지 않는다고 Apple에 알려요. 내 하루 기록은 이 폰에 그대로 남아요.',
   'together.kept.title': '이 iPhone에 보관됨',
   'together.kept.sub': '공동 저금통에 넣은 돈: {amount}. 저금통이 없어져도 여기 남아요.',
 
   'together.join.title': '함께 예산 참여하기',
   'together.join.sub':
-    '누군가 6pm에서 저금통을 같이 쓰자고 초대했어요. Apple로 로그인해 참여하세요. 내 하루 기록은 내 폰에만 남아요.',
+    '누군가 SpendMate에서 저금통을 같이 쓰자고 초대했어요. Apple로 로그인해 참여하세요. 내 하루 기록은 내 폰에만 남아요.',
   'together.join.button': '참여',
   'together.join.expired': '만료된 초대예요. 새 링크를 요청하세요.',
   'together.join.used': '이미 사용된 초대예요. 새 링크를 요청하세요.',
@@ -78,7 +78,7 @@ export const koTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
     '이미 저금통을 함께 쓰고 있어요. 함께 예산에서 먼저 나간 다음 링크를 다시 여세요.',
   'together.join.missing': '이 초대 링크는 작동하지 않아요. 새 링크를 요청하세요.',
 
-  'together.error.offline': '6pm에 연결하지 못했어요. 바뀐 건 없어요.',
+  'together.error.offline': 'SpendMate에 연결하지 못했어요. 바뀐 건 없어요.',
   'together.error.failed': '처리되지 않았어요. 바뀐 건 없어요.',
   'together.ended': '함께 예산이 끝났어요. 넣은 돈 기록은 이 폰에 남아요.',
   'together.left': '함께 예산에서 나갔어요.',

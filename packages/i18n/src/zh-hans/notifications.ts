@@ -97,7 +97,7 @@ export const zhHansNotifications: { readonly [Key in keyof typeof enNotification
   'notify.settings.turnOn': '打开',
   'notify.settings.offInSettings': '已在设置中关闭',
   'notify.settings.offSub': '打开之前，什么都收不到。',
-  'notify.settings.kinds': '6pm 会发什么',
+  'notify.settings.kinds': 'SpendMate 会发什么',
   'notify.kind.close': '日结提醒',
   'notify.kind.close.sub': '每天 {time}，附上当天的消息',
   'notify.kind.payday': '发薪日',

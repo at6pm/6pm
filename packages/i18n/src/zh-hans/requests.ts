@@ -36,8 +36,8 @@ export const zhHansRequests: { readonly [Key in keyof typeof enRequests]: Entry 
   'request.remind.edit': '消息，可编辑',
   'request.remind.sendZalo': '用 Zalo 发送',
   'request.remind.send': '发送',
-  'request.remind.footZalo': '从你的 Zalo，以你的名义。6pm 从不给任何人发消息。',
-  'request.remind.foot': '从你的手机，以你的名义。6pm 从不给任何人发消息。',
+  'request.remind.footZalo': '从你的 Zalo，以你的名义。SpendMate 从不给任何人发消息。',
+  'request.remind.foot': '从你的手机，以你的名义。SpendMate 从不给任何人发消息。',
   'request.close.paid': '{name}付了{job}的钱。',
   'request.close.paidNoJob': '{name}已付款。',
   'request.close.byCode': '靠代码对上了。按纸条所写，是工作收入。',
@@ -77,6 +77,6 @@ export const zhHansRequests: { readonly [Key in keyof typeof enRequests]: Entry 
   'heldBack.type': '自己输入',
   'heldBack.typePlaceholder': '代扣金额',
   'heldBack.foot':
-    '客户为缴税扣下的钱不会进入你的每一天。6pm 把它记进你的年度，并列出谁还欠你凭证。',
+    '客户为缴税扣下的钱不会进入你的每一天。SpendMate 把它记进你的年度，并列出谁还欠你凭证。',
   'heldBack.pill': '被代扣税？加 10%',
 };

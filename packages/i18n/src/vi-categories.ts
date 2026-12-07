@@ -27,7 +27,7 @@ export const viCategories: { readonly [Key in keyof typeof enCategories]: Entry 
   'categories.edit.daily': 'Tính vào số tiêu mỗi ngày',
   'categories.edit.dailySub': 'Tắt với các khoản được hoàn lại, như chi cho công việc.',
   'categories.edit.delete': 'Xoá · các khoản chi chuyển sang {name}',
-  'categories.edit.locked': 'Có trong 6pm Max',
+  'categories.edit.locked': 'Có trong SpendMate Max',
   'categories.pack.free': 'Miễn phí · {count}',
   'categories.pack.max': 'MAX',
   'categories.pack.essentials': 'Cơ bản',

@@ -15,11 +15,11 @@ export const koAskChat: { readonly [Key in keyof typeof enAskChat]: Entry } = {
   'ask.chat.offTopic.soft': '그건 제 분야 밖이에요. 그래도 돈 얘기라면 전부 들어 줄게요.',
   'ask.chat.offTopic.cheeky': '그건 내 담당 아니야. 대신 네 돈이 어디로 갔는지 물어봐 👀',
   'ask.chat.offTopic.roast': '난 가계부지 검색 엔진이 아니야. 지출 얘기나 물어봐.',
-  'ask.chat.offTopic.plain': '6pm 속 내 돈에 관한 것만 도와드릴 수 있어요.',
+  'ask.chat.offTopic.plain': 'SpendMate 속 내 돈에 관한 것만 도와드릴 수 있어요.',
   'ask.chat.identity':
-    '저는 6pm 속 짝꿍이에요. 제가 드리는 숫자는 전부 내 지출을 바탕으로 이 폰에서 계산돼요. 저는 사람이 아니라 프로그램이에요.',
+    '저는 SpendMate 속 짝꿍이에요. 제가 드리는 숫자는 전부 내 지출을 바탕으로 이 폰에서 계산돼요. 저는 사람이 아니라 프로그램이에요.',
   'ask.chat.privacy':
-    '저는 은행 계좌를 볼 수 없어요. 6pm에 있는 것만 알고, 그건 폰에만 남아요. 질문을 읽을 땐 저희 서버가 질문과 카테고리·저금통 이름을 보고, 한마디를 쓸 땐 그 안에 들어갈 몇 가지 사실만 봐요.',
+    '저는 은행 계좌를 볼 수 없어요. SpendMate에 있는 것만 알고, 그건 폰에만 남아요. 질문을 읽을 땐 저희 서버가 질문과 카테고리·저금통 이름을 보고, 한마디를 쓸 땐 그 안에 들어갈 몇 가지 사실만 봐요.',
   'ask.chat.venting.soft': '마음이 많이 무겁겠어요. 혼자 짊어지지 않아도 돼요.',
   'ask.chat.venting.cheeky': '힘든 날이네. 숨 한번 쉬자: 숫자일 뿐, 판결이 아니야.',
   'ask.chat.venting.plain': '돈 스트레스는 진짜예요.',

@@ -14,7 +14,7 @@ export const enTogether = {
   'together.intro.sub':
     'Share a jar with the person you save with. You both add to it, and each of you sees who put in what. Your own days stay on your phone.',
   'together.intro.note':
-    'Sign in with Apple is only for Budget together. 6pm asks for your first name, never your email.',
+    'Sign in with Apple is only for Budget together. SpendMate asks for your first name, never your email.',
   'together.signIn.failed': 'Couldn’t sign in with Apple. Try again.',
   'together.signIn.unavailable': 'Sign in with Apple isn’t available on this iPhone.',
 
@@ -25,7 +25,7 @@ export const enTogether = {
   'together.paired.sub': { one: '1 shared jar', other: '{count} shared pots' },
   'together.invite': 'Invite someone',
   'together.invite.again': 'Send a new invite link',
-  'together.invite.message': 'Save with me on 6pm: {url}',
+  'together.invite.message': 'Save with me on SpendMate: {url}',
   'together.invite.note': 'An invite link works once, for 7 days.',
   'together.offline': 'Offline. This is what you saw last.',
 
@@ -62,7 +62,7 @@ export const enTogether = {
   'together.deleteAccount': 'Delete Budget together account',
   'together.deleteConfirm': 'Tap again to delete your account',
   'together.delete.note':
-    'Deletes your sign-in and everything you share, and tells Apple 6pm no longer uses your Apple ID. Your own days stay on this phone.',
+    'Deletes your sign-in and everything you share, and tells Apple SpendMate no longer uses your Apple ID. Your own days stay on this phone.',
   'together.kept.title': 'Kept on this iPhone',
   'together.kept.sub': 'What you put into shared pots: {amount}. It stays here when a jar is gone.',
 

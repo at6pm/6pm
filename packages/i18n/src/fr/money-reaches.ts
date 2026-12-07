@@ -52,7 +52,7 @@ export const frMoneyReaches: { readonly [Key in keyof typeof enMoneyReaches]: En
   'onboarding.line.payDay6': 'Le dimanche. Noté.',
   'onboarding.line.payTwice': 'Deux fois par mois. Noté.',
   'onboarding.landed.title': 'Il arrive quand il arrive',
-  'onboarding.landed.sub': 'Rien à saisir. 6pm compte l’argent quand il arrive.',
+  'onboarding.landed.sub': 'Rien à saisir. SpendMate compte l’argent quand il arrive.',
   'onboarding.landed.slipIn': 'ENTRÉE',
   'onboarding.landed.slipNotYet': 'PAS ENCORE',
   'onboarding.landed.billsFirst': 'D’ABORD LES FACTURES',

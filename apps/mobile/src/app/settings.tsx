@@ -1,7 +1,9 @@
+import type { Href } from 'expo-router';
 import * as Application from 'expo-application';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Text, View } from 'react-native';
+import { Platform, ScrollView, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { oklchSrgbHex } from '@6pm/theme';
 
@@ -14,6 +16,7 @@ import { settingsActions } from '../data/settings-actions';
 import { cancelCloseReminder } from '../features/onboarding/close-reminder';
 import { reloadNotificationSettings } from '../features/reminders/notification-prefs';
 import { useReminderPermission } from '../features/reminders/reminder-permission';
+import { UpdateSettingsRow } from '../features/updates/update-host';
 import { BackupRow } from '../features/backup/backup-row';
 import { currencyName } from '../features/currency/currency-choices';
 import { AiSettingsRow } from '../features/privacy/ai-settings-row';
@@ -38,7 +41,6 @@ import { TravelSettingsRow } from '../features/travel/travel-row';
 import { useI18n } from '../i18n/i18n';
 import { homeCurrencyOf } from '../money/use-money-format';
 import { haptics } from '../ui/haptics';
-import { SheetScreen } from '../ui/navigation/sheet-screen';
 import { PressScale } from '../ui/primitives/press-scale';
 import { useToast } from '../ui/toast/toast-host';
 import { useTheme } from '../ui/theme/theme';
@@ -50,6 +52,7 @@ const ARM_MS = 3000;
 
 export default function Settings() {
   const router = useRouter();
+  const safe = useSafeAreaInsets();
   const { palette } = useTheme();
   const { t, language, setLanguage } = useI18n();
   const tr = (vi: string, en: string) => language === 'vi' ? vi : en;
@@ -107,7 +110,60 @@ export default function Settings() {
   const openMax = () => router.push({ pathname: '/max', params: { from: 'looks' } });
 
   return (
-    <SheetScreen title={t('home.settings')} gap={26}>
+    <View style={{
+      flex: 1,
+      paddingTop: safe.top,
+      backgroundColor: palette.sheetSolid,
+    }}>
+      <View style={{
+        height: 56,
+        paddingHorizontal: 16,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderBottomWidth: 0.5,
+        borderBottomColor: palette.hair,
+      }}>
+        <Text
+          numberOfLines={1}
+          style={{ ...body(18, 650), color: palette.ink }}
+        >
+          {t('home.settings')}
+        </Text>
+
+        <PressScale
+          accessibilityRole="button"
+          onPress={() => {
+            haptics.tap();
+            if (router.canGoBack()) router.back();
+            else router.replace('/');
+          }}
+          style={{
+            position: 'absolute',
+            right: 16,
+            minHeight: 44,
+            justifyContent: 'center',
+            paddingHorizontal: 6,
+          }}
+        >
+          <Text style={{ ...body(16, 650), color: palette.ink }}>
+            {t('common.done')}
+          </Text>
+        </PressScale>
+      </View>
+
+      <ScrollView
+        style={{ flex: 1 }}
+        showsVerticalScrollIndicator={false}
+        contentInsetAdjustmentBehavior="never"
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{
+          paddingHorizontal: 16,
+          paddingTop: 16,
+          paddingBottom: safe.bottom + 24,
+          gap: 26,
+        }}
+      >
       <SettingsSection title={tr('Quản lý tài chính', 'Money management')}>
         <SettingRow
           first
@@ -122,8 +178,8 @@ export default function Settings() {
         />
         <SettingRow
           icon="receipt_long"
-          label={tr('Hóa đơn cố định', 'Recurring bills')}
-          onPress={() => router.push('/budget-plan')}
+          label={t('plan.fixedBills.title')}
+          onPress={() => router.push('/fixed-bills' as Href)}
         />
         <SettingRow
           icon="payments"
@@ -151,7 +207,7 @@ export default function Settings() {
         {tr('Cá nhân hóa', 'Personalization')}
       </Text>
 
-      <SettingsLookCard onPress={() => router.replace('/looks')} />
+      <SettingsLookCard onPress={() => router.push('/looks')} />
 
       <CompanionCard
         persona={plan.persona}
@@ -257,6 +313,12 @@ export default function Settings() {
         />
       </SettingsSection>
 
+      {Platform.OS === 'ios' ? (
+        <SettingsSection title={t('update.section')}>
+          <UpdateSettingsRow />
+        </SettingsSection>
+      ) : null}
+
       <SettingsMaxCard onPress={openMax} />
       <MaxCodesSection />
 
@@ -292,6 +354,7 @@ export default function Settings() {
           })}
         </Text>
       </View>
-    </SheetScreen>
+    </ScrollView>
+    </View>
   );
 }

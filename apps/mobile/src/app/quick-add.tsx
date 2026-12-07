@@ -42,6 +42,8 @@ import { ticketStamp } from '../features/quick-add/ticket-stamp';
 import { useLixiEntry } from '../features/quick-add/use-lixi-entry';
 import { useMoneyInFace } from '../features/quick-add/use-money-in-face';
 import { CASH_WALLET } from '../features/quick-add/wallet-options';
+import { useWalletOptions } from '../features/quick-add/use-wallet-options';
+import { ChoiceMenu } from '../ui/primitives/choice-menu';
 import { WhoFrom } from '../features/quick-add/who-from';
 import { QuickVoicePanel } from '../features/voice/quick-voice';
 import { useVoiceEntry } from '../features/voice/use-voice-entry';
@@ -153,7 +155,13 @@ export default function QuickAdd() {
   const [note, setNote] = useState('');
   const [sender, setSender] = useState('');
   const senderField = useRef<ComponentRef<typeof TextInput>>(null);
-  const [wallet] = useState(CASH_WALLET);
+  const [wallet, setWallet] = useState(CASH_WALLET);
+  const wallets = useWalletOptions(wallet);
+  const selectedWallet = wallets.find(w => w.value === wallet);
+  const walletChoices = wallets.map(w => ({
+    key: w.value,
+    label: w.label,
+  }));
   // Opened from a jar's "Spend from it", that jar is already picked.
   const [fromPot, setFromPot] = useState<string | null>(() =>
     params.fromPot && snap.pots.some((p) => p.id === params.fromPot) ? params.fromPot : null,
@@ -163,6 +171,7 @@ export default function QuickAdd() {
   const { height: screen } = useWindowDimensions();
   const { top: safeTop, bottom: safeBottom } = useSafeAreaInsets();
   const [headerHeight, setHeaderHeight] = useState(60);
+  const [footerHeight, setFooterHeight] = useState(320);
   // What the user taught 6pm: typing a merchant it knows picks that merchant's category.
   const [rules, setRules] = useState<readonly MerchantRuleRow[]>([]);
   useEffect(() => {
@@ -196,7 +205,11 @@ export default function QuickAdd() {
     categories: snap.categories,
     rules,
     // Spoken amounts are in the home currency; the currency key still flips to the trip's after.
-    setKeys: (next) => setKeys((k) => (k.foreign ? { ...next, foreign: k.foreign } : next)),
+    setKeys: (next) => {
+      setCalculation(null);
+      setCalcError(false);
+      setKeys((k) => (k.foreign ? { ...next, foreign: k.foreign } : next));
+    },
     setNote,
     setPicked,
   });
@@ -480,13 +493,70 @@ export default function QuickAdd() {
     />
   );
 
+  const walletPicker = (
+    <ChoiceMenu
+      label={selectedWallet?.label ?? wallet}
+      choices={walletChoices}
+      selected={wallet}
+      onSelect={(value) => {
+        haptics.tick();
+        setWallet(value);
+      }}
+    >
+      <View style={{
+        minHeight: 42,
+        borderRadius: 16,
+        paddingHorizontal: 14,
+        backgroundColor: palette.chipBg,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+      }}>
+        <Symbol
+          name={selectedWallet?.icon ?? 'payments'}
+          size={20}
+          color={palette.ink}
+        />
+        <Text
+          numberOfLines={1}
+          style={{
+            ...body(14, 600),
+            color: palette.ink,
+            flex: 1,
+          }}
+        >
+          {selectedWallet?.label ?? wallet}
+        </Text>
+        <Text style={{
+          ...body(14),
+          color: palette.inkSoft,
+        }}>
+          ▾
+        </Text>
+      </View>
+    </ChoiceMenu>
+  );
+
+  const footerBottom = edge.drawn
+    ? Math.max(22, safeBottom + 8)
+    : Platform.OS === 'android'
+      ? Math.max(22 - safeBottom, 8)
+      : 22;
+
   return (
     <EdgeSheet sheet={edge}>
       {header}
       {/* The sheet is as tall as this; past the tallest sheet (a small phone, the largest text)
           it scrolls instead of cutting off Keep. */}
       <EdgeSheetScroll
-        style={{ maxHeight: Math.max(0, screen - safeTop - headerHeight) }}
+        style={{
+          flexShrink: 1,
+          maxHeight: Math.max(
+            0,
+            screen - safeTop - headerHeight
+              - (mode === 'envelopes' ? 0 : footerHeight),
+          ),
+        }}
         alwaysBounceVertical={false}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
@@ -495,16 +565,13 @@ export default function QuickAdd() {
           paddingHorizontal: 16,
           // Standing on the bottom edge, Keep stays clear of the home indicator; on Android the
           // sheet already keeps its navigation bar clear, so 8 more is all it takes.
-          paddingBottom: edge.drawn
-            ? Math.max(22, safeBottom + 8)
-            : Platform.OS === 'android'
-              ? Math.max(22 - safeBottom, 8)
-              : 22,
+          paddingBottom: mode === 'envelopes' ? footerBottom : 12,
           gap: 14,
         }}
       >
         {mode === 'envelopes' ? (
           <>
+            {walletPicker}
             <LixiMode
               given={lixi.lixi.given}
               count={lixi.lixi.count}
@@ -550,6 +617,7 @@ export default function QuickAdd() {
                 <TicketFlip face={face} out={spendTicket} into={inTicket} />
               </Animated.View>
             </TicketWithPrint>
+            {walletPicker}
             {pickingDate ? (
               <View style={{
                 backgroundColor: palette.chipBg,
@@ -623,6 +691,21 @@ export default function QuickAdd() {
                 </View>
               }
             />
+
+          </>
+        )}
+      </EdgeSheetScroll>
+      {mode !== 'envelopes' ? (
+        <View
+          onLayout={(e) => setFooterHeight(e.nativeEvent.layout.height)}
+          style={{
+            flexShrink: 0,
+            paddingTop: 8,
+            paddingHorizontal: 16,
+            paddingBottom: footerBottom,
+            backgroundColor: palette.sheetSolid,
+          }}
+        >
             <QuickKeypad
               onKey={(key) => {
                 voice.forgetHeard();
@@ -654,9 +737,8 @@ export default function QuickAdd() {
               onVoiceMain={voice.tapMain}
               micOff={face === 'in'}
             />
-          </>
-        )}
-      </EdgeSheetScroll>
+        </View>
+      ) : null}
     </EdgeSheet>
   );
 }

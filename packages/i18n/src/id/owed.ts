@@ -56,7 +56,7 @@ export const idOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.ask.message':
     'Bagianmu untuk {spend} {amount}. Pindai kodenya di aplikasi bankmu untuk membayarku kembali.',
   'owed.ask.messagePlain': 'Bagianmu untuk {spend} {amount}.',
-  'owed.ask.madeWith': 'dibuat dengan 6pm',
+  'owed.ask.madeWith': 'dibuat dengan SpendMate',
   'owed.ask.noAccount': 'Dibayar ke mana? Tambahkan rekeningmu dulu.',
   'owed.ask.badAccount': 'Rekening ini tidak bisa membuat VietQR. Periksa di Pengaturan.',
 

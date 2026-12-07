@@ -9,7 +9,7 @@ export const zhHansQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry 
   'quick.tool.jar': '从罐子里',
   'quick.tool.noJar': '不从罐子里',
   'quick.todayStays': '今天仍是{amount}',
-  'quick.in.ticket': '6pm · 进账',
+  'quick.in.ticket': 'SpendMate · 进账',
   'quick.in.whoFrom': '谁给的',
   'quick.in.name': '名字',
   'quick.in.who': '是谁给的？',

@@ -6,7 +6,7 @@
 export const enCaptureAlerts = {
   'native.intents.catchAlert.title': 'Catch a bank alert',
   'native.intents.catchAlert.description':
-    'Reads a bank or wallet notification on your iPhone and leaves the money that moved in 6pm’s Inbox. Codes, failed payments and promotions are skipped.',
+    'Reads a bank or wallet notification on your iPhone and leaves the money that moved in SpendMate’s Inbox. Codes, failed payments and promotions are skipped.',
   'native.intents.catchAlert.alertTitle': 'Title',
   'native.intents.catchAlert.subtitle': 'Subtitle',
   'native.intents.catchAlert.body': 'Body',
@@ -33,7 +33,7 @@ export const enCaptureAlerts = {
   'capture.alerts.skip.balance': 'balance notice, skipped',
   'capture.alerts.skip.security': 'security notice, skipped',
   'capture.alerts.skip.unread': 'not a payment, skipped',
-  'capture.alerts.actionAdd': 'Get the 6pm shortcut',
+  'capture.alerts.actionAdd': 'Get the SpendMate shortcut',
   'capture.alerts.actionOpen': 'Open Shortcuts',
 
   'capture.walk.alerts.s1Title': 'Open Automation and tap +',
@@ -54,9 +54,9 @@ export const enCaptureAlerts = {
   'capture.walk.alerts.s6Title': 'Try it',
   'capture.walk.alerts.s6Body':
     'Pay a little from one of those apps. When its alert arrives, the payment is in your Inbox.',
-  'capture.walk.alerts.l1Title': 'Add the 6pm shortcut',
+  'capture.walk.alerts.l1Title': 'Add the SpendMate shortcut',
   'capture.walk.alerts.l1Body':
-    'Tap “Get the 6pm shortcut”, then Add Shortcut. It’s called “Catch a bank alert”.',
+    'Tap “Get the SpendMate shortcut”, then Add Shortcut. It’s called “Catch a bank alert”.',
   'capture.walk.alerts.l2Title': 'Turn the automation on',
   'capture.walk.alerts.l2Body':
     'Open it in Shortcuts and tap › on the trigger. Turn Automation on and leave Notify off, so alerts are caught quietly. Going back saves it.',
@@ -64,9 +64,9 @@ export const enCaptureAlerts = {
     'Open it in Shortcuts, tap App at the top and pick your bank, then + for each other bank and wallet.',
   'capture.walk.alerts.l3Title': 'Send a test alert',
   'capture.walk.alerts.l3Body':
-    'Come back to 6pm and tap “Send a test alert”. 6pm sends itself one and tells you when it arrives.',
+    'Come back to SpendMate and tap “Send a test alert”. SpendMate sends itself one and tells you when it arrives.',
   'capture.walk.alerts.addBank':
-    'Your bank isn’t on the shortcut’s list? Open it and tap + on the trigger to add its app. If iOS then empties the list, add 6pm and each bank you use again with +.',
+    'Your bank isn’t on the shortcut’s list? Open it and tap + on the trigger to add its app. If iOS then empties the list, add SpendMate and each bank you use again with +.',
   'capture.walk.alerts.mistake1':
     'Title, Body or Date left empty. Tap each and pick the Notification’s own, or alerts log nothing.',
   'capture.walk.alerts.mistake2':
@@ -76,7 +76,7 @@ export const enCaptureAlerts = {
   'capture.walk.alerts.linkedMistake1':
     'Automation left off. The shortcut arrives switched off: open it, tap › on the trigger and turn Automation on.',
   'capture.walk.alerts.linkedMistake3':
-    '6pm taken off the trigger. The test alert only arrives with 6pm among its apps: add it back with +.',
+    'SpendMate taken off the trigger. The test alert only arrives with SpendMate among its apps: add it back with +.',
 
   'capture.walk.ios.notification': 'Notification',
   'capture.walk.ios.notificationEx': '“When I receive a notification from News”',
@@ -108,24 +108,24 @@ export const enCaptureAlerts = {
   'capture.backTap.time': 'Thirty seconds, once',
   'capture.backTap.step1': 'Open Settings, then Accessibility, Touch, Back Tap',
   'capture.backTap.step1Chip': 'Back Tap',
-  'capture.backTap.step2': 'Choose Double Tap, then Quick add from 6pm',
+  'capture.backTap.step2': 'Choose Double Tap, then Quick add from SpendMate',
   'capture.backTap.step2Chip': 'Double Tap → Quick add',
   'capture.backTap.step3': 'Tap the back of your iPhone twice. Quick add opens',
   'capture.backTap.step3Chip': 'Quick add',
   'capture.backTap.tip':
-    'Don’t see Quick add? In Shortcuts, tap +, add 6pm’s Quick add and save it. Triple Tap works too.',
+    'Don’t see Quick add? In Shortcuts, tap +, add SpendMate’s Quick add and save it. Triple Tap works too.',
   'capture.walk.ios.notificationSubtitle': 'Notification › Subtitle',
   'capture.walk.ios.notify': 'Notify',
   'capture.walk.ios.cancel': 'Cancel',
 
   // Android: letting 6pm keep running, and bank alerts paused while access is off.
   'capture.alerts.keepRunning':
-    'Let 6pm keep running, so alerts still arrive while your phone sleeps. Some phones call this Autostart or Background activity.',
-  'capture.alerts.keepRunningChip': 'Battery → 6pm',
+    'Let SpendMate keep running, so alerts still arrive while your phone sleeps. Some phones call this Autostart or Background activity.',
+  'capture.alerts.keepRunningChip': 'Battery → SpendMate',
   'capture.alerts.keepRunningOpen': 'Open battery settings',
   'capture.alerts.paused.title': 'Bank alerts are paused',
   'capture.alerts.paused.body':
-    '6pm can’t see your notifications. Turn access back on and your payments log themselves again.',
+    'SpendMate can’t see your notifications. Turn access back on and your payments log themselves again.',
   'capture.alerts.paused.action': 'Turn access back on',
   // The iPhone guide in three steps: add the shortcut, turn Automation on, send a test.
   'capture.alerts.steps.headline': 'Your spending logs itself from your bank’s alerts.',
@@ -135,7 +135,7 @@ export const enCaptureAlerts = {
   'capture.alerts.steps.onTitle': 'Turn on Automation',
   'capture.alerts.steps.onLine': 'Open it, tap ›, turn on Automation.',
   'capture.alerts.steps.testTitle': 'Check it works',
-  'capture.alerts.steps.testLine': '6pm sends itself a test. Nothing is logged.',
+  'capture.alerts.steps.testLine': 'SpendMate sends itself a test. Nothing is logged.',
   'capture.alerts.steps.privacy': 'Long numbers are hidden from our server.',
   'capture.alerts.steps.privacyDevice': 'Alerts are read on this iPhone only.',
   'capture.alerts.steps.done': 'Done',

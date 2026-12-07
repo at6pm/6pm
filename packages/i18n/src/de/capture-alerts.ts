@@ -60,9 +60,9 @@ export const deCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
     'Öffne ihn in Kurzbefehle, tippe oben auf „App“ und wähl deine Bank, dann + für jede weitere Bank und E-Wallet.',
   'capture.walk.alerts.l3Title': 'Eine Testmitteilung senden',
   'capture.walk.alerts.l3Body':
-    'Geh zurück zu 6pm und tippe auf „Testmitteilung senden“. 6pm schickt sich selbst eine und sagt dir, wenn sie ankommt.',
+    'Geh zurück zu SpendMate und tippe auf „Testmitteilung senden“. SpendMate schickt sich selbst eine und sagt dir, wenn sie ankommt.',
   'capture.walk.alerts.addBank':
-    'Deine Bank steht nicht in der Liste des Kurzbefehls? Öffne ihn und tippe beim Auslöser auf +, um ihre App hinzuzufügen. Leert iOS danach die Liste, füg 6pm und jede deiner Banken mit + wieder hinzu.',
+    'Deine Bank steht nicht in der Liste des Kurzbefehls? Öffne ihn und tippe beim Auslöser auf +, um ihre App hinzuzufügen. Leert iOS danach die Liste, füg SpendMate und jede deiner Banken mit + wieder hinzu.',
   'capture.walk.alerts.mistake1':
     '„Titel“, „Inhalt“ oder „Datum“ leer gelassen. Tippe jeweils darauf und wähl den Wert der Mitteilung, sonst wird nichts erfasst.',
   'capture.walk.alerts.mistake2':
@@ -72,7 +72,7 @@ export const deCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.walk.alerts.linkedMistake1':
     '„Automation“ ist noch aus. Der Kurzbefehl kommt ausgeschaltet an: Öffne ihn, tippe beim Auslöser auf › und schalte „Automation“ ein.',
   'capture.walk.alerts.linkedMistake3':
-    '6pm wurde aus dem Auslöser entfernt. Die Testmitteilung kommt nur an, wenn 6pm bei seinen Apps steht: Füg es mit + wieder hinzu.',
+    'SpendMate wurde aus dem Auslöser entfernt. Die Testmitteilung kommt nur an, wenn SpendMate bei seinen Apps steht: Füg es mit + wieder hinzu.',
   'capture.walk.ios.notification': 'Mitteilung',
   'capture.walk.ios.notificationEx': '„Wenn ich eine Mitteilung von News erhalte“',
   'capture.walk.ios.whenNotified': 'Wenn ich eine Mitteilung erhalte von',
@@ -102,24 +102,24 @@ export const deCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.backTap.step1':
     'Öffne „Einstellungen“, dann „Bedienungshilfen“, „Tippen“, „Auf Rückseite tippen“',
   'capture.backTap.step1Chip': 'Auf Rückseite tippen',
-  'capture.backTap.step2': 'Wähl „Doppeltippen“, dann „Schnell erfassen“ von 6pm',
+  'capture.backTap.step2': 'Wähl „Doppeltippen“, dann „Schnell erfassen“ von SpendMate',
   'capture.backTap.step2Chip': 'Doppeltippen → Schnell erfassen',
   'capture.backTap.step3': 'Tippe zweimal auf die iPhone-Rückseite. „Schnell erfassen“ öffnet sich',
   'capture.backTap.step3Chip': 'Schnell erfassen',
   'capture.backTap.tip':
-    'Kein „Schnell erfassen“ zu sehen? Tippe in Kurzbefehle auf +, füge „Schnell erfassen“ von 6pm hinzu und sichere. „Dreifachtippen“ geht auch.',
+    'Kein „Schnell erfassen“ zu sehen? Tippe in Kurzbefehle auf +, füge „Schnell erfassen“ von SpendMate hinzu und sichere. „Dreifachtippen“ geht auch.',
   'capture.walk.ios.notificationSubtitle': 'Mitteilung › Untertitel',
   'capture.walk.ios.notify': 'Mitteilen',
   'capture.walk.ios.cancel': 'Abbrechen',
 
   // Android: letting 6pm keep running, and bank alerts paused while access is off.
   'capture.alerts.keepRunning':
-    'Lass 6pm weiterlaufen, damit Mitteilungen auch ankommen, während dein Handy schläft. Manche Handys nennen das Autostart oder Hintergrundaktivität.',
-  'capture.alerts.keepRunningChip': 'Akku → 6pm',
+    'Lass SpendMate weiterlaufen, damit Mitteilungen auch ankommen, während dein Handy schläft. Manche Handys nennen das Autostart oder Hintergrundaktivität.',
+  'capture.alerts.keepRunningChip': 'Akku → SpendMate',
   'capture.alerts.keepRunningOpen': 'Akku-Einstellungen öffnen',
   'capture.alerts.paused.title': 'Bankmitteilungen sind pausiert',
   'capture.alerts.paused.body':
-    '6pm sieht deine Mitteilungen nicht mehr. Erlaub den Zugriff wieder, dann tragen sich deine Zahlungen wieder von selbst ein.',
+    'SpendMate sieht deine Mitteilungen nicht mehr. Erlaub den Zugriff wieder, dann tragen sich deine Zahlungen wieder von selbst ein.',
   'capture.alerts.paused.action': 'Zugriff wieder erlauben',
   'capture.alerts.steps.headline':
     'Deine Ausgaben tragen sich selbst ein, aus den Mitteilungen deiner Bank.',
@@ -130,7 +130,7 @@ export const deCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.alerts.steps.onLine': 'Öffne ihn, tippe auf ›, schalte Automation ein.',
   'capture.alerts.steps.testTitle': 'Prüfen, ob es klappt',
   'capture.alerts.steps.testLine':
-    '6pm schickt sich selbst eine Testmitteilung. Nichts wird eingetragen.',
+    'SpendMate schickt sich selbst eine Testmitteilung. Nichts wird eingetragen.',
   'capture.alerts.steps.privacy': 'Lange Nummern bleiben vor unserem Server verdeckt.',
   'capture.alerts.steps.privacyDevice': 'Mitteilungen werden nur auf diesem iPhone gelesen.',
   'capture.alerts.steps.done': 'Erledigt',

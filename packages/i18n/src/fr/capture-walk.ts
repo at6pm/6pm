@@ -49,18 +49,18 @@ export const frCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
     'Le transfert ne se règle pas dans l’app Gmail. Dans Gmail sur le Web, clique sur la roue dentée, puis Voir tous les paramètres.',
   'capture.walk.email.s2Title': 'Transfert et POP/IMAP',
   'capture.walk.email.s2Body': 'Ouvre cet onglet et clique sur Ajouter une adresse de transfert.',
-  'capture.walk.email.s3Title': 'Colle ton adresse 6pm',
+  'capture.walk.email.s3Title': 'Colle ton adresse SpendMate',
   'capture.walk.email.s3Body':
     'Copie-la avec le bouton ci-dessous, colle-la, puis Suivant et Continuer.',
-  'capture.walk.email.s4Title': 'Saisis le code que 6pm t’affiche',
+  'capture.walk.email.s4Title': 'Saisis le code que SpendMate t’affiche',
   'capture.walk.email.s4Body':
-    'Gmail envoie une confirmation à ton adresse 6pm, et 6pm t’affiche le code. Tape-le à côté de Valider.',
+    'Gmail envoie une confirmation à ton adresse SpendMate, et SpendMate t’affiche le code. Tape-le à côté de Valider.',
   'capture.walk.email.s5Title': 'Crée un filtre pour les tickets',
   'capture.walk.email.s5Body':
     'Ne transfère pas tout. Ouvre les options de recherche et mets les expéditeurs de tes tickets dans De.',
-  'capture.walk.email.s6Title': 'Transfère-les à 6pm',
+  'capture.walk.email.s6Title': 'Transfère-les à SpendMate',
   'capture.walk.email.s6Body':
-    'Clique sur Créer un filtre, coche Transférer à, choisis ton adresse 6pm, puis Créer un filtre à nouveau.',
+    'Clique sur Créer un filtre, coche Transférer à, choisis ton adresse SpendMate, puis Créer un filtre à nouveau.',
   'capture.walk.email.otherTitle': 'Autres messageries',
   'capture.walk.email.outlook': 'Outlook.com',
   'capture.walk.email.outlook1': 'Sur le Web, ouvre Paramètres, puis Courrier, puis Règles.',
@@ -76,7 +76,7 @@ export const frCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.share.s1Title': 'Ouvre le ticket dans ton app bancaire',
   'capture.walk.share.s1Body':
     'L’écran qui suit un virement, ou un ticket de ton historique. Touche Partager.',
-  'capture.walk.share.s2Title': 'Touche 6pm',
+  'capture.walk.share.s2Title': 'Touche SpendMate',
   'capture.walk.share.s2Body':
     'Fais défiler la rangée d’apps s’il n’y est pas. Tu peux aussi partager une ou plusieurs photos de tickets.',
   'capture.walk.share.s3Title': 'Vérifie et confirme',

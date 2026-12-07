@@ -19,7 +19,7 @@ export const idAskChat: { readonly [Key in keyof typeof enAskChat]: Entry } = {
   'ask.chat.identity':
     'Aku temanmu di 6pm. Setiap angka yang kuberikan dihitung di ponselmu, dari pengeluaranmu sendiri. Aku program, bukan manusia.',
   'ask.chat.privacy':
-    'Aku tidak bisa melihat rekening bankmu. Aku hanya tahu yang ada di 6pm, dan itu tetap di ponselmu. Untuk membaca pertanyaan, server kami melihat pertanyaannya serta nama kategori dan toplesmu; untuk menyusun satu kalimat, hanya beberapa fakta di dalamnya.',
+    'Aku tidak bisa melihat rekening bankmu. Aku hanya tahu yang ada di SpendMate, dan itu tetap di ponselmu. Untuk membaca pertanyaan, server kami melihat pertanyaannya serta nama kategori dan toplesmu; untuk menyusun satu kalimat, hanya beberapa fakta di dalamnya.',
   'ask.chat.venting.soft': 'Kedengarannya berat. Kamu nggak menanggungnya sendirian.',
   'ask.chat.venting.cheeky': 'Lagi berat, ya. Tarik napas: ini cuma angka, bukan vonis.',
   'ask.chat.venting.plain': 'Stres soal uang itu nyata.',

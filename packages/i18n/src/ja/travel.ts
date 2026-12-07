@@ -23,9 +23,9 @@ export const jaTravel: { readonly [Key in keyof typeof enTravel]: Entry } = {
   'travel.quick.currency': '通貨を切り替え',
   // A đồng home: Vietnamese banks pay the region's QRs. Any other home pays the local way.
   'travel.scan.body':
-    '銀行アプリで支払ってください。ほとんどのベトナムの銀行で使えます。6pmは{symbol}で記録し、下に₫を表示します。',
+    '銀行アプリで支払ってください。ほとんどのベトナムの銀行で使えます。SpendMateは{symbol}で記録し、下に₫を表示します。',
   'travel.scan.bodyAway':
-    '現地のいつもの方法で支払ってください。6pmは{symbol}で記録し、下に{home}を表示します。',
+    '現地のいつもの方法で支払ってください。SpendMateは{symbol}で記録し、下に{home}を表示します。',
   'travel.scan.keep': '支払い済み · {amount}を残す',
   'travel.scan.logIn': '{symbol}で記録',
 };

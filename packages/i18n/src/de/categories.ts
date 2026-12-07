@@ -35,7 +35,7 @@ export const deCategories: { readonly [Key in keyof typeof enCategories]: Entry 
   'categories.edit.daily': 'Zählt zu deiner Tageszahl',
   'categories.edit.dailySub': 'Aus für Kosten, die du erstattet bekommst, etwa für die Arbeit.',
   'categories.edit.delete': 'Löschen · Ausgaben wandern zu {name}',
-  'categories.edit.locked': 'Gibt’s mit 6pm Max',
+  'categories.edit.locked': 'Gibt’s mit SpendMate Max',
   'categories.pack.free': 'Gratis · {count}',
   'categories.pack.max': 'MAX',
   'categories.pack.essentials': 'Das Wichtigste',

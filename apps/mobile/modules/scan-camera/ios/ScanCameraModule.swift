@@ -62,6 +62,18 @@ public class ScanCameraModule: Module {
       try KeptPhoto.prepare(folder: ScanCameraModule.fileURL(uri))
     }
 
+    AsyncFunction("makeThumbnail") {
+      (from: String, to: String, pixels: Int) async throws in
+      let source = try ScanCameraModule.fileURL(from)
+      let target = try ScanCameraModule.fileURL(to)
+
+      try await Task.detached(priority: .utility) {
+        try KeptPhoto.thumbnail(
+          from: source, to: target, pixels: pixels
+        )
+      }.value
+    }
+
     View(ScanCameraView.self) {
       Events("onCode", "onReceipt", "onRunning")
 

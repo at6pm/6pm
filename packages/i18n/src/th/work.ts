@@ -17,7 +17,7 @@ export const thWork: { readonly [Key in keyof typeof enWork]: Entry } = {
   'work.key.always': 'เป็นงานเสมอ',
   'work.key.alwaysSub': 'เข้ามาก็ประทับเลย',
   'work.key.sometimes': 'บางครั้ง',
-  'work.key.sometimesSub': '6pm ถาม แตะครั้งเดียว',
+  'work.key.sometimesSub': 'SpendMate ถาม แตะครั้งเดียว',
   'work.key.never': 'ไม่เลย',
   'work.key.neverSub': 'ไม่ถาม',
   'work.close.hint': 'ปัดขวาเพื่อเก็บ · แตะตราประทับถ้าเป็นค่างาน',

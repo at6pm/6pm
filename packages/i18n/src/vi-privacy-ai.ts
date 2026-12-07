@@ -2,7 +2,7 @@ import type { Entry } from './catalogue-types';
 import type { enPrivacyAi } from './en-privacy-ai';
 
 export const viPrivacyAi: { readonly [Key in keyof typeof enPrivacyAi]: Entry } = {
-  'privacy.ai.title': '6pm nên suy nghĩ ở đâu?',
+  'privacy.ai.title': 'SpendMate nên suy nghĩ ở đâu?',
   'privacy.ai.sub':
     'Nơi xử lý câu hỏi và lời của bạn đồng hành. Đổi lại lúc nào cũng được trong Cài đặt.',
   'privacy.ai.server.title': 'Trên máy chủ, với Claude',

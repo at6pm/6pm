@@ -104,6 +104,7 @@ export const TabBar = memo(function TabBar({
     () =>
       Gesture.Pan()
         .activeOffsetX([-8, 8])
+        .failOffsetY([-10, 10])
         .onStart(() => {
           scrubIndex.set(activeShared.get());
           scrubbing.set(withTiming(1, { duration: 250 }));
@@ -132,7 +133,7 @@ export const TabBar = memo(function TabBar({
     const segment = segmentAt(barWidth.get(), barMin.get());
     return {
       width: segment,
-      height: 44 + SHRINK * (1 - barMin.get()),
+      height: 56 - SHRINK * barMin.get(),
       transform: [
         { translateX: 4 + segment * index.get() },
         { scaleX: 1 + 0.05 * scrubbing.get() },
@@ -196,7 +197,7 @@ export const TabBar = memo(function TabBar({
                 k={k}
                 on={k === highlighted}
                 selected={tab === active}
-                label={tab === 'plan' ? 'Báo cáo' : t(TAB_META[tab].label)}
+                label={tab === 'plan' ? t('tabs.report') : t(TAB_META[tab].label)}
                 icon={TAB_META[tab].icon}
                 ink={palette.ink}
                 barMin={barMin}
@@ -268,7 +269,18 @@ function TabButton({
         >
           <Symbol name={icon} size={24} fill={on ? 1 : 0} weight={on ? 500 : 400} color={ink} />
           <Animated.View style={[{ height: 14, overflow: 'hidden' }, caption]}>
-            <Text style={{ ...body(10.5, 600), lineHeight: 14, color: ink }}>{label}</Text>
+            <Text
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              style={{
+                ...body(10.5, 600),
+                lineHeight: 14,
+                color: ink,
+                textAlign: 'center',
+              }}
+            >
+              {label}
+            </Text>
           </Animated.View>
         </Animated.View>
       </Pressable>

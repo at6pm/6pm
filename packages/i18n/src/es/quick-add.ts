@@ -9,7 +9,7 @@ export const esQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = 
   'quick.tool.jar': 'De un bote',
   'quick.tool.noJar': 'No de un bote',
   'quick.todayStays': 'HOY SIGUE {amount}',
-  'quick.in.ticket': '6pm · Dinero que entra',
+  'quick.in.ticket': 'SpendMate · Dinero que entra',
   'quick.in.whoFrom': 'De quién',
   'quick.in.name': 'Nombre',
   'quick.in.who': '¿De quién es?',

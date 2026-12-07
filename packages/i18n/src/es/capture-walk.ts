@@ -50,18 +50,18 @@ export const esCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
     'El reenvío no se puede configurar en la app de Gmail. En Gmail para web, haz clic en la rueda dentada y luego en Ver todos los ajustes.',
   'capture.walk.email.s2Title': 'Reenvío y correo POP/IMAP',
   'capture.walk.email.s2Body': 'Abre esa pestaña y haz clic en Añadir una dirección de reenvío.',
-  'capture.walk.email.s3Title': 'Pega tu dirección de 6pm',
+  'capture.walk.email.s3Title': 'Pega tu dirección de SpendMate',
   'capture.walk.email.s3Body':
     'Cópiala con el botón de abajo, pégala y luego Siguiente y Continuar.',
-  'capture.walk.email.s4Title': 'Escribe el código que te muestra 6pm',
+  'capture.walk.email.s4Title': 'Escribe el código que te muestra SpendMate',
   'capture.walk.email.s4Body':
-    'Gmail envía una confirmación a tu dirección de 6pm y 6pm te muestra el código. Escríbelo junto a Verificar.',
+    'Gmail envía una confirmación a tu dirección de SpendMate y SpendMate te muestra el código. Escríbelo junto a Verificar.',
   'capture.walk.email.s5Title': 'Crea un filtro para los recibos',
   'capture.walk.email.s5Body':
     'No lo reenvíes todo. Abre las opciones de búsqueda y pon en De los remitentes de tus recibos.',
-  'capture.walk.email.s6Title': 'Reenvíalo a 6pm',
+  'capture.walk.email.s6Title': 'Reenvíalo a SpendMate',
   'capture.walk.email.s6Body':
-    'Haz clic en Crear filtro, marca Reenviarlo a, elige tu dirección de 6pm y vuelve a hacer clic en Crear filtro.',
+    'Haz clic en Crear filtro, marca Reenviarlo a, elige tu dirección de SpendMate y vuelve a hacer clic en Crear filtro.',
   'capture.walk.email.otherTitle': 'Otro correo',
   'capture.walk.email.outlook': 'Outlook.com',
   'capture.walk.email.outlook1': 'En la web, abre Configuración, luego Correo y luego Reglas.',
@@ -78,7 +78,7 @@ export const esCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.share.s1Title': 'Abre el comprobante en la app de tu banco',
   'capture.walk.share.s1Body':
     'La pantalla que sale tras una transferencia, o una de tu historial. Toca Compartir.',
-  'capture.walk.share.s2Title': 'Toca 6pm',
+  'capture.walk.share.s2Title': 'Toca SpendMate',
   'capture.walk.share.s2Body':
     'Desliza la fila de apps si no aparece. También puedes compartir una o varias fotos de tickets.',
   'capture.walk.share.s3Title': 'Revísalo y confirma',

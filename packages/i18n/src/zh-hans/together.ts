@@ -14,7 +14,7 @@ export const zhHansTogether: { readonly [Key in keyof typeof enTogether]: Entry 
   'together.intro.title': '一起存钱。',
   'together.intro.sub':
     '和一起存钱的人共用一个罐子。你们都能往里存，也都能看到谁存了多少。你自己的日常记账只留在你的手机上。',
-  'together.intro.note': '“通过 Apple 登录”只用于一起记账。6pm 只要你的名字，从不要你的邮箱。',
+  'together.intro.note': '“通过 Apple 登录”只用于一起记账。SpendMate 只要你的名字，从不要你的邮箱。',
   'together.signIn.failed': '没能通过 Apple 登录。再试一次。',
   'together.signIn.unavailable': '这台 iPhone 无法使用“通过 Apple 登录”。',
 
@@ -24,7 +24,7 @@ export const zhHansTogether: { readonly [Key in keyof typeof enTogether]: Entry 
   'together.paired.sub': { other: '{count} 个共同罐子' },
   'together.invite': '邀请一个人',
   'together.invite.again': '发送新的邀请链接',
-  'together.invite.message': '来 6pm 和我一起存钱：{url}',
+  'together.invite.message': '来 SpendMate 和我一起存钱：{url}',
   'together.invite.note': '邀请链接只能用一次，7 天内有效。',
   'together.offline': '已离线。这是你上次看到的内容。',
 
@@ -61,13 +61,13 @@ export const zhHansTogether: { readonly [Key in keyof typeof enTogether]: Entry 
   'together.deleteAccount': '删除一起记账账户',
   'together.deleteConfirm': '再点一次删除你的账户',
   'together.delete.note':
-    '会删除你的登录信息和你共享的所有内容，并告知 Apple：6pm 不再使用你的 Apple 账户。你自己的日常记账会留在这台手机上。',
+    '会删除你的登录信息和你共享的所有内容，并告知 Apple：SpendMate 不再使用你的 Apple 账户。你自己的日常记账会留在这台手机上。',
   'together.kept.title': '保存在这台 iPhone 上',
   'together.kept.sub': '你存进共同罐子的钱：{amount}。罐子不在了，这条记录也会留在这里。',
 
   'together.join.title': '加入一起记账',
   'together.join.sub':
-    '有人邀请你在 6pm 上共用罐子。通过 Apple 登录即可加入。你自己的日常记账只留在你的手机上。',
+    '有人邀请你在 SpendMate 上共用罐子。通过 Apple 登录即可加入。你自己的日常记账只留在你的手机上。',
   'together.join.button': '加入',
   'together.join.expired': '这个邀请已过期。请对方发一个新链接。',
   'together.join.used': '这个邀请已经被用过了。请对方发一个新链接。',
@@ -76,7 +76,7 @@ export const zhHansTogether: { readonly [Key in keyof typeof enTogether]: Entry 
   'together.join.paired': '你已经在和别人共用罐子。先退出一起记账，再重新打开这个链接。',
   'together.join.missing': '这个邀请链接无效。请对方再发一个。',
 
-  'together.error.offline': '连不上 6pm。什么都没有改变。',
+  'together.error.offline': '连不上 SpendMate。什么都没有改变。',
   'together.error.failed': '没有成功。什么都没有改变。',
   'together.ended': '一起记账已结束。你存入的记录会留在这台手机上。',
   'together.left': '你已退出一起记账。',

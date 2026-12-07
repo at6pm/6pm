@@ -21,8 +21,8 @@ export const esTravel: { readonly [Key in keyof typeof enTravel]: Entry } = {
   'travel.quick.underneathStale': 'unos {amount} · cambio del {date}',
   'travel.quick.currency': 'Cambiar moneda',
   'travel.scan.body':
-    'Págalo en la app de tu banco: casi todos los bancos vietnamitas lo aceptan. 6pm lo guarda en {symbol} con ₫ debajo.',
-  'travel.scan.bodyAway': 'Págalo como se paga allí. 6pm lo guarda en {symbol} con {home} debajo.',
+    'Págalo en la app de tu banco: casi todos los bancos vietnamitas lo aceptan. SpendMate lo guarda en {symbol} con ₫ debajo.',
+  'travel.scan.bodyAway': 'Págalo como se paga allí. SpendMate lo guarda en {symbol} con {home} debajo.',
   'travel.scan.keep': 'Pagado · guardar {amount}',
   'travel.scan.logIn': 'Apuntarlo en {symbol}',
 };

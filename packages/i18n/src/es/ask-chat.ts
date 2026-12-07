@@ -19,7 +19,7 @@ export const esAskChat: { readonly [Key in keyof typeof enAskChat]: Entry } = {
   'ask.chat.identity':
     'Soy tu compañero en 6pm. Cada número que te doy se calcula en tu teléfono, a partir de tus propios gastos. Soy un programa, no una persona.',
   'ask.chat.privacy':
-    'No puedo ver tu cuenta del banco. Solo sé lo que hay en 6pm, y eso se queda en tu teléfono. Para leer una pregunta, nuestro servidor ve la pregunta y los nombres de tus categorías y frascos; para redactar una frase, solo los pocos datos que lleva.',
+    'No puedo ver tu cuenta del banco. Solo sé lo que hay en SpendMate, y eso se queda en tu teléfono. Para leer una pregunta, nuestro servidor ve la pregunta y los nombres de tus categorías y frascos; para redactar una frase, solo los pocos datos que lleva.',
   'ask.chat.venting.soft': 'Suena a mucho peso. No tienes por qué llevarlo sin ayuda.',
   'ask.chat.venting.cheeky': 'Día duro. Respira: es un número, no un veredicto.',
   'ask.chat.venting.plain': 'El estrés por el dinero es real.',

@@ -18,7 +18,7 @@ export const koShareCards: { readonly [Key in keyof typeof enShareCards]: Entry 
   'shareCards.split.bills': '고정비',
   'shareCards.split.free': '여윳돈',
   'shareCards.year.title': '나의 {year}년, 영수증으로.',
-  'shareCards.year.receipt': '6pm · 연간',
+  'shareCards.year.receipt': 'SpendMate · 연간',
   'shareCards.year.no': 'No. {year}',
   'shareCards.year.closed': '마감한 저녁',
   'shareCards.year.noSpend': '안 쓴 날',

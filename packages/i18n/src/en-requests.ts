@@ -42,8 +42,8 @@ export const enRequests = {
   'request.remind.edit': 'The message, to edit',
   'request.remind.sendZalo': 'Send on Zalo',
   'request.remind.send': 'Send',
-  'request.remind.footZalo': 'From your Zalo, as you. 6pm never messages anyone.',
-  'request.remind.foot': 'From your phone, as you. 6pm never messages anyone.',
+  'request.remind.footZalo': 'From your Zalo, as you. SpendMate never messages anyone.',
+  'request.remind.foot': 'From your phone, as you. SpendMate never messages anyone.',
 
   'request.close.paid': '{name} paid for {job}.',
   'request.close.paidNoJob': '{name} paid.',
@@ -88,6 +88,6 @@ export const enRequests = {
   'heldBack.type': 'Type it',
   'heldBack.typePlaceholder': 'Amount held back',
   'heldBack.foot':
-    'Money a client keeps for tax never reaches your days. 6pm lists it in your year, with who still owes you the certificate.',
+    'Money a client keeps for tax never reaches your days. SpendMate lists it in your year, with who still owes you the certificate.',
   'heldBack.pill': 'Tax held back? Add 10%',
 } as const;

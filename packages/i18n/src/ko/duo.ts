@@ -27,7 +27,7 @@ export const koDuo: { readonly [Key in keyof typeof enDuo]: Entry } = {
   'duo.scan.to': '받는 곳: {payee}',
   'duo.scan.paid': '결제 완료',
   'duo.drop.title': '은행 알림 문구를 여기에 놓으세요',
-  'duo.drop.sub': '6pm이 가게와 금액을 읽고 알맞은 카테고리에 넣어요.',
+  'duo.drop.sub': 'SpendMate이 가게와 금액을 읽고 알맞은 카테고리에 넣어요.',
   'duo.drop.caught': '{merchant} · {amount} 잡았어요. 마감 때까지 기다려요.',
   'duo.drop.unread': '그 문구에는 금액이 없어요.',
 };

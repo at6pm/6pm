@@ -34,8 +34,8 @@ export const viOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
 
   'owed.cover.title': 'Bao luôn {amount} của {name}?',
   'owed.cover.titleNoName': 'Bao luôn {amount} này?',
-  'owed.cover.sub': '6pm sẽ không báo gì cho {name}.',
-  'owed.cover.subNoName': '6pm sẽ không báo gì cho ai.',
+  'owed.cover.sub': 'SpendMate sẽ không báo gì cho {name}.',
+  'owed.cover.subNoName': 'SpendMate sẽ không báo gì cho ai.',
   'owed.cover.yours': 'Của bạn',
   'owed.cover.theirs': 'Của {name}',
   'owed.cover.today': '+{amount} vào hôm nay',
@@ -57,7 +57,7 @@ export const viOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.ask.message':
     'Phần {spend} của bạn là {amount} nha. Quét mã bằng app ngân hàng để chuyển lại mình nhé.',
   'owed.ask.messagePlain': 'Phần {spend} của bạn là {amount} nha.',
-  'owed.ask.madeWith': 'làm bằng 6pm',
+  'owed.ask.madeWith': 'làm bằng SpendMate',
   'owed.ask.noAccount': 'Tiền về tài khoản nào? Thêm tài khoản trước nhé.',
   'owed.ask.badAccount': 'Tài khoản này chưa tạo được VietQR. Kiểm tra lại trong Cài đặt.',
 

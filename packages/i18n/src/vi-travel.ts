@@ -21,9 +21,9 @@ export const viTravel: { readonly [Key in keyof typeof enTravel]: Entry } = {
   'travel.quick.underneathStale': 'khoảng {amount} · tỷ giá ngày {date}',
   'travel.quick.currency': 'Đổi đơn vị tiền',
   'travel.scan.body':
-    'Trả bằng app ngân hàng: hầu hết ngân hàng Việt Nam nhận mã này. 6pm ghi bằng {symbol}, kèm ₫ bên dưới.',
+    'Trả bằng app ngân hàng: hầu hết ngân hàng Việt Nam nhận mã này. SpendMate ghi bằng {symbol}, kèm ₫ bên dưới.',
   'travel.scan.bodyAway':
-    'Trả theo cách bạn vẫn trả ở đó. 6pm ghi bằng {symbol}, kèm {home} bên dưới.',
+    'Trả theo cách bạn vẫn trả ở đó. SpendMate ghi bằng {symbol}, kèm {home} bên dưới.',
   'travel.scan.keep': 'Đã trả · ghi {amount}',
   'travel.scan.logIn': 'Ghi bằng {symbol}',
 };

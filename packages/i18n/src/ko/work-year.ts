@@ -34,7 +34,7 @@ export const koWorkYear: { readonly [Key in keyof typeof enWorkYear]: Entry } = 
   'yearFiles.more': { other: '… {count}줄 더' },
   'yearFiles.sub':
     '일로 들어온 돈마다 한 줄, 원천징수 금액과 증명서를 받은 날짜가 함께 있어요. 비용은 두 번째 시트에 있어요.',
-  'yearFiles.nothing': '6pm은 신고하지 않고 계산서도 발행하지 않아요.',
+  'yearFiles.nothing': 'SpendMate은 신고하지 않고 계산서도 발행하지 않아요.',
   'yearFiles.share': '목록 공유',
   'yearFiles.incomeFile': 'work-{year}.csv',
   'yearFiles.costsFile': 'work-costs-{year}.csv',

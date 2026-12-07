@@ -64,6 +64,13 @@ export interface KeptPhoto {
 }
 
 interface ScanCameraNative {
+  /** Optional display-only thumbnail support. */
+  makeThumbnail?(
+    from: string,
+    to: string,
+    pixels: number,
+  ): Promise<void>;
+
   readImage(uri: string): Promise<PickedImage>;
   pickImage(): Promise<PickedImage | null>;
   /** A picture on this phone (`from`) kept as a spend's photo at `to` (both `file://`). */

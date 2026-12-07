@@ -156,7 +156,7 @@ export const frSameAsEnglish: readonly string[] = [
   'Version {version}',
   'Widgets',
   'million',
-  '— 6pm',
+  '— SpendMate',
   '₫',
   '≈ {amount}',
 ];

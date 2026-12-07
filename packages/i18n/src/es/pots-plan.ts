@@ -45,10 +45,10 @@ export const esPotsPlan: { readonly [Key in keyof typeof enPotsPlan]: Entry } = 
   'potsPlan.pots.with': 'Con {name}',
   'potsPlan.maths.title': 'Las cuentas de hoy',
   'potsPlan.maths.free': 'Libre este mes',
-  'potsPlan.maths.before': 'Antes de 6pm',
-  'potsPlan.maths.changeBefore': 'Cambiar lo gastado antes de 6pm',
+  'potsPlan.maths.before': 'Antes de SpendMate',
+  'potsPlan.maths.changeBefore': 'Cambiar lo gastado antes de SpendMate',
   'potsPlan.maths.spentBefore': 'Gastado antes de hoy',
-  'potsPlan.maths.sinceJoined': 'Desde que usas 6pm',
+  'potsPlan.maths.sinceJoined': 'Desde que usas SpendMate',
   'potsPlan.maths.spentSoFar': 'Gastado hasta ahora',
   'potsPlan.maths.left': 'Queda',
   'potsPlan.maths.divideTo': {

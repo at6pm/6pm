@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import Animated, {
   FadeIn,
   FadeOut,
@@ -8,17 +8,20 @@ import Animated, {
   LinearTransition,
 } from 'react-native-reanimated';
 
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 import type { LocalDate } from '@6pm/domain';
 
 import { notDailyOf, readDayRecords, useStoreQuery } from '../../data/diary-queries';
-import { photoUri } from '../../data/device-photo-files';
+import { SpendThumbnail } from '../../ui/spend-thumbnail';
 import { CategoryTile } from '../../ui/category-tile';
 import { useMoneyActions, useMoneySelector } from '../../data/money-provider';
 import type { MoneySnapshot, MoneyStore } from '../../data/money-store';
 import { useI18n } from '../../i18n/i18n';
 import { useMoneyFormat } from '../../money/use-money-format';
 import { easeInOut } from '../../ui/motion/curves';
-import { SheetScreen } from '../../ui/navigation/sheet-screen';
+import { Symbol } from '../../ui/icons/symbol';
+import { PressScale } from '../../ui/primitives/press-scale';
 import { useTheme } from '../../ui/theme/theme';
 import { body, tabular } from '../../ui/type/fonts';
 import { useOfferUndo } from '../../ui/undo/undo-host';
@@ -47,6 +50,7 @@ const categoriesOf = (snap: MoneySnapshot) => snap.categories;
  */
 export function DaySheet({ day }: { readonly day: LocalDate }) {
   const router = useRouter();
+  const safe = useSafeAreaInsets();
   const { palette } = useTheme();
   const { t, language } = useI18n();
   const [grid, setGrid] = useState(true);
@@ -98,7 +102,64 @@ export function DaySheet({ day }: { readonly day: LocalDate }) {
   const confirm = (id: string) => void run(() => actions.setStatus(id, 'kept'));
 
   return (
-    <SheetScreen title={dates.stamp(day)} gap={10}>
+    <View style={{
+      flex: 1,
+      backgroundColor: palette.sheetSolid,
+      paddingTop: safe.top,
+    }}>
+      <View style={{
+        height: 56,
+        paddingHorizontal: 16,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+      }}>
+        <PressScale
+          accessibilityRole="button"
+          accessibilityLabel={t('common.done')}
+          onPress={() => {
+            if (router.canGoBack()) router.back();
+            else router.replace('/');
+          }}
+          style={{
+            width: 44,
+            height: 44,
+            borderRadius: 22,
+            backgroundColor: palette.chipBg,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Symbol name="close" size={24} color={palette.ink} />
+        </PressScale>
+
+        <Text
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          style={{
+            ...body(18, 650),
+            flex: 1,
+            color: palette.ink,
+            textAlign: 'center',
+          }}
+        >
+          {dates.stamp(day)}
+        </Text>
+
+        <View style={{ width: 44 }} />
+      </View>
+
+      <ScrollView
+        style={{ flex: 1 }}
+        contentInsetAdjustmentBehavior="never"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          paddingHorizontal: 16,
+          paddingTop: 8,
+          paddingBottom: safe.bottom + 110,
+          gap: 10,
+        }}
+      >
       {records && views && data ? (
         // Rows fade in only when they come later, never as the sheet opens.
         <LayoutAnimationConfig skipEntering>
@@ -174,8 +235,9 @@ export function DaySheet({ day }: { readonly day: LocalDate }) {
                     }}
                   >
                     {row.photo ? (
-                      <Image
-                        source={{ uri: photoUri(row.photo) }}
+                      <SpendThumbnail
+                        name={row.photo}
+                        pixels={512}
                         resizeMode="cover"
                         style={{
                           position: 'absolute',
@@ -336,27 +398,7 @@ export function DaySheet({ day }: { readonly day: LocalDate }) {
             ))}
           </Animated.View>
 
-          {day <= today ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={language === 'vi' ? 'Thêm giao dịch' : 'Add transaction'}
-              onPress={add}
-              style={{
-                alignSelf: 'flex-end',
-                width: 56,
-                height: 56,
-                borderRadius: 28,
-                alignItems: 'center',
-                justifyContent: 'center',
-                backgroundColor: palette.btnBg,
-                marginVertical: 10,
-              }}
-            >
-              <Text style={{ fontSize: 32, color: palette.btnFg }}>
-                +
-              </Text>
-            </Pressable>
-          ) : null}
+
 
           {!grid && views.rows.length > 0 ? (
             <Animated.Text
@@ -368,6 +410,32 @@ export function DaySheet({ day }: { readonly day: LocalDate }) {
           ) : null}
         </LayoutAnimationConfig>
       ) : null}
-    </SheetScreen>
+      </ScrollView>
+
+      {day && day <= today ? (
+        <PressScale
+          accessibilityRole="button"
+          accessibilityLabel={language === 'vi'
+            ? 'Thêm giao dịch'
+            : 'Add transaction'}
+          onPress={add}
+          style={{
+            position: 'absolute',
+            right: 18,
+            bottom: safe.bottom + 18,
+            width: 58,
+            height: 58,
+            borderRadius: 29,
+            backgroundColor: palette.btnBg,
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: palette.cardShadow,
+            zIndex: 10,
+          }}
+        >
+          <Symbol name="add" size={28} color={palette.btnFg} />
+        </PressScale>
+      ) : null}
+    </View>
   );
 }

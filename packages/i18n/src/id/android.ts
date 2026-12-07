@@ -5,7 +5,7 @@ import type { enAndroid } from '../en-android';
 // pictures, and no Apple product to point at.
 export const idAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'ask.howTo.ways':
-    'Tiga jalan masuk: Tambah cepat (diketik atau diucapkan), memindai QR atau struk, dan meneruskan email struk. Yang ditangkap 6pm menunggu di Kotak masuk sampai tutup hari.',
+    'Tiga jalan masuk: Tambah cepat (diketik atau diucapkan), memindai QR atau struk, dan meneruskan email struk. Yang ditangkap SpendMate menunggu di Kotak masuk sampai tutup hari.',
   'capture.share.headline':
     'Simpan struknya sebagai gambar, lalu pilih di Pindai. Aku yang baca jumlahnya.',
   'capture.wallet.headline':
@@ -15,9 +15,9 @@ export const idAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
 
   'backup.row.on': 'Terenkripsi · {when}',
   'backup.status.sub': {
-    other: '{count} item · terenkripsi. 6pm tetap jalan tanpanya.',
+    other: '{count} item · terenkripsi. SpendMate tetap jalan tanpanya.',
   },
-  'backup.status.neverSub': 'Terenkripsi. 6pm tetap jalan tanpanya.',
+  'backup.status.neverSub': 'Terenkripsi. SpendMate tetap jalan tanpanya.',
   'backup.off.sub':
     'Disegel di ponsel ini sebelum dikirim. Kuncinya tetap di ponsel ini, jadi kami tidak bisa membaca apa pun.',
   'backup.tooLarge':
@@ -57,20 +57,20 @@ export const idAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'max.welcome.win.more': 'Toples, perjalanan, dan Buku tahunan',
 
   'privacy.ai.device.title': 'Hanya di ponsel ini',
-  'privacy.ai.device.unavailable': 'Di Android, 6pm tidak punya model yang berjalan di ponsel.',
+  'privacy.ai.device.unavailable': 'Di Android, SpendMate tidak punya model yang berjalan di ponsel.',
   'settings.ai.device': 'Di ponsel ini',
   'privacy.leaves.device.none': 'Tidak ada AI. Semuanya dihitung di ponsel ini.',
   'receiptEmail.deviceMode': 'Mati selama AI tetap di ponsel ini',
   'receiptEmail.deviceMode.body':
-    'Email struk butuh server kami untuk membaca emailmu, jadi fitur ini mati selama 6pm menjaga AI tetap di ponsel ini. Pindai struknya saja.',
+    'Email struk butuh server kami untuk membaca emailmu, jadi fitur ini mati selama SpendMate menjaga AI tetap di ponsel ini. Pindai struknya saja.',
   'settings.privacyBody':
-    'Uangmu tetap di ponsel ini, terenkripsi. Untuk membaca pertanyaan Tanya 6pm dan menulis kalimat temanmu, 6pm mengirim ke Anthropic, sebuah layanan AI, pertanyaannya atau beberapa fakta tentang harimu: jumlah, tempat, dan nama kategori, tidak pernah daftar pengeluaranmu. Foto struk yang tidak bisa dibaca ponselmu juga dikirim ke sana. Anthropic tidak melatih model dengannya dan menghapusnya dalam 30 hari. Saat kamu mengucapkan pengeluaran, suaramu dikirim ke Deepgram untuk diubah jadi teks. Di bagian AI di atas, kamu bisa menjaga semua ini tetap di ponsel ini. Cadangan hanya keluar kalau kamu menyalakannya, dengan enkripsi end-to-end. Laporan crash dikirim ke Sentry tanpa jumlah, nama, atau catatan, dan RevenueCat menangani pembelian.',
+    'Uangmu tetap di ponsel ini, terenkripsi. Untuk membaca pertanyaan Tanya SpendMate dan menulis kalimat temanmu, SpendMate mengirim ke Anthropic, sebuah layanan AI, pertanyaannya atau beberapa fakta tentang harimu: jumlah, tempat, dan nama kategori, tidak pernah daftar pengeluaranmu. Foto struk yang tidak bisa dibaca ponselmu juga dikirim ke sana. Anthropic tidak melatih model dengannya dan menghapusnya dalam 30 hari. Saat kamu mengucapkan pengeluaran, suaramu dikirim ke Deepgram untuk diubah jadi teks. Di bagian AI di atas, kamu bisa menjaga semua ini tetap di ponsel ini. Cadangan hanya keluar kalau kamu menyalakannya, dengan enkripsi end-to-end. Laporan crash dikirim ke Sentry tanpa jumlah, nama, atau catatan, dan RevenueCat menangani pembelian.',
 
   'scan.handoff.store': '{wallet} belum ada di ponsel ini',
   'scan.handoff.savedQr':
     'QR disimpan ke galeri: pindai dari fotomu di app bank. Nanti aku tanya waktu kamu kembali.',
   'sharing.saved': 'Tersimpan di galeri.',
-  'sharing.photosOff': 'Akses foto untuk 6pm sedang mati.',
+  'sharing.photosOff': 'Akses foto untuk SpendMate sedang mati.',
 
   'startup.failedSub':
     'Tidak ada yang hilang. Coba lagi, dan kalau terus terjadi, mulai ulang ponselmu.',
@@ -80,15 +80,15 @@ export const idAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'onboarding.privacy.backupSub': 'Dikunci dengan kunci yang tak pernah meninggalkan ponsel ini',
 
   'capture.alerts.time': 'Sepuluh detik, sekali',
-  'capture.alerts.step1': 'Nyalakan 6pm di Akses notifikasi',
-  'capture.alerts.step1Chip': 'Akses notifikasi → 6pm',
+  'capture.alerts.step1': 'Nyalakan SpendMate di Akses notifikasi',
+  'capture.alerts.step1Chip': 'Akses notifikasi → SpendMate',
   'capture.alerts.step2': 'Biarkan notifikasi aplikasi bank dan dompetmu tetap menyala',
   'capture.alerts.step3': 'Tiap pembayaran menunggu di Kotak masuk sampai tutup hari',
   'capture.alerts.step3Chip': 'Kotak masuk',
   'capture.alerts.tip':
     'Kode, pembayaran gagal, dan promo dilewati. Pembayaran yang sudah tertangkap lewat email tidak ditambahkan dua kali.',
   'capture.alerts.privacy':
-    'Dibaca dulu di ponsel ini. 6pm hanya membaca notifikasi bank dan dompetmu. Setelah itu server kami membaca tiap notifikasi sekali lagi: kata-kata dan nominalnya, juga saldo kalau tercantum. Nomor panjang seperti rekening, kartu, dan telepon disamarkan dulu.',
+    'Dibaca dulu di ponsel ini. SpendMate hanya membaca notifikasi bank dan dompetmu. Setelah itu server kami membaca tiap notifikasi sekali lagi: kata-kata dan nominalnya, juga saldo kalau tercantum. Nomor panjang seperti rekening, kartu, dan telepon disamarkan dulu.',
   // Android has no model to keep on the phone, so the step's card does not offer that.
   'onboarding.catch.alerts.body':
     'Notifikasi bank dan dompetmu mencatat uang yang bergerak. Dibaca di ponsel ini, lalu sekali lagi di server kami.',
@@ -112,11 +112,11 @@ export const idAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft':
-    'Tidak ada kabar dari {way} selama {count} hari. 6pm masih punya akses notifikasi?',
+    'Tidak ada kabar dari {way} selama {count} hari. SpendMate masih punya akses notifikasi?',
   'notify.quiet.cheeky':
-    'Tidak ada kabar dari {way} selama {count} hari. Lagi hemat, atau 6pm kehilangan akses notifikasi?',
+    'Tidak ada kabar dari {way} selama {count} hari. Lagi hemat, atau SpendMate kehilangan akses notifikasi?',
   'notify.quiet.roast':
-    'Tidak ada kabar dari {way} selama {count} hari. Kamu super hemat, atau 6pm kehilangan akses notifikasi.',
+    'Tidak ada kabar dari {way} selama {count} hari. Kamu super hemat, atau SpendMate kehilangan akses notifikasi.',
   'notify.quiet.plain':
-    'Tidak ada kabar dari {way} selama {count} hari. Periksa apakah 6pm masih punya akses notifikasi.',
+    'Tidak ada kabar dari {way} selama {count} hari. Periksa apakah SpendMate masih punya akses notifikasi.',
 };

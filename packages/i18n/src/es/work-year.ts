@@ -35,7 +35,7 @@ export const esWorkYear: { readonly [Key in keyof typeof enWorkYear]: Entry } = 
   'yearFiles.more': { one: '… {count} FILA MÁS', other: '… {count} FILAS MÁS' },
   'yearFiles.sub':
     'Una fila por cada ingreso del trabajo, con lo retenido y cuándo llegó su certificado. Los gastos van en una segunda hoja.',
-  'yearFiles.nothing': '6pm no declara nada ni emite facturas.',
+  'yearFiles.nothing': 'SpendMate no declara nada ni emite facturas.',
   'yearFiles.share': 'Compartir la lista',
   'yearFiles.incomeFile': 'trabajo-{year}.csv',
   'yearFiles.costsFile': 'gastos-trabajo-{year}.csv',

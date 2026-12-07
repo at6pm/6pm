@@ -9,7 +9,7 @@ export const koQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = 
   'quick.tool.jar': '병에서',
   'quick.tool.noJar': '병에서 안 꺼내기',
   'quick.todayStays': '오늘은 그대로 {amount}',
-  'quick.in.ticket': '6pm · 들어온 돈',
+  'quick.in.ticket': 'SpendMate · 들어온 돈',
   'quick.in.whoFrom': '보낸 사람',
   'quick.in.name': '이름',
   'quick.in.who': '누가 보냈나요?',

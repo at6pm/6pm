@@ -66,7 +66,7 @@ export const viPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
   'plan.pot.tpl.phone': 'Điện thoại mới',
   'plan.pot.tpl.wedding': 'Quà cưới',
   'plan.pot.tpl.course': 'Khoá học',
-  'plan.sincePayday.title': 'Trước khi dùng 6pm',
+  'plan.sincePayday.title': 'Trước khi dùng SpendMate',
   'plan.sincePayday.question':
     'Từ ngày lương {date}, bạn đã tiêu khoảng bao nhiêu? Không tính hoá đơn.',
   'plan.sincePayday.save': 'Lưu',
@@ -98,4 +98,5 @@ export const viPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
   'plan.bill.cardSub': 'Chỉ phần trả dần dư nợ cũ. Tiêu mới bằng thẻ được tính ngay ngày tiêu.',
   'plan.bill.monthsLeft': 'Còn mấy tháng',
   'plan.bill.noEnd': 'Không hạn',
+  'plan.fixedBills.title': 'Hóa đơn cố định',
 };

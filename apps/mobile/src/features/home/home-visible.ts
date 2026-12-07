@@ -26,14 +26,14 @@ const COVER_ARRIVE_MS = 600;
  * at once when the route over Home leaves, and false a moment after one has finished arriving.
  */
 export function useHomeVisible(): SharedValue<boolean> {
-  const visible = useSharedValue(true);
+  const visible = useSharedValue(AppState.currentState === 'active');
   const segments: readonly string[] = useSegments();
   const covered = coversHome(segments);
-  const [foreground, setForeground] = useState(AppState.currentState !== 'background');
+  const [foreground, setForeground] = useState(AppState.currentState === 'active');
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (state) => {
-      setForeground(state !== 'background');
+      setForeground(state === 'active');
     });
     return () => subscription.remove();
   }, []);
@@ -41,6 +41,10 @@ export function useHomeVisible(): SharedValue<boolean> {
   useEffect(() => {
     if (foreground && !covered) {
       visible.value = true;
+      return undefined;
+    }
+    if (!foreground) {
+      visible.value = false;
       return undefined;
     }
     const timer = setTimeout(

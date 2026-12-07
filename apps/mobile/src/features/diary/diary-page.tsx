@@ -1,11 +1,28 @@
 import { useRouter } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
-import Animated, { type AnimatedRef } from 'react-native-reanimated';
+import Animated, {
+  Easing,
+  FadeIn,
+  ReduceMotion,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+  type AnimatedRef,
+} from 'react-native-reanimated';
+import { localeOf } from '@6pm/i18n';
+import { body } from '../../ui/type/fonts';
+import { Symbol } from '../../ui/icons/symbol';
+import { haptics } from '../../ui/haptics';
+import { useHeaderMeasure, type HeaderShape } from '../home/header-measure';
+import { useHomeScroll } from '../home/home-scroll';
 
 import { readSpendsBetween, useStoreQuery } from '../../data/diary-queries';
 import { useMoney, useMoneyActions } from '../../data/money-provider';
-import type { MoneyStore } from '../../data/money-store';
+import { waitingOf, type MoneyStore } from '../../data/money-store';
+import { workOf } from '../../data/work-money';
+import { WorkFilter, WorkDiary } from '../work/work-diary';
+import { useWorkDiaryRequest } from '../work/work-diary-request';
 import { useI18n } from '../../i18n/i18n';
 import { useMoneyFormat } from '../../money/use-money-format';
 import { useDesignInsets } from '../../ui/layout/design-insets';
@@ -17,10 +34,24 @@ import { useHomePageShown } from '../home/home-page';
 import { SpendRow } from '../today/spend-row';
 import { useSpendLabels } from '../today/use-spend-rows';
 import { toRowViews } from '../today/today-view';
-import { AskEntry } from './ask-entry';
-import { useOpenAsk } from '../duo/spread-pane';
+import { OwedRow } from '../owed/owed-row';
 
 type Filter = 'all' | 'in' | 'out';
+
+const FILTERS = ['all', 'in', 'out'] as const;
+
+const HEADER: HeaderShape = {
+  parents: { title: 'block' },
+  texts: ['title'],
+  title: 'title',
+  padRight: 0,
+};
+
+const MOTION = {
+  duration: 280,
+  easing: Easing.out(Easing.cubic),
+  reduceMotion: ReduceMotion.System,
+} as const;
 
 function normalize(value: string) {
   return value
@@ -46,14 +77,43 @@ export function DiaryPage({ scrollRef }: {
   const labels = useSpendLabels();
   const onScroll = useHomePageScroll('diary');
   const shown = useHomePageShown();
-  const openAsk = useOpenAsk();
 
-  const tr = (vi: string, en: string) =>
-    language === 'vi' ? vi : en;
+
+  const waiting = waitingOf(snap).length;
+  const workEnabled = workOf(snap) !== null;
+  const [work, setWork] = useState(false);
+  const workRequest = useWorkDiaryRequest();
+  const showWork = workEnabled && work;
+
+  useEffect(() => {
+    if (workEnabled && workRequest > 0) setWork(true);
+  }, [workEnabled, workRequest]);
 
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [limit, setLimit] = useState(60);
+  const measure = useHeaderMeasure('diary', HEADER);
+  const { pageY } = useHomeScroll();
+  const y = pageY[2];
+  const selected = useSharedValue(0);
+  const [segmentWidth, setSegmentWidth] = useState(0);
+
+  useEffect(() => {
+    selected.set(withTiming(FILTERS.indexOf(filter), MOTION));
+  }, [filter, selected]);
+
+  const titleMotion = useAnimatedStyle(() => ({
+    opacity: Math.max(0, Math.min(1, 1 - y.value / 70)),
+    transform: [{
+      translateY: Math.min(Math.max(0, y.value), 80) * 0.3,
+    }],
+  }));
+
+  const segmentMotion = useAnimatedStyle(() => ({
+    transform: [{
+      translateX: selected.value * segmentWidth,
+    }],
+  }));
 
   const read = useCallback(
     (store: MoneyStore) =>
@@ -152,8 +212,14 @@ export function DiaryPage({ scrollRef }: {
   };
 
   return (
+    <View style={{ flex: 1 }}>
+      <View pointerEvents="none" style={{
+        height: Math.max(0, top(62)),
+        backgroundColor: palette.st[0],
+      }} />
     <Animated.ScrollView
       ref={scrollRef}
+      stickyHeaderIndices={showWork ? [] : [2]}
       onScroll={onScroll}
       scrollEventThrottle={16}
       scrollsToTop={shown}
@@ -162,19 +228,102 @@ export function DiaryPage({ scrollRef }: {
       contentInsetAdjustmentBehavior="never"
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{
-        paddingTop: top(64),
+        paddingTop: 6,
         paddingHorizontal: 16,
         paddingBottom: bottom(124),
         gap: 16,
       }}
     >
-      <Text style={{
-        fontSize: 32,
-        fontWeight: '700',
-        color: palette.ink,
+      <Animated.View
+        onLayout={measure.layout('block')}
+        style={titleMotion}
+      >
+        <Text
+          accessibilityRole="header"
+          onLayout={measure.layout('title')}
+          onTextLayout={measure.lines('title')}
+          style={{ ...body(32, 700), color: palette.ink }}
+        >
+          {t('tabs.diary')}
+        </Text>
+      </Animated.View>
+
+      <View style={{ gap: 10 }}>
+        <OwedRow />
+
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => {
+            haptics.tap();
+            router.push('/inbox');
+          }}
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 12,
+            minHeight: 64,
+            padding: 14,
+            borderRadius: 20,
+            backgroundColor: palette.cell,
+          }}
+        >
+          <View style={{
+            width: 38,
+            height: 38,
+            borderRadius: 12,
+            backgroundColor: waiting > 0
+              ? palette.accent
+              : palette.chipBg,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}>
+            <Symbol
+              name="inbox"
+              size={22}
+              color={waiting > 0
+                ? palette.accentFg
+                : palette.ink}
+            />
+          </View>
+
+          <View style={{ flex: 1, gap: 3 }}>
+            <Text style={{
+              ...body(16, 650),
+              color: palette.ink,
+            }}>
+              {waiting > 0
+                ? t('today.inbox.waiting', { count: waiting })
+                : t('inbox.title')}
+            </Text>
+            <Text style={{
+              ...body(13),
+              color: palette.inkSoft,
+            }}>
+              {waiting > 0
+                ? t('today.inbox.sub')
+                : t('inbox.empty.title')}
+            </Text>
+          </View>
+
+          <Symbol
+            name="chevron_right"
+            size={22}
+            color={palette.inkSoft}
+          />
+        </Pressable>
+
+        {workEnabled ? (
+          <WorkFilter work={showWork} onChange={setWork} />
+        ) : null}
+      </View>
+
+      {showWork ? <View /> : (
+      <View style={{
+        gap: 10,
+        backgroundColor: palette.sheetSolid,
+        borderRadius: 20,
+        paddingVertical: 8,
       }}>
-        {tr('Nhật ký', 'Diary')}
-      </Text>
 
       <View style={{
         flexDirection: 'row',
@@ -185,12 +334,11 @@ export function DiaryPage({ scrollRef }: {
         minHeight: 48,
         gap: 8,
       }}>
-        <Text style={{
-          fontSize: 23,
-          color: palette.inkSoft,
-        }}>
-          ⌕
-        </Text>
+        <Symbol
+          name="search"
+          size={23}
+          color={palette.inkSoft}
+        />
 
         <TextInput
           value={search}
@@ -198,10 +346,7 @@ export function DiaryPage({ scrollRef }: {
             setSearch(value);
             setLimit(60);
           }}
-          placeholder={tr(
-            'Tìm giao dịch...',
-            'Search transactions...',
-          )}
+          placeholder={t('diary.list.search')}
           placeholderTextColor={palette.inkSoft}
           autoCorrect={false}
           returnKeyType="search"
@@ -216,36 +361,52 @@ export function DiaryPage({ scrollRef }: {
         {search.length > 0 ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={tr('Xóa tìm kiếm', 'Clear search')}
+            accessibilityLabel={t('diary.list.clear')}
             hitSlop={10}
             onPress={() => {
               setSearch('');
               setLimit(60);
             }}
           >
-            <Text style={{
-              color: palette.inkSoft,
-              fontSize: 22,
-            }}>
-              ×
-            </Text>
+            <Symbol
+              name="close"
+              size={22}
+              color={palette.inkSoft}
+            />
           </Pressable>
         ) : null}
       </View>
 
-      <View style={{
-        flexDirection: 'row',
-        gap: 4,
-        padding: 4,
-        borderRadius: 18,
-        backgroundColor: palette.cell,
-      }}>
-        {(['all', 'in', 'out'] as const).map((item, i) => (
+      <View
+        onLayout={e => setSegmentWidth(
+          Math.max(0, (e.nativeEvent.layout.width - 8) / 3)
+        )}
+        style={{
+          flexDirection: 'row',
+          padding: 4,
+          borderRadius: 18,
+          backgroundColor: palette.cell,
+        }}
+      >
+        <Animated.View
+          pointerEvents="none"
+          style={[{
+            position: 'absolute',
+            left: 4,
+            top: 4,
+            bottom: 4,
+            width: segmentWidth,
+            borderRadius: 14,
+            backgroundColor: palette.btnBg,
+          }, segmentMotion]}
+        />
+        {FILTERS.map((item, i) => (
           <Pressable
             key={item}
             accessibilityRole="button"
             accessibilityState={{ selected: filter === item }}
             onPress={() => {
+              if (filter !== item) haptics.tap();
               setFilter(item);
               setLimit(60);
             }}
@@ -254,34 +415,41 @@ export function DiaryPage({ scrollRef }: {
               padding: 11,
               borderRadius: 14,
               alignItems: 'center',
-              backgroundColor: filter === item
-                ? palette.btnBg
-                : 'transparent',
+              backgroundColor: 'transparent',
             }}
           >
             <Text style={{
               color: filter === item
                 ? palette.btnFg
                 : palette.inkSoft,
-              fontWeight: filter === item ? '700' : '500',
+              ...body(14, filter === item ? 700 : 500),
             }}>
               {[
-                tr('Tất cả', 'All'),
-                tr('Khoản thu', 'Income'),
-                tr('Khoản chi', 'Expenses'),
+                t('diary.list.all'),
+                t('diary.list.income'),
+                t('diary.list.expense'),
               ][i]}
             </Text>
           </Pressable>
         ))}
       </View>
 
+      </View>
+      )}
+
+      {showWork ? <WorkDiary /> : (
+      <Animated.View
+        key={filter}
+        entering={FadeIn.duration(220).reduceMotion(ReduceMotion.System)}
+        style={{ gap: 16 }}
+      >
       {data != null ? (
         <Text style={{
-          fontSize: 12,
+          ...body(12),
           color: palette.inkSoft,
           paddingHorizontal: 4,
         }}>
-          {rows.length} {tr('giao dịch', 'transactions')}
+          {t('diary.list.count', { count: rows.length })}
         </Text>
       ) : null}
 
@@ -294,7 +462,7 @@ export function DiaryPage({ scrollRef }: {
         };
 
         const dateLabel = new Intl.DateTimeFormat(
-          language === 'vi' ? 'vi-VN' : 'en-GB',
+          localeOf(language),
           {
             weekday: 'long',
             day: '2-digit',
@@ -325,19 +493,18 @@ export function DiaryPage({ scrollRef }: {
                 <Text style={{
                   flex: 1,
                   color: palette.ink,
-                  fontWeight: '700',
-                  fontSize: 15,
+                  ...body(15, 700),
                 }}>
                   {day === snap.today
-                    ? tr('Hôm nay', 'Today')
+                    ? t('diary.list.today')
                     : dateLabel}
                 </Text>
 
                 <Text style={{
                   color: palette.inkSoft,
-                  fontSize: 12,
+                  ...body(12),
                 }}>
-                  {tr('Xem ngày', 'View day')} ›
+                  {t('diary.list.viewDay')} ›
                 </Text>
               </View>
 
@@ -348,18 +515,16 @@ export function DiaryPage({ scrollRef }: {
               }}>
                 <Text style={{
                   color: palette.dark ? '#70d9a3' : '#269c68',
-                  fontSize: 12,
-                  fontWeight: '600',
+                  ...body(12, 600),
                 }}>
-                  {tr('Thu', 'In')} +{money.full(total.income)}
+                  {t('diary.list.in')} +{money.full(total.income)}
                 </Text>
 
                 <Text style={{
                   color: palette.dark ? '#ff8585' : '#d74747',
-                  fontSize: 12,
-                  fontWeight: '600',
+                  ...body(12, 600),
                 }}>
-                  {tr('Chi', 'Out')} −{money.full(total.expense)}
+                  {t('diary.list.out')} −{money.full(total.expense)}
                 </Text>
               </View>
             </Pressable>
@@ -406,16 +571,10 @@ export function DiaryPage({ scrollRef }: {
             textAlign: 'center',
           }}>
             {data == null
-              ? tr('Đang tải...', 'Loading...')
+              ? t('diary.list.loading')
               : search
-                ? tr(
-                    'Không tìm thấy giao dịch',
-                    'No matching transactions',
-                  )
-                : tr(
-                    'Chưa có giao dịch',
-                    'No transactions yet',
-                  )}
+                ? t('diary.list.noMatch')
+                : t('diary.list.empty')}
           </Text>
         </View>
       ) : null}
@@ -434,12 +593,14 @@ export function DiaryPage({ scrollRef }: {
             color: palette.ink,
             fontWeight: '600',
           }}>
-            {tr('Xem thêm', 'Show more')}
+            {t('diary.list.more')}
           </Text>
         </Pressable>
       ) : null}
 
-      <AskEntry onAsk={openAsk} />
+      </Animated.View>
+      )}
     </Animated.ScrollView>
+    </View>
   );
 }

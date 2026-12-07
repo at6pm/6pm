@@ -18,7 +18,7 @@ export const esWork: { readonly [Key in keyof typeof enWork]: Entry } = {
   'work.key.always': 'Siempre trabajo',
   'work.key.alwaysSub': 'llega sellado',
   'work.key.sometimes': 'A veces',
-  'work.key.sometimesSub': '6pm pregunta, un toque',
+  'work.key.sometimesSub': 'SpendMate pregunta, un toque',
   'work.key.never': 'Nunca',
   'work.key.neverSub': 'nunca se pregunta',
   'work.close.hint': 'Desliza a la derecha para guardarlo · toca el sello si fue de trabajo',

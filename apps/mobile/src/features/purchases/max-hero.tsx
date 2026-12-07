@@ -197,7 +197,7 @@ export function MaxHero({
         }}
       >
         <Text style={{ ...leading(display(32, 700, -0.03, MAX_FONT), 32), color: MAX_CREAM }}>
-          6pm
+          SpendMate
         </Text>
         <View
           style={{

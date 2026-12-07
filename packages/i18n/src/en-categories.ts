@@ -31,7 +31,7 @@ export const enCategories = {
   'categories.edit.daily': 'Counts toward your daily number',
   'categories.edit.dailySub': 'Turn off for costs you claim back, like work.',
   'categories.edit.delete': 'Delete · its spends move to {name}',
-  'categories.edit.locked': 'Comes with 6pm Max',
+  'categories.edit.locked': 'Comes with SpendMate Max',
   'categories.pack.free': 'Free · {count}',
   'categories.pack.max': 'MAX',
   'categories.pack.essentials': 'Essentials',

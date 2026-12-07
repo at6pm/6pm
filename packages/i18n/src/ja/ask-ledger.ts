@@ -36,7 +36,7 @@ export const jaAskLedger: { readonly [Key in keyof typeof enAskLedger]: Entry } 
     '{category}というカテゴリが見つかりません。あなたのカテゴリについて聞いてください。',
   'ask.answer.noRange': 'その期間には、まだ見られるものがありません。',
   'ask.answer.chat': 'いつでもどうぞ。お金のことなら、好きなときに聞いてください。',
-  'ask.answer.partial': '{since}から6pmに残した記録で数えています。',
+  'ask.answer.partial': '{since}からSpendMateに残した記録で数えています。',
   'ask.row.total': '合計',
   'ask.row.before': '前回',
   'ask.answer.goalPace.months': {

@@ -143,7 +143,7 @@ export function LibraryScreen({ flash }: { readonly flash?: ReactNode }) {
         }}
       >
         <SixPmIcon size={32} />
-        <Text style={{ flex: 1, ...body(17), color: iosInk.label }}>6pm</Text>
+        <Text style={{ flex: 1, ...body(17), color: iosInk.label }}>SpendMate</Text>
         <Symbol name="chevron_right" size={22} color={iosInk.tertiary} />
       </View>
     </View>

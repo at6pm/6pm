@@ -67,7 +67,7 @@ export const frPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
   'plan.pot.tpl.phone': 'Nouveau téléphone',
   'plan.pot.tpl.wedding': 'Cadeau de mariage',
   'plan.pot.tpl.course': 'Formation',
-  'plan.sincePayday.title': 'Avant 6pm',
+  'plan.sincePayday.title': 'Avant SpendMate',
   'plan.sincePayday.question':
     'Depuis la paie du {date}, combien as-tu dépensé à peu près ? Sans compter les factures.',
   'plan.sincePayday.save': 'Enregistrer',
@@ -100,4 +100,5 @@ export const frPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
     'Seulement ce qui rembourse un ancien solde. Les nouveaux achats par carte comptent le jour même.',
   'plan.bill.monthsLeft': 'Mois restants',
   'plan.bill.noEnd': 'Sans fin',
+  'plan.fixedBills.title': 'Factures récurrentes',
 };

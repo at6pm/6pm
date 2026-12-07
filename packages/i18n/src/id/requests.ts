@@ -40,9 +40,9 @@ export const idRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'request.remind.sendZalo': 'Kirim lewat Zalo',
   'request.remind.send': 'Kirim',
   'request.remind.footZalo':
-    'Dari Zalo-mu, atas namamu. 6pm tidak pernah mengirim pesan ke siapa pun.',
+    'Dari Zalo-mu, atas namamu. SpendMate tidak pernah mengirim pesan ke siapa pun.',
   'request.remind.foot':
-    'Dari ponselmu, atas namamu. 6pm tidak pernah mengirim pesan ke siapa pun.',
+    'Dari ponselmu, atas namamu. SpendMate tidak pernah mengirim pesan ke siapa pun.',
   'request.close.paid': '{name} sudah membayar {job}.',
   'request.close.paidNoJob': '{name} sudah membayar.',
   'request.close.byCode': 'Cocok lewat kode. Pekerjaan, seperti kata strip-nya.',
@@ -82,6 +82,6 @@ export const idRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'heldBack.type': 'Ketik',
   'heldBack.typePlaceholder': 'Jumlah dipotong',
   'heldBack.foot':
-    'Uang yang ditahan klien untuk pajak tidak pernah sampai ke hari-harimu. 6pm mencatatnya di tahunmu, beserta siapa yang masih berutang bukti potong.',
+    'Uang yang ditahan klien untuk pajak tidak pernah sampai ke hari-harimu. SpendMate mencatatnya di tahunmu, beserta siapa yang masih berutang bukti potong.',
   'heldBack.pill': 'Pajak dipotong? Tambah 10%',
 };

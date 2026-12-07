@@ -18,7 +18,7 @@ export const idShareCards: { readonly [Key in keyof typeof enShareCards]: Entry 
   'shareCards.split.bills': 'Tagihan',
   'shareCards.split.free': 'Uang bebas',
   'shareCards.year.title': '{year}-ku, dalam satu struk.',
-  'shareCards.year.receipt': '6pm · tahun',
+  'shareCards.year.receipt': 'SpendMate · tahun',
   'shareCards.year.no': 'No. {year}',
   'shareCards.year.closed': 'Malam ditutup',
   'shareCards.year.noSpend': 'Hari tanpa belanja',

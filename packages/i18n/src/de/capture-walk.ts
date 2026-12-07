@@ -53,13 +53,13 @@ export const deCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.email.s3Title': 'Deine 6pm-Adresse einfügen',
   'capture.walk.email.s3Body':
     'Kopiere sie mit dem Button unten, füge sie ein, dann „Weiter“ und „Fortfahren“.',
-  'capture.walk.email.s4Title': 'Den Code aus 6pm eingeben',
+  'capture.walk.email.s4Title': 'Den Code aus SpendMate eingeben',
   'capture.walk.email.s4Body':
-    'Gmail schickt eine Bestätigung an deine 6pm-Adresse, und 6pm zeigt dir den Code. Gib ihn neben „Bestätigen“ ein.',
+    'Gmail schickt eine Bestätigung an deine 6pm-Adresse, und SpendMate zeigt dir den Code. Gib ihn neben „Bestätigen“ ein.',
   'capture.walk.email.s5Title': 'Einen Filter für Belege anlegen',
   'capture.walk.email.s5Body':
     'Leite nicht alles weiter. Öffne die Suchoptionen und trag deine Beleg-Absender bei „Von“ ein.',
-  'capture.walk.email.s6Title': 'An 6pm weiterleiten',
+  'capture.walk.email.s6Title': 'An SpendMate weiterleiten',
   'capture.walk.email.s6Body':
     'Klicke auf „Filter erstellen“, hake „Weiterleiten an“ an, wähle deine 6pm-Adresse und klicke noch mal auf „Filter erstellen“.',
   'capture.walk.email.otherTitle': 'Andere Mail-Dienste',
@@ -79,7 +79,7 @@ export const deCaptureWalk: { readonly [Key in keyof typeof enCaptureWalk]: Entr
   'capture.walk.share.s1Title': 'Den Beleg in deiner Banking-App öffnen',
   'capture.walk.share.s1Body':
     'Der Bildschirm nach einer Überweisung oder einer aus deinem Verlauf. Tippe auf „Teilen“.',
-  'capture.walk.share.s2Title': 'Auf 6pm tippen',
+  'capture.walk.share.s2Title': 'Auf SpendMate tippen',
   'capture.walk.share.s2Body':
     'Ist es nicht zu sehen, scroll durch die App-Reihe. Du kannst auch ein oder mehrere Fotos von Belegen teilen.',
   'capture.walk.share.s3Title': 'Prüfen und bestätigen',

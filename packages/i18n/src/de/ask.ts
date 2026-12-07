@@ -3,7 +3,7 @@ import type { enAsk } from '../en-ask';
 
 // "Can I afford" is "ist … drin?", the everyday German for it. Pot names sit in „ “ after "Glas".
 export const deAsk: { readonly [Key in keyof typeof enAsk]: Entry } = {
-  'ask.title': 'Frag 6pm',
+  'ask.title': 'Frag SpendMate',
   'ask.sub': 'Was drin ist, was wäre wenn, wann es reicht',
   'ask.back': 'Zurück',
   'ask.intro':

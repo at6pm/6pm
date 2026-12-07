@@ -64,7 +64,7 @@ export const jaPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
   'plan.pot.tpl.phone': '新しいスマホ',
   'plan.pot.tpl.wedding': 'ご祝儀',
   'plan.pot.tpl.course': '習いごと',
-  'plan.sincePayday.title': '6pm以前',
+  'plan.sincePayday.title': 'SpendMate以前',
   'plan.sincePayday.question':
     '{date}の給料日から、だいたいいくら使いましたか？ 固定費は除きます。',
   'plan.sincePayday.save': '保存',
@@ -96,4 +96,5 @@ export const jaPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
   'plan.bill.cardSub': '過去の残高を返す分だけ。新しいカードの支払いは使った日に計上します。',
   'plan.bill.monthsLeft': '残り月数',
   'plan.bill.noEnd': '終わりなし',
+  'plan.fixedBills.title': '固定費',
 };

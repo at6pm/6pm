@@ -1,15 +1,18 @@
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { Easing, Keyframe } from 'react-native-reanimated';
 
 import { curves } from '@6pm/theme';
 
 import { useI18n } from '../../i18n/i18n';
-import { BackSheetHeader } from '../../ui/navigation/back-sheet-header';
-import { SheetFrame } from '../../ui/navigation/sheet-frame';
+import { haptics } from '../../ui/haptics';
+import { Symbol } from '../../ui/icons/symbol';
+import { PressScale } from '../../ui/primitives/press-scale';
+import { useTheme } from '../../ui/theme/theme';
+import { body } from '../../ui/type/fonts';
 
-/** The prototype's `screenIn`: up 12 pt from 98.5 %, over 0.35 s on the entrance curve. */
 const screenIn = new Keyframe({
   0: { opacity: 0, transform: [{ translateY: 12 }, { scale: 0.985 }] },
   100: {
@@ -19,12 +22,6 @@ const screenIn = new Keyframe({
   },
 }).duration(350);
 
-/**
- * A page one step into Settings, the way the capture guides open: the full sheet over Settings,
- * "‹ Settings" on the left to step back, the page's name in the middle, Done on the right to close
- * Settings from here, and the page's own scroll under them. Every row with a chevron in Settings
- * opens one (the route is presented as `sheet`).
- */
 export function SettingsPage({
   title,
   gap = 22,
@@ -32,14 +29,20 @@ export function SettingsPage({
   children,
 }: {
   readonly title: string;
-  /** Space between the page's sections. */
   readonly gap?: number;
-  /** Off while a row is dragged inside the page. */
   readonly scrollEnabled?: boolean;
   readonly children: ReactNode;
 }) {
+  const safe = useSafeAreaInsets();
+  const { palette } = useTheme();
+
   return (
-    <SheetFrame header={<SettingsPageTop title={title} />}>
+    <View style={{
+      flex: 1,
+      paddingTop: safe.top,
+      backgroundColor: palette.sheetSolid,
+    }}>
+      <SettingsPageTop title={title} />
       <ScrollView
         style={{ flex: 1 }}
         scrollEnabled={scrollEnabled}
@@ -50,25 +53,100 @@ export function SettingsPage({
       >
         <Animated.View
           entering={screenIn}
-          style={{ paddingTop: 8, paddingHorizontal: 16, paddingBottom: 44, gap }}
+          style={{
+            paddingTop: 12,
+            paddingHorizontal: 16,
+            paddingBottom: safe.bottom + 24,
+            gap,
+          }}
         >
           {children}
         </Animated.View>
       </ScrollView>
-    </SheetFrame>
+    </View>
   );
 }
 
-/** The grabber, "‹ Settings", the page's name, and Done. */
-export function SettingsPageTop({ title }: { readonly title: string }) {
+export function SettingsPageTop({
+  title,
+}: {
+  readonly title: string;
+}) {
   const { t } = useI18n();
+  const { palette } = useTheme();
   const router = useRouter();
+
+  const close = () => {
+    haptics.tap();
+    if (router.canGoBack()) router.back();
+    else router.replace('/settings');
+  };
+
   return (
-    <BackSheetHeader
-      title={title}
-      backLabel={t('capture.guide.back')}
-      onBack={() => router.back()}
-      onDone={() => router.dismissTo('/')}
-    />
+    <View style={{
+      minHeight: 56,
+      paddingHorizontal: 12,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      borderBottomWidth: 0.5,
+      borderBottomColor: palette.hair,
+    }}>
+      <View style={{ width: 80, alignItems: 'flex-start' }}>
+        <PressScale
+          accessibilityRole="button"
+          accessibilityLabel={t('settings.page.back')}
+          onPress={close}
+          style={{
+            width: 44,
+            height: 44,
+            borderRadius: 22,
+            backgroundColor: palette.chipBg,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Symbol
+            name="chevron_right"
+            size={26}
+            color={palette.ink}
+            style={{ transform: [{ rotate: '180deg' }] }}
+          />
+        </PressScale>
+      </View>
+
+      <Text
+        accessibilityRole="header"
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        style={{
+          ...body(18, 650),
+          flex: 1,
+          textAlign: 'center',
+          color: palette.ink,
+        }}
+      >
+        {title}
+      </Text>
+
+      <PressScale
+        accessibilityRole="button"
+        onPress={close}
+        style={{
+          width: 80,
+          minHeight: 44,
+          alignItems: 'flex-end',
+          justifyContent: 'center',
+        }}
+      >
+        <Text
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          style={{ ...body(16, 650), color: palette.ink }}
+        >
+          {t('settings.page.save')}
+        </Text>
+      </PressScale>
+    </View>
   );
 }

@@ -101,7 +101,7 @@ export function ShareSheetFrame({ t, scale }: FrameProps) {
                 <GlyphTile glyph={app.glyph} color={app.color} size={62} />
               </ShareApp>
             ))}
-            <ShareApp label="6pm">
+            <ShareApp label="SpendMate">
               <View>
                 <SixPmIcon size={62} />
                 <Reveal

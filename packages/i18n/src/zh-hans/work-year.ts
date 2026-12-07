@@ -32,7 +32,7 @@ export const zhHansWorkYear: { readonly [Key in keyof typeof enWorkYear]: Entry 
   'yearFiles.rows': { other: '{count} 行' },
   'yearFiles.more': { other: '… 还有 {count} 行' },
   'yearFiles.sub': '每笔工作收入一行，附代扣金额和凭证到达的日期。开支在第二张表。',
-  'yearFiles.nothing': '6pm 不报税，也不开发票。',
+  'yearFiles.nothing': 'SpendMate 不报税，也不开发票。',
   'yearFiles.share': '分享清单',
   'yearFiles.incomeFile': 'work-{year}.csv',
   'yearFiles.costsFile': 'work-costs-{year}.csv',

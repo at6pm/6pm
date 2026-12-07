@@ -3,7 +3,7 @@ import type { enAsk } from '../en-ask';
 
 // 6pm answers in friendly です・ます; the suggested questions are the user's own casual voice.
 export const jaAsk: { readonly [Key in keyof typeof enAsk]: Entry } = {
-  'ask.title': '6pmに聞く',
+  'ask.title': 'SpendMateに聞く',
   'ask.sub': '使える？もしも？いつ貯まる？',
   'ask.back': '戻る',
   'ask.intro':

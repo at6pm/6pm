@@ -15,11 +15,11 @@ export const deBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
 
   'backup.status.on': 'Gesichert {when}.',
   'backup.status.sub': {
-    one: 'iCloud · {count} Eintrag · verschlüsselt. 6pm läuft auch ohne.',
-    other: 'iCloud · {count} Einträge · verschlüsselt. 6pm läuft auch ohne.',
+    one: 'iCloud · {count} Eintrag · verschlüsselt. SpendMate läuft auch ohne.',
+    other: 'iCloud · {count} Einträge · verschlüsselt. SpendMate läuft auch ohne.',
   },
   'backup.status.never': 'Bereit, wenn du es bist.',
-  'backup.status.neverSub': 'iCloud · verschlüsselt. 6pm läuft auch ohne.',
+  'backup.status.neverSub': 'iCloud · verschlüsselt. SpendMate läuft auch ohne.',
   'backup.off.title': 'Behalte jeden Tag, für immer.',
   'backup.off.sub':
     'Auf diesem iPhone versiegelt, bevor es rausgeht. Der Schlüssel bleibt in deinem iCloud-Schlüsselbund, wir können also nichts lesen.',
@@ -37,7 +37,7 @@ export const deBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
   'backup.deleteConfirm': 'Noch mal tippen, um dein Backup zu löschen',
   'backup.deleting': 'Wird gelöscht …',
   'backup.deletePending':
-    'Dein Backup wird gelöscht, sobald 6pm online ist. Bis dahin wird nichts mehr gesendet.',
+    'Dein Backup wird gelöscht, sobald SpendMate online ist. Bis dahin wird nichts mehr gesendet.',
 
   'backup.found.title': 'In deiner iCloud liegt schon ein Backup.',
   'backup.found.sub':
@@ -65,7 +65,7 @@ export const deBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
   'backup.restore.wrongKey': 'Der Schlüssel auf diesem iPhone kann dieses Backup nicht öffnen.',
   'backup.restore.damaged': 'Dieses Backup ist beschädigt und kann nicht wiederhergestellt werden.',
 
-  'backup.error.network': '6pm war nicht erreichbar. Versuch es gleich noch mal.',
+  'backup.error.network': 'SpendMate war nicht erreichbar. Versuch es gleich noch mal.',
   'backup.error.keychain':
     'Der iCloud-Schlüsselbund hat den Schlüssel nicht behalten, darum wurde nichts gesichert. Prüf in den iOS-Einstellungen, ob er aktiviert ist.',
   'backup.error.tooLarge':

@@ -64,7 +64,7 @@ export const zhHansPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
   'plan.pot.tpl.phone': '新手机',
   'plan.pot.tpl.wedding': '婚礼礼金',
   'plan.pot.tpl.course': '课程',
-  'plan.sincePayday.title': '用 6pm 之前',
+  'plan.sincePayday.title': '用 SpendMate 之前',
   'plan.sincePayday.question': '从 {date} 发薪日到现在，你大约花了多少？不算固定账单。',
   'plan.sincePayday.save': '保存',
   'plan.month.title': '你的每月',
@@ -95,4 +95,5 @@ export const zhHansPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
   'plan.bill.cardSub': '只算偿还旧欠款的部分。新的刷卡消费在发生当天就计入。',
   'plan.bill.monthsLeft': '剩余月数',
   'plan.bill.noEnd': '不设期限',
+  'plan.fixedBills.title': '固定账单',
 };

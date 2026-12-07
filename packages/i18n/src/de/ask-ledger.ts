@@ -51,7 +51,7 @@ export const deAskLedger: { readonly [Key in keyof typeof enAskLedger]: Entry } 
     'Ich finde keine Kategorie „{category}“. Frag nach einer von deinen.',
   'ask.answer.noRange': 'Dafür gibt es noch nichts anzuschauen.',
   'ask.answer.chat': 'Jederzeit. Frag mich zu deinem Geld, wann immer du magst.',
-  'ask.answer.partial': 'Gezählt wird, was 6pm seit dem {since} festgehalten hat.',
+  'ask.answer.partial': 'Gezählt wird, was SpendMate seit dem {since} festgehalten hat.',
   'ask.row.total': 'Summe',
   'ask.row.before': 'Vorher',
   'ask.answer.goalPace.months': {

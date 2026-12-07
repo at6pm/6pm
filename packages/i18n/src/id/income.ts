@@ -90,7 +90,7 @@ export const idIncome: { readonly [Key in keyof typeof enIncome]: Entry } = {
   'income.today.billsStillNeed': 'Tagihan masih butuh {amount}',
   'income.today.byDate': '{name} sebelum {date}',
   'income.today.cameIn': 'Ada uang masuk?',
-  'income.today.cameInSub': 'Beri tahu 6pm, atau tunggu notifikasi bank',
+  'income.today.cameInSub': 'Beri tahu SpendMate, atau tunggu notifikasi bank',
   'income.today.gotPaid': 'Aku sudah dibayar',
   'income.today.covered': { other: 'Cukup {count} hari' },
   'income.today.coveredTo': ' · sampai {date}',

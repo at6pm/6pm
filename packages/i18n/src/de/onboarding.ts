@@ -16,7 +16,7 @@ export const deOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
 
   'onboarding.privacy.title': 'Dein Geld bleibt auf deinem Handy.',
   'onboarding.privacy.sub':
-    '6pm behält keine Kopie deiner Ausgaben. Keine Werbung, nichts wird verkauft.',
+    'SpendMate behält keine Kopie deiner Ausgaben. Keine Werbung, nichts wird verkauft.',
   'onboarding.privacy.phone': 'Nur auf diesem iPhone',
   'onboarding.privacy.phoneSub': 'Kein Konto anlegen, nirgends anmelden',
   'onboarding.privacy.backup': 'Backups, die nur du öffnen kannst',
@@ -24,7 +24,7 @@ export const deOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.privacy.source': 'Quelloffen',
   'onboarding.privacy.sourceSub': 'Lies jede Zeile auf GitHub',
   'onboarding.privacy.foot':
-    'Weitergeleitete Beleg-E-Mails, Bankmitteilungen und Fragen an „Frag 6pm“ laufen über unseren Server, damit sie gelesen werden, und werden danach gelöscht.',
+    'Weitergeleitete Beleg-E-Mails, Bankmitteilungen und Fragen an „Frag SpendMate“ laufen über unseren Server, damit sie gelesen werden, und werden danach gelöscht.',
   'onboarding.privacy.cta': 'Verstanden',
 
   'onboarding.income.title': 'Einnahmen',
@@ -118,15 +118,15 @@ export const deOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.future.noteNone': 'Dann bleibt nichts zum Ausgeben. Versuch einen kleineren Anteil.',
 
   'onboarding.wallets.title': 'Womit zahlst du?',
-  'onboarding.wallets.sub': 'Damit 6pm ihre Belege und QR-Codes erkennt. Wähl alle, die passen.',
+  'onboarding.wallets.sub': 'Damit SpendMate ihre Belege und QR-Codes erkennt. Wähl alle, die passen.',
   'onboarding.wallets.cash': 'Bargeld',
 
-  'onboarding.catch.title': 'So erwischt 6pm Ausgaben',
+  'onboarding.catch.title': 'So erwischt SpendMate Ausgaben',
   'onboarding.catch.sub':
     'Das meiste kommt von selbst und wartet dann im Eingang auf einen Ein-Minuten-Check um {time}.',
   'onboarding.catch.auto.title': 'Zahlungen von selbst eintragen lassen',
   'onboarding.catch.auto.body':
-    'Einrichten und prüfen: ein paar Schritte, die sich lohnen. 6pm ist am nützlichsten, wenn Zahlungen von selbst ankommen. Gib ihm ein paar Tage, dann merkst du es.',
+    'Einrichten und prüfen: ein paar Schritte, die sich lohnen. SpendMate ist am nützlichsten, wenn Zahlungen von selbst ankommen. Gib ihm ein paar Tage, dann merkst du es.',
   'onboarding.catch.readyNothing': 'Bereit, nichts einzurichten',
   'onboarding.catch.ready': 'Bereit',
   'onboarding.catch.seeHow': 'So geht’s',
@@ -138,7 +138,7 @@ export const deOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.catch.share.tab': 'Teilen',
   'onboarding.catch.share.title': 'Belege teilen',
   'onboarding.catch.share.body':
-    'Teil Bankbelege, Fotos oder PDFs mit 6pm, gern mehrere auf einmal. Dein iPhone liest sie.',
+    'Teil Bankbelege, Fotos oder PDFs mit SpendMate, gern mehrere auf einmal. Dein iPhone liest sie.',
   'onboarding.catch.share.receipt': 'ÜBERWEISUNGSBELEG',
   'onboarding.catch.wallet.tab': 'Apple Pay',
   'onboarding.catch.wallet.title': 'Apple Pay-Zahlungen',
@@ -160,7 +160,7 @@ export const deOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.catch.add.tab': 'Sagen',
   'onboarding.catch.add.title': 'Tippen oder sagen',
   'onboarding.catch.add.body':
-    'Halt den Scan-Button für Schnell erfassen und sag „Kaffee {amount}“, oder sag Siri „In 6pm erfassen“.',
+    'Halt den Scan-Button für Schnell erfassen und sag „Kaffee {amount}“, oder sag Siri „In SpendMate erfassen“.',
   'onboarding.catch.add.said': '„Kaffee, {amount}“',
   'onboarding.catch.add.amountDong': '35 Tausend',
   'onboarding.catch.add.item': 'Kaffee',
@@ -188,7 +188,7 @@ export const deOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
 
   'onboarding.reveal.kicker': 'Jeden Tag verfügbar',
   'onboarding.reveal.seeYou': 'Das war’s. Bis {time}.',
-  'onboarding.reveal.noReminder': 'Keine Erinnerung gesetzt. Öffne 6pm gegen {time}.',
+  'onboarding.reveal.noReminder': 'Keine Erinnerung gesetzt. Öffne SpendMate gegen {time}.',
   'onboarding.reveal.bills': 'Fixkosten',
   'onboarding.reveal.future': 'Zukunfts-Ich',
   'onboarding.reveal.spend': 'Zum Ausgeben',
@@ -197,7 +197,7 @@ export const deOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
     other:
       '{income} rein, minus Fixkosten und Zukunfts-Ich, verteilt auf die {count} Tage bis zum Zahltag.',
   },
-  'onboarding.reveal.open': '6pm öffnen',
+  'onboarding.reveal.open': 'SpendMate öffnen',
   'onboarding.reveal.sincePayday': 'Seit dem Zahltag am {date} etwa {amount} ausgegeben',
   'onboarding.reveal.sincePaydayEdit': 'Ändern, was du seit dem Zahltag ausgegeben hast',
   'onboarding.reveal.sincePaydayHint': 'Ohne Fixkosten. Ungefähr reicht.',

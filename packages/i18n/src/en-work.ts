@@ -20,7 +20,7 @@ export const enWork = {
   'work.key.always': 'Always work',
   'work.key.alwaysSub': 'arrives stamped',
   'work.key.sometimes': 'Sometimes',
-  'work.key.sometimesSub': '6pm asks, one tap',
+  'work.key.sometimesSub': 'SpendMate asks, one tap',
   'work.key.never': 'Never',
   'work.key.neverSub': 'never asked',
 

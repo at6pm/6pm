@@ -15,11 +15,11 @@ export const frBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
 
   'backup.status.on': 'Sauvegardé {when}.',
   'backup.status.sub': {
-    one: 'iCloud · {count} élément · chiffré. 6pm marche aussi sans.',
-    other: 'iCloud · {count} éléments · chiffrés. 6pm marche aussi sans.',
+    one: 'iCloud · {count} élément · chiffré. SpendMate marche aussi sans.',
+    other: 'iCloud · {count} éléments · chiffrés. SpendMate marche aussi sans.',
   },
   'backup.status.never': 'Prête quand tu l’es.',
-  'backup.status.neverSub': 'iCloud · chiffrée. 6pm marche aussi sans.',
+  'backup.status.neverSub': 'iCloud · chiffrée. SpendMate marche aussi sans.',
   'backup.off.title': 'Garde chaque journée, pour toujours.',
   'backup.off.sub':
     'Scellée sur cet iPhone avant de partir. La clé reste dans ton Trousseau iCloud, donc nous ne pouvons rien lire.',
@@ -38,7 +38,7 @@ export const frBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
   'backup.deleteConfirm': 'Touche encore pour supprimer ta sauvegarde',
   'backup.deleting': 'Suppression…',
   'backup.deletePending':
-    'Ta sauvegarde sera supprimée dès que 6pm sera en ligne. Plus rien n’est envoyé d’ici là.',
+    'Ta sauvegarde sera supprimée dès que SpendMate sera en ligne. Plus rien n’est envoyé d’ici là.',
 
   'backup.found.title': 'Il y a déjà une sauvegarde dans ton iCloud.',
   'backup.found.sub':

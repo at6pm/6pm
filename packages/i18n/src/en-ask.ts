@@ -1,6 +1,6 @@
 /** Ask 6pm: the chat screen, its suggestions, the free-question meter and the answers' words. */
 export const enAsk = {
-  'ask.title': 'Ask 6pm',
+  'ask.title': 'Ask SpendMate',
   'ask.sub': 'What fits, what if, when it’s covered',
   'ask.back': 'Back',
   'ask.intro':

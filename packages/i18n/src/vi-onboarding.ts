@@ -17,7 +17,7 @@ export const viOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   
   'onboarding.privacy.title': 'Tiền của bạn, chỉ trên máy bạn.',
   'onboarding.privacy.sub':
-    '6pm không giữ bản sao chi tiêu nào. Không quảng cáo, không bán dữ liệu.',
+    'SpendMate không giữ bản sao chi tiêu nào. Không quảng cáo, không bán dữ liệu.',
   'onboarding.privacy.phone': 'Chỉ trên iPhone này',
   'onboarding.privacy.phoneSub': 'Không tạo tài khoản, không đăng ký gì cả',
   'onboarding.privacy.backup': 'Sao lưu chỉ bạn mở được',
@@ -111,15 +111,15 @@ export const viOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.future.noteNone': 'Vậy là hết sạch tiền tiêu. Thử để riêng ít lại chút.',
 
   'onboarding.wallets.title': 'Bạn hay trả bằng gì?',
-  'onboarding.wallets.sub': 'Để 6pm đọc được biên lai và mã QR của tụi nó. Chọn hết cái bạn dùng.',
+  'onboarding.wallets.sub': 'Để SpendMate đọc được biên lai và mã QR của tụi nó. Chọn hết cái bạn dùng.',
   'onboarding.wallets.cash': 'Tiền mặt',
 
-  'onboarding.catch.title': '6pm bắt khoản chi thế nào',
+  'onboarding.catch.title': 'SpendMate bắt khoản chi thế nào',
   'onboarding.catch.sub':
     'Phần lớn tự vào, rồi chờ trong Inbox để bạn xem lại một phút lúc {time}.',
   'onboarding.catch.auto.title': 'Để các khoản chi tự ghi',
   'onboarding.catch.auto.body':
-    'Cài và kiểm tra mất vài bước, nhưng đáng. 6pm hữu ích nhất khi các khoản chi tự về. Dùng vài ngày là bạn thấy.',
+    'Cài và kiểm tra mất vài bước, nhưng đáng. SpendMate hữu ích nhất khi các khoản chi tự về. Dùng vài ngày là bạn thấy.',
   'onboarding.catch.readyNothing': 'Sẵn sàng, không cần cài gì',
   'onboarding.catch.ready': 'Sẵn sàng',
   'onboarding.catch.seeHow': 'Xem cách',
@@ -131,7 +131,7 @@ export const viOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.catch.share.tab': 'Chia sẻ',
   'onboarding.catch.share.title': 'Chia sẻ biên lai',
   'onboarding.catch.share.body':
-    'Chia sẻ biên lai ngân hàng, ảnh hay PDF sang 6pm, nhiều tấm một lần. iPhone tự đọc.',
+    'Chia sẻ biên lai ngân hàng, ảnh hay PDF sang SpendMate, nhiều tấm một lần. iPhone tự đọc.',
   'onboarding.catch.share.receipt': 'BIÊN LAI CHUYỂN KHOẢN',
   'onboarding.catch.wallet.tab': 'Apple Pay',
   'onboarding.catch.wallet.title': 'Chạm Apple Pay',
@@ -146,7 +146,7 @@ export const viOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.catch.email.tab': 'Email',
   'onboarding.catch.email.title': 'Chuyển tiếp email biên lai',
   'onboarding.catch.email.body':
-    'Email của Grab, Shopee hay ngân hàng chuyển tới địa chỉ 6pm riêng của bạn là tự ghi.',
+    'Email của Grab, Shopee hay ngân hàng chuyển tới địa chỉ SpendMate riêng của bạn là tự ghi.',
   'onboarding.catch.email.receipt': 'Biên lai của bạn · {amount}',
   'onboarding.catch.email.order': 'Đã thanh toán · {amount}',
   'onboarding.catch.email.address': 'ban@at6pm.app',
@@ -163,7 +163,7 @@ export const viOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
     'Con số hôm nay ngay trên màn hình khoá. Quét từ Trung tâm điều khiển hay nút Tác vụ.',
   'onboarding.catch.lock.safe': 'Hôm nay',
   'onboarding.catch.lock.ready': 'Sẵn sàng, thêm lúc nào cũng được',
-  'onboarding.catch.setup.later': 'Trong Cài đặt cũng có, ở mục Cách 6pm bắt khoản chi.',
+  'onboarding.catch.setup.later': 'Trong Cài đặt cũng có, ở mục Cách SpendMate bắt khoản chi.',
   'onboarding.catch.setup.copied': 'Đã chép',
 
   'onboarding.close.title': 'Mấy giờ thì chốt ngày?',
@@ -179,7 +179,7 @@ export const viOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
 
   'onboarding.reveal.kicker': 'Mỗi ngày tiêu được',
   'onboarding.reveal.seeYou': 'Vậy thôi đó. Hẹn bạn lúc {time}.',
-  'onboarding.reveal.noReminder': 'Không đặt nhắc. Tầm {time} nhớ mở 6pm nha.',
+  'onboarding.reveal.noReminder': 'Không đặt nhắc. Tầm {time} nhớ mở SpendMate nha.',
   'onboarding.reveal.bills': 'Hoá đơn',
   'onboarding.reveal.future': 'Bạn của tương lai',
   'onboarding.reveal.spend': 'Để tiêu',
@@ -187,7 +187,7 @@ export const viOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
     other:
       '{income} tiền vào, trừ hoá đơn và bạn của tương lai, chia đều cho {count} ngày tới ngày lương.',
   },
-  'onboarding.reveal.open': 'Mở 6pm',
+  'onboarding.reveal.open': 'Mở SpendMate',
   'onboarding.reveal.sincePayday': 'Từ ngày lương {date}, đã tiêu khoảng {amount}',
   'onboarding.reveal.sincePaydayEdit': 'Sửa số đã tiêu từ ngày lương',
   'onboarding.reveal.sincePaydayHint': 'Không tính hoá đơn. Khoảng chừng là được.',

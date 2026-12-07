@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Text, View, type LayoutChangeEvent, type TextLayoutEvent } from 'react-native';
 import Animated, {
+  cancelAnimation,
   Easing,
   ReduceMotion,
   useAnimatedStyle,
@@ -14,6 +15,7 @@ import type { LunarTradition, SeasonDay } from '@6pm/domain';
 import { seasonInk } from '@6pm/theme';
 
 import { useI18n } from '../../i18n/i18n';
+import { useScreenActive } from '../../ui/sky/screen-activity';
 import { useTheme } from '../../ui/theme/theme';
 import { body } from '../../ui/type/fonts';
 
@@ -51,12 +53,14 @@ function Lantern({
   const out = useSharedValue(lit || goingOut ? 0 : OUT_SHADE);
   useEffect(() => {
     if (still) {
+      cancelAnimation(angle);
       angle.set(0);
       return;
     }
     angle.set(
       withRepeat(withTiming(4, { duration: (7 + index * 0.6) * 1000, easing: sway }), -1, true),
     );
+    return () => cancelAnimation(angle);
   }, [angle, index, still]);
   useEffect(() => {
     if (lit) out.set(0);
@@ -129,6 +133,7 @@ export function SeasonKicker({
   const { palette, serious } = useTheme();
   const { t } = useI18n();
   const reduceMotion = useReducedMotion();
+  const active = useScreenActive();
   const countdown = day.kind === 'countdown';
   const count = countdown ? day.lanterns : 7;
   const left = countdown ? day.left : count;
@@ -177,7 +182,7 @@ export function SeasonKicker({
               lit={i < left}
               goingOut={countdown && i === left}
               pouch={tradition === 'seollal'}
-              still={reduceMotion}
+              still={reduceMotion || !active}
             />
           ))}
         </View>

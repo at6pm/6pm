@@ -69,7 +69,7 @@ export const idPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
   'plan.pot.tpl.phone': 'HP baru',
   'plan.pot.tpl.wedding': 'Kado nikahan',
   'plan.pot.tpl.course': 'Kursus',
-  'plan.sincePayday.title': 'Sebelum 6pm',
+  'plan.sincePayday.title': 'Sebelum SpendMate',
   'plan.sincePayday.question':
     'Sejak gajian {date}, kira-kira sudah berapa yang terpakai? Tidak termasuk tagihan.',
   'plan.sincePayday.save': 'Simpan',
@@ -102,4 +102,5 @@ export const idPlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
     'Hanya yang melunasi saldo lama. Belanja baru pakai kartu dihitung di hari terjadinya.',
   'plan.bill.monthsLeft': 'Sisa bulan',
   'plan.bill.noEnd': 'Tanpa akhir',
+  'plan.fixedBills.title': 'Tagihan rutin',
 };

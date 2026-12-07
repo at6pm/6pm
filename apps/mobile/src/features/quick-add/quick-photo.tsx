@@ -174,7 +174,7 @@ export function TicketWithPrint({
               color: uri ? '#fff' : palette.inkSoft,
               fontWeight: '600',
             }}>
-              {photos.length ? current + 1 : 0}/{photos.length || 3}
+              {photos.length}/3
             </Text>
           </View>
 

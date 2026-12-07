@@ -27,16 +27,16 @@ export const koFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'firstCatch.path.wallet': 'Wallet',
   'firstCatch.path.receipt': '영수증',
   'firstCatch.path.share': '공유',
-  'firstCatch.path.app': '6pm',
+  'firstCatch.path.app': 'SpendMate',
   'firstCatch.stuck.alerts':
-    '아직 6pm에 아무것도 안 왔어요. 알림이 왔다면 단축어가 넘겨주지 않는 것 같아요.',
+    '아직 SpendMate에 아무것도 안 왔어요. 알림이 왔다면 단축어가 넘겨주지 않는 것 같아요.',
   'firstCatch.stuck.alertsAccess':
-    '아직 6pm에 아무것도 안 왔어요. 알림이 왔다면 6pm에 알림 접근 권한이 있는지 확인하세요.',
+    '아직 SpendMate에 아무것도 안 왔어요. 알림이 왔다면 SpendMate에 알림 접근 권한이 있는지 확인하세요.',
   'firstCatch.stuck.alertSkipped': '단축어가 알림을 넘겼지만 결제가 아니었어요.',
   'firstCatch.stuck.wallet':
-    '아직 6pm에 아무것도 안 왔어요. 결제했다면 자동화가 6pm에 기록을 실행하는지 확인하세요.',
+    '아직 SpendMate에 아무것도 안 왔어요. 결제했다면 자동화가 SpendMate에 기록을 실행하는지 확인하세요.',
   'firstCatch.stuck.share':
-    '아직 아무것도 안 왔어요. 사진에서 영수증 스크린샷을 공유하고 6pm을 고르세요.',
+    '아직 아무것도 안 왔어요. 사진에서 영수증 스크린샷을 공유하고 SpendMate을 고르세요.',
   'firstCatch.fix.shortcut': '단축어 고치기',
   'firstCatch.fix.access': '권한 확인',
   'firstCatch.fix.share': '방법 보기',
@@ -71,7 +71,7 @@ export const koFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'catch.health.quiet': { other: '{count}건 이후 {days}일째 조용해요.' },
   'catch.health.why.shortcut': 'iOS는 업데이트 후 자동화를 끄기도 해요.',
   'catch.health.why.access': 'Android는 업데이트 후 알림 접근 권한을 끄기도 해요.',
-  'catch.health.why.email': '메일이 아직 6pm으로 영수증을 전달하는지 확인하세요.',
+  'catch.health.why.email': '메일이 아직 SpendMate으로 영수증을 전달하는지 확인하세요.',
   'catch.health.check.shortcut': '단축어 확인',
   'catch.health.check.access': '권한 확인',
   'catch.health.check.email': '전달 확인',
@@ -90,18 +90,18 @@ export const koFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'testAlert.send': '알림 테스트하기',
   'testAlert.sent': '보냈어요. 도착하는지 보고 있어요…',
   'testAlert.works': '잘 돼요. 실제 은행 알림도 똑같이 도착해요.',
-  'testAlert.nothing': '아무것도 안 왔어요. 6pm에 알림 접근 권한이 있는지 확인하세요.',
+  'testAlert.nothing': '아무것도 안 왔어요. SpendMate에 알림 접근 권한이 있는지 확인하세요.',
   'testAlert.nothingShortcut':
-    '아무것도 안 왔어요. 단축어에서 자동화가 켜져 있는지, 6pm이 앱 목록에 있는지 확인하세요.',
-  'testAlert.blocked': '6pm에 알림을 보낼 권한이 없어서 테스트를 보낼 수 없어요.',
+    '아무것도 안 왔어요. 단축어에서 자동화가 켜져 있는지, SpendMate이 앱 목록에 있는지 확인하세요.',
+  'testAlert.blocked': 'SpendMate에 알림을 보낼 권한이 없어서 테스트를 보낼 수 없어요.',
   'testAlert.failed': '테스트를 보내지 못했어요. 다시 해 보세요.',
   'testAlert.retry': '다시 보내기',
-  'testAlert.notice.title': '6pm · 테스트 알림',
+  'testAlert.notice.title': 'SpendMate · 테스트 알림',
   'testAlert.notice.body': '테스트: {amount} 결제. 실제 결제가 아니에요.',
   'testAlert.channel': '테스트 알림',
   'testAlert.slip.note': '테스트일 뿐, 결제가 아니에요. 아무것도 기록하지 않았어요.',
   'testAlert.firstTry':
     '아무것도 안 왔어요. 설치나 업데이트 직후에는 iPhone이 첫 시도를 놓칠 때가 있어요. 다시 보내 보세요.',
   'testAlert.stillNothing':
-    '그래도 안 오나요? 단축어에서 자동화가 켜져 있는지, 6pm이 앱 목록에 있는지 확인하세요.',
+    '그래도 안 오나요? 단축어에서 자동화가 켜져 있는지, SpendMate이 앱 목록에 있는지 확인하세요.',
 };

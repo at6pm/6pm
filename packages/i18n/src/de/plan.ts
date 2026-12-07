@@ -67,7 +67,7 @@ export const dePlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
   'plan.pot.tpl.phone': 'Neues Handy',
   'plan.pot.tpl.wedding': 'Hochzeitsgeschenk',
   'plan.pot.tpl.course': 'Kurs',
-  'plan.sincePayday.title': 'Vor 6pm',
+  'plan.sincePayday.title': 'Vor SpendMate',
   'plan.sincePayday.question':
     'Wie viel hast du seit dem Zahltag am {date} ungefähr ausgegeben? Ohne Fixkosten.',
   'plan.sincePayday.save': 'Sichern',
@@ -100,4 +100,5 @@ export const dePlan: { readonly [Key in keyof typeof enPlan]: Entry } = {
     'Nur was einen alten Saldo abbezahlt. Neue Kartenausgaben zählen an dem Tag, an dem sie passieren.',
   'plan.bill.monthsLeft': 'Monate übrig',
   'plan.bill.noEnd': 'Kein Ende',
+  'plan.fixedBills.title': 'Regelmäßige Rechnungen',
 };

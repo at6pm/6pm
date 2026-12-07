@@ -14,10 +14,10 @@ export const viBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
 
   'backup.status.on': 'Đã sao lưu {when}.',
   'backup.status.sub': {
-    other: 'iCloud · {count} mục · đã mã hóa. 6pm vẫn chạy tốt khi không có nó.',
+    other: 'iCloud · {count} mục · đã mã hóa. SpendMate vẫn chạy tốt khi không có nó.',
   },
   'backup.status.never': 'Sẵn sàng khi bạn muốn.',
-  'backup.status.neverSub': 'iCloud · đã mã hóa. 6pm vẫn chạy tốt khi không có nó.',
+  'backup.status.neverSub': 'iCloud · đã mã hóa. SpendMate vẫn chạy tốt khi không có nó.',
   'backup.off.title': 'Giữ mọi ngày, mãi mãi.',
   'backup.off.sub':
     'Được niêm phong ngay trên iPhone trước khi gửi đi. Khóa nằm trong Chuỗi khóa iCloud của bạn, nên chúng tôi không đọc được gì.',
@@ -35,7 +35,7 @@ export const viBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
   'backup.deleteConfirm': 'Chạm lần nữa để xóa bản sao lưu',
   'backup.deleting': 'Đang xóa…',
   'backup.deletePending':
-    'Bản sao lưu sẽ được xóa ngay khi 6pm có mạng. Trong lúc đó sẽ không gửi thêm gì.',
+    'Bản sao lưu sẽ được xóa ngay khi SpendMate có mạng. Trong lúc đó sẽ không gửi thêm gì.',
 
   'backup.found.title': 'iCloud của bạn đã có một bản sao lưu.',
   'backup.found.sub':
@@ -56,7 +56,7 @@ export const viBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
   'backup.restore.looking': 'Đang tìm bản sao lưu của bạn…',
   'backup.restore.none': 'Không tìm thấy bản sao lưu cho Chuỗi khóa iCloud này.',
   'backup.restore.unsupported':
-    'Bản sao lưu này do phiên bản 6pm mới hơn tạo ra. Hãy cập nhật ứng dụng để khôi phục.',
+    'Bản sao lưu này do phiên bản SpendMate mới hơn tạo ra. Hãy cập nhật ứng dụng để khôi phục.',
   'backup.restore.wrongKey': 'Khóa trên iPhone này không mở được bản sao lưu.',
   'backup.restore.damaged': 'Bản sao lưu bị hỏng nên không thể khôi phục.',
 

@@ -39,8 +39,8 @@ export const frRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'request.remind.edit': 'Le message, à modifier',
   'request.remind.sendZalo': 'Envoyer par Zalo',
   'request.remind.send': 'Envoyer',
-  'request.remind.footZalo': 'Depuis ton Zalo, en ton nom. 6pm n’écrit jamais à personne.',
-  'request.remind.foot': 'Depuis ton téléphone, en ton nom. 6pm n’écrit jamais à personne.',
+  'request.remind.footZalo': 'Depuis ton Zalo, en ton nom. SpendMate n’écrit jamais à personne.',
+  'request.remind.foot': 'Depuis ton téléphone, en ton nom. SpendMate n’écrit jamais à personne.',
   'request.close.paid': '{name} a payé {job}.',
   'request.close.paidNoJob': '{name} a payé.',
   'request.close.byCode': 'Trouvé grâce au code. Travail, comme le dit la bande.',
@@ -83,6 +83,6 @@ export const frRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'heldBack.type': 'Saisir',
   'heldBack.typePlaceholder': 'Montant retenu',
   'heldBack.foot':
-    'L’argent qu’un client garde pour l’impôt n’atteint jamais tes jours. 6pm le note dans ton année, avec qui te doit encore l’attestation.',
+    'L’argent qu’un client garde pour l’impôt n’atteint jamais tes jours. SpendMate le note dans ton année, avec qui te doit encore l’attestation.',
   'heldBack.pill': 'Impôt retenu ? Ajouter 10 %',
 };

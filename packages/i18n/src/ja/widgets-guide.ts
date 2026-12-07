@@ -4,7 +4,7 @@ import type { enWidgetsGuide } from '../en-widgets-guide';
 // The steps use the button names the Japanese iPhone shows (編集, ウィジェットを追加, カスタマイズ).
 export const jaWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: Entry } = {
   'widgetsGuide.title': 'ウィジェットとコントロール',
-  'widgetsGuide.headline': '6pmを、ひと目で、ワンタップで。',
+  'widgetsGuide.headline': 'SpendMateを、ひと目で、ワンタップで。',
   'widgetsGuide.lede':
     '今日使えるお金をいつも見る場所に。アプリを探さずに「QRをスキャン」や「クイック追加」を開けます。',
   'widgetsGuide.lookMax': 'あなたの着せかえで表示。',
@@ -31,7 +31,7 @@ export const jaWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.home.step1': 'ホーム画面の何もないところを、アプリが揺れはじめるまで長押しします。',
   'widgetsGuide.home.step2': '上の隅の「編集」をタップし、「ウィジェットを追加」をタップします。',
   'widgetsGuide.home.step3':
-    '6pmを検索し、好きなサイズまでスワイプして「ウィジェットを追加」をタップします。',
+    'SpendMateを検索し、好きなサイズまでスワイプして「ウィジェットを追加」をタップします。',
 
   'widgetsGuide.lock.title': 'ロック画面ウィジェット',
   'widgetsGuide.lock.what': 'ロックを解除しなくても、今日の残りが分かります。',
@@ -39,7 +39,7 @@ export const jaWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.lock.card': 'カード',
   'widgetsGuide.lock.step1': 'ロック画面を長押しして、「カスタマイズ」をタップします。',
   'widgetsGuide.lock.step2': '「ロック画面」を選び、時計の下のスペースをタップします。',
-  'widgetsGuide.lock.step3': '6pmをタップして、リング、1行の数字、または瓶を選びます。',
+  'widgetsGuide.lock.step3': 'SpendMateをタップして、リング、1行の数字、または瓶を選びます。',
 
   'widgetsGuide.control.title': 'コントロールセンター',
   'widgetsGuide.control.what':
@@ -48,7 +48,7 @@ export const jaWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.control.step1': '画面の右上隅から下にスワイプします。',
   'widgetsGuide.control.step2':
     '何もないところを長押しして、「コントロールを追加」をタップします。',
-  'widgetsGuide.control.step3': '6pmを検索して、「QRをスキャン」か「クイック追加」を選びます。',
+  'widgetsGuide.control.step3': 'SpendMateを検索して、「QRをスキャン」か「クイック追加」を選びます。',
   'widgetsGuide.control.note':
     '同じふたつを、ロック画面下の懐中電灯やカメラの代わりに置くこともできます。',
 
@@ -58,9 +58,9 @@ export const jaWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.action.step1': '設定を開き、「アクションボタン」をタップします。',
   'widgetsGuide.action.step2':
     '「コントロール」までスワイプし、その下のコントロール名をタップします。',
-  'widgetsGuide.action.step3': '6pmを検索して、「QRをスキャン」か「クイック追加」を選びます。',
+  'widgetsGuide.action.step3': 'SpendMateを検索して、「QRをスキャン」か「クイック追加」を選びます。',
   'widgetsGuide.action.note':
-    '声のほうがいい？ Siriに「6pmで記録」と言って、金額を伝えてください。',
+    '声のほうがいい？ Siriに「SpendMateで記録」と言って、金額を伝えてください。',
 
   'widgetsGuide.live.title': 'ライブアクティビティ',
   'widgetsGuide.live.what':
@@ -69,7 +69,7 @@ export const jaWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
     'QRをスキャンして銀行アプリで支払います。支払いはロック画面で待っています。',
   'widgetsGuide.live.step2': 'お金が出たら「支払い済み」をタップ。自動で閉じます。',
   'widgetsGuide.live.step3':
-    '表示されない？ 設定で6pmを開き、「ライブアクティビティ」をオンにしてください。',
+    '表示されない？ 設定でSpendMateを開き、「ライブアクティビティ」をオンにしてください。',
 
   'widgetsGuide.home.addSafe': '「今日使えるお金」を追加',
   'widgetsGuide.lock.jar': '瓶',
@@ -82,7 +82,7 @@ export const jaWidgetsGuide: { readonly [Key in keyof typeof enWidgetsGuide]: En
   'widgetsGuide.tiles.step1': '画面の上から2回下にスワイプします。',
   'widgetsGuide.tiles.step2': '鉛筆アイコンをタップしてタイルを編集します。',
   'widgetsGuide.tiles.step3':
-    '6pmの「QRをスキャン」と「クイック追加」を見つけて、上にドラッグします。',
+    'SpendMateの「QRをスキャン」と「クイック追加」を見つけて、上にドラッグします。',
   'widgetsGuide.tiles.addScan': '「QRをスキャン」タイルを追加',
   'widgetsGuide.tiles.addQuickAdd': '「クイック追加」タイルを追加',
   'widgetsGuide.tiles.scanIn': '「QRをスキャン」はクイック設定にあります',

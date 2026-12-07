@@ -90,7 +90,7 @@ export const jaIncome: { readonly [Key in keyof typeof enIncome]: Entry } = {
   'income.today.billsStillNeed': '請求にまだ{amount}',
   'income.today.byDate': '{name}は{date}まで',
   'income.today.cameIn': 'お金が入った？',
-  'income.today.cameInSub': '6pmに伝えるか、銀行の通知を待って',
+  'income.today.cameInSub': 'SpendMateに伝えるか、銀行の通知を待って',
   'income.today.gotPaid': '入金があった',
   'income.today.covered': { other: '{count}日分あり' },
   'income.today.coveredTo': ' · {date}まで',

@@ -18,7 +18,7 @@ export const zhHansShareCards: { readonly [Key in keyof typeof enShareCards]: En
   'shareCards.split.bills': '账单',
   'shareCards.split.free': '可自由花',
   'shareCards.year.title': '我的{year}，打成一张小票。',
-  'shareCards.year.receipt': '6pm · 年度',
+  'shareCards.year.receipt': 'SpendMate · 年度',
   'shareCards.year.no': '第{year}号',
   'shareCards.year.closed': '日结的晚上',
   'shareCards.year.noSpend': '零花费天数',

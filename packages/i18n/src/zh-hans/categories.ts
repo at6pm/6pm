@@ -28,7 +28,7 @@ export const zhHansCategories: { readonly [Key in keyof typeof enCategories]: En
   'categories.edit.daily': '计入每日额度',
   'categories.edit.dailySub': '可以报销的开销（比如工作）就关掉。',
   'categories.edit.delete': '删除 · 其中的开销移到“{name}”',
-  'categories.edit.locked': '6pm Max 专享',
+  'categories.edit.locked': 'SpendMate Max 专享',
   'categories.pack.free': '免费 · {count}',
   'categories.pack.max': 'MAX',
   'categories.pack.essentials': '基础',

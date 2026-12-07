@@ -17,7 +17,7 @@ export const deWork: { readonly [Key in keyof typeof enWork]: Entry } = {
   'work.key.always': 'Immer Arbeit',
   'work.key.alwaysSub': 'kommt gestempelt',
   'work.key.sometimes': 'Manchmal',
-  'work.key.sometimesSub': '6pm fragt, ein Tippen',
+  'work.key.sometimesSub': 'SpendMate fragt, ein Tippen',
   'work.key.never': 'Nie',
   'work.key.neverSub': 'nie gefragt',
   'work.close.hint': 'Nach rechts zum Behalten · Stempel tippen, wenn es für die Arbeit war',

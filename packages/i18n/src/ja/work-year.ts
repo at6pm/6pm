@@ -35,7 +35,7 @@ export const jaWorkYear: { readonly [Key in keyof typeof enWorkYear]: Entry } = 
   'yearFiles.more': { other: '… ほか{count}行' },
   'yearFiles.sub':
     '仕事の入金ごとに1行、源泉徴収額と証明書が届いた日つき。経費は2枚目のシートにあります。',
-  'yearFiles.nothing': '6pmは申告も請求書の発行もしません。',
+  'yearFiles.nothing': 'SpendMateは申告も請求書の発行もしません。',
   'yearFiles.share': 'リストを共有',
   'yearFiles.incomeFile': 'work-{year}.csv',
   'yearFiles.costsFile': 'work-costs-{year}.csv',

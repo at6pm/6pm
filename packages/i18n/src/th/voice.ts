@@ -10,7 +10,7 @@ export const thVoice: { readonly [Key in keyof typeof enVoice]: Entry } = {
   'voice.unavailable': 'การพูดต้องใช้การป้อนตามคำบอก{language}บน iPhone เครื่องนี้',
   'voice.language.vi': 'ภาษาเวียดนาม',
   'voice.language.en': 'ภาษาอังกฤษ',
-  'voice.denied': 'ไมโครโฟนหรือการรู้จำเสียงพูดปิดอยู่สำหรับ 6pm',
+  'voice.denied': 'ไมโครโฟนหรือการรู้จำเสียงพูดปิดอยู่สำหรับ SpendMate',
   'voice.openSettings': 'เปิดการตั้งค่า',
   'voice.tapHint': 'พูดรายการเงินสด',
   'voice.promptTap': 'พูดเหมือนพิมพ์แชตหาเพื่อน',

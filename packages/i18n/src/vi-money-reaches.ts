@@ -50,7 +50,7 @@ export const viMoneyReaches: { readonly [Key in keyof typeof enMoneyReaches]: En
   'onboarding.line.payDay6': 'Chủ nhật. Ghi rồi.',
   'onboarding.line.payTwice': 'Hai lần mỗi tháng. Ghi rồi.',
   'onboarding.landed.title': 'Khi có thì có',
-  'onboarding.landed.sub': 'Không cần nhập gì. Tiền về lúc nào, 6pm tính lúc đó.',
+  'onboarding.landed.sub': 'Không cần nhập gì. Tiền về lúc nào, SpendMate tính lúc đó.',
   'onboarding.landed.slipIn': 'TIỀN VÀO',
   'onboarding.landed.slipNotYet': 'CHƯA CÓ',
   'onboarding.landed.billsFirst': 'HOÁ ĐƠN TRƯỚC',

@@ -212,7 +212,7 @@ export function CardMark({
       ]}
     >
       <Text {...ON_CARD} style={{ ...display(18, 700), color: inks.ink, ...glowStyle(inks.glow) }}>
-        6pm
+        SpendMate
       </Text>
       <Text
         {...ON_CARD}
@@ -251,7 +251,7 @@ export function CardSign({ inks }: { readonly inks: ShareInks }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 7 }}>
       <Text {...ON_CARD} style={{ ...display(14, 700), color: inks.ink, ...glowStyle(inks.glow) }}>
-        6pm
+        SpendMate
       </Text>
       <Text {...ON_CARD} style={{ ...kicker(inks, 9, 0.14), color: inks.soft }}>
         AT6PM.APP

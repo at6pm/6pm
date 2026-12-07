@@ -33,8 +33,8 @@ export const jaOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
 
   'owed.cover.title': '{name}の{amount}をおごる？',
   'owed.cover.titleNoName': 'この{amount}をおごる？',
-  'owed.cover.sub': '6pmから{name}に何も届きません。',
-  'owed.cover.subNoName': '6pmから誰にも何も届きません。',
+  'owed.cover.sub': 'SpendMateから{name}に何も届きません。',
+  'owed.cover.subNoName': 'SpendMateから誰にも何も届きません。',
   'owed.cover.yours': 'あなた',
   'owed.cover.theirs': '{name}',
   'owed.cover.today': '今日に+{amount}',
@@ -55,7 +55,7 @@ export const jaOwed: { readonly [Key in keyof typeof enOwed]: Entry } = {
   'owed.ask.close': '閉じる',
   'owed.ask.message': '{spend}のあなたの分は{amount}です。銀行アプリでコードを読み取って返してね。',
   'owed.ask.messagePlain': '{spend}のあなたの分は{amount}です。',
-  'owed.ask.madeWith': '6pmで作成',
+  'owed.ask.madeWith': 'SpendMateで作成',
   'owed.ask.noAccount': 'どこに払ってもらう？先に口座を追加してください。',
   'owed.ask.badAccount': 'この口座ではVietQRを作れません。設定で確認してください。',
 

@@ -13,8 +13,8 @@ export const viCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'native.intents.catchAlert.app': 'Ứng dụng',
 
   'capture.alerts.name': 'Thông báo ngân hàng',
-  'capture.alerts.sub': 'Thông báo của ngân hàng và ví tự ghi vào 6pm',
-  'capture.alerts.headline': 'Ngân hàng báo tới đâu, 6pm ghi tới đó.',
+  'capture.alerts.sub': 'Thông báo của ngân hàng và ví tự ghi vào SpendMate',
+  'capture.alerts.headline': 'Ngân hàng báo tới đâu, SpendMate ghi tới đó.',
   'capture.alerts.time': 'Khoảng một phút, một lần',
   'capture.alerts.step1': 'Trong Phím tắt, tạo một tự động hóa cho thông báo',
   'capture.alerts.step1Chip': 'Tự động hóa → Thông báo',
@@ -24,7 +24,7 @@ export const viCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.alerts.tip':
     'Mã OTP, giao dịch không thành công và khuyến mãi được bỏ qua. Khoản đã bắt qua Apple Pay hay email sẽ không bị ghi hai lần.',
   'capture.alerts.privacy':
-    'Thông báo được đọc trên iPhone trước, rồi máy chủ của 6pm đọc lại lần nữa: chữ và số tiền trong thông báo, cả số dư nếu có in. Các dãy số dài như số tài khoản, số thẻ, số điện thoại được che trước khi gửi. Không bao giờ gửi khi AI chạy trên máy.',
+    'Thông báo được đọc trên iPhone trước, rồi máy chủ của SpendMate đọc lại lần nữa: chữ và số tiền trong thông báo, cả số dư nếu có in. Các dãy số dài như số tài khoản, số thẻ, số điện thoại được che trước khi gửi. Không bao giờ gửi khi AI chạy trên máy.',
   'capture.alerts.cameIn': '{amount} vào',
   'capture.alerts.skip.code': 'mã OTP, đã bỏ qua',
   'capture.alerts.skip.failed': 'giao dịch lỗi, đã bỏ qua',
@@ -32,7 +32,7 @@ export const viCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.alerts.skip.balance': 'báo số dư, đã bỏ qua',
   'capture.alerts.skip.security': 'báo bảo mật, đã bỏ qua',
   'capture.alerts.skip.unread': 'không phải giao dịch, đã bỏ qua',
-  'capture.alerts.actionAdd': 'Lấy phím tắt của 6pm',
+  'capture.alerts.actionAdd': 'Lấy phím tắt của SpendMate',
   'capture.alerts.actionOpen': 'Mở Phím tắt',
 
   'capture.walk.alerts.s1Title': 'Mở Tự động hóa và chạm +',
@@ -53,9 +53,9 @@ export const viCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.walk.alerts.s6Title': 'Thử ngay',
   'capture.walk.alerts.s6Body':
     'Trả một khoản nhỏ từ một trong các ứng dụng đó. Thông báo về là khoản tiền đã nằm trong Inbox.',
-  'capture.walk.alerts.l1Title': 'Thêm phím tắt của 6pm',
+  'capture.walk.alerts.l1Title': 'Thêm phím tắt của SpendMate',
   'capture.walk.alerts.l1Body':
-    'Chạm “Lấy phím tắt của 6pm”, rồi Thêm phím tắt. Nó tên là “Catch a bank alert”.',
+    'Chạm “Lấy phím tắt của SpendMate”, rồi Thêm phím tắt. Nó tên là “Catch a bank alert”.',
   'capture.walk.alerts.l2Title': 'Bật tự động hóa',
   'capture.walk.alerts.l2Body':
     'Mở nó trong Phím tắt và chạm › trên bộ kích hoạt. Bật Tự động hóa và để Thông báo tắt, để thông báo được bắt lặng lẽ. Quay lại là đã lưu.',
@@ -63,9 +63,9 @@ export const viCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
     'Mở nó trong Phím tắt, chạm Ứng dụng ở trên cùng và chọn ngân hàng, rồi chạm + cho từng ngân hàng và ví khác.',
   'capture.walk.alerts.l3Title': 'Gửi thử một thông báo',
   'capture.walk.alerts.l3Body':
-    'Quay lại 6pm và chạm “Gửi thử một thông báo”. 6pm tự gửi cho mình một thông báo và báo bạn khi nó về.',
+    'Quay lại SpendMate và chạm “Gửi thử một thông báo”. SpendMate tự gửi cho mình một thông báo và báo bạn khi nó về.',
   'capture.walk.alerts.addBank':
-    'Ngân hàng của bạn chưa có trong danh sách của phím tắt? Mở phím tắt và chạm + trên bộ kích hoạt để thêm ứng dụng đó. Nếu iOS xóa trống danh sách, chạm + để thêm lại 6pm và từng ngân hàng bạn dùng.',
+    'Ngân hàng của bạn chưa có trong danh sách của phím tắt? Mở phím tắt và chạm + trên bộ kích hoạt để thêm ứng dụng đó. Nếu iOS xóa trống danh sách, chạm + để thêm lại SpendMate và từng ngân hàng bạn dùng.',
   'capture.walk.alerts.mistake1':
     'Để trống Tiêu đề, Nội dung hoặc Ngày. Chạm từng ô và chọn của Thông báo, không thì chẳng ghi được gì.',
   'capture.walk.alerts.mistake2':
@@ -75,7 +75,7 @@ export const viCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.walk.alerts.linkedMistake1':
     'Chưa bật Tự động hóa. Phím tắt được thêm vào ở trạng thái tắt: mở nó, chạm › trên bộ kích hoạt và bật Tự động hóa.',
   'capture.walk.alerts.linkedMistake3':
-    'Đã bỏ 6pm khỏi bộ kích hoạt. Thông báo thử chỉ về được khi 6pm có trong danh sách ứng dụng: chạm + để thêm lại.',
+    'Đã bỏ SpendMate khỏi bộ kích hoạt. Thông báo thử chỉ về được khi SpendMate có trong danh sách ứng dụng: chạm + để thêm lại.',
 
   'capture.walk.ios.notification': 'Thông báo',
   'capture.walk.ios.notificationEx': '“Khi tôi nhận được thông báo từ Tin tức”',
@@ -107,24 +107,24 @@ export const viCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.backTap.time': 'Ba mươi giây, một lần',
   'capture.backTap.step1': 'Mở Cài đặt, rồi Trợ năng, Cảm ứng, Chạm vào mặt sau',
   'capture.backTap.step1Chip': 'Chạm vào mặt sau',
-  'capture.backTap.step2': 'Chọn Chạm hai lần, rồi Thêm nhanh của 6pm',
+  'capture.backTap.step2': 'Chọn Chạm hai lần, rồi Thêm nhanh của SpendMate',
   'capture.backTap.step2Chip': 'Chạm hai lần → Thêm nhanh',
   'capture.backTap.step3': 'Gõ hai lần vào mặt sau iPhone. Thêm nhanh mở ra',
   'capture.backTap.step3Chip': 'Thêm nhanh',
   'capture.backTap.tip':
-    'Không thấy Thêm nhanh? Trong Phím tắt, chạm +, thêm Thêm nhanh của 6pm rồi lưu. Chạm ba lần cũng được.',
+    'Không thấy Thêm nhanh? Trong Phím tắt, chạm +, thêm Thêm nhanh của SpendMate rồi lưu. Chạm ba lần cũng được.',
   'capture.walk.ios.notificationSubtitle': 'Thông báo › Tiêu đề phụ',
   'capture.walk.ios.notify': 'Thông báo',
   'capture.walk.ios.cancel': 'Hủy',
 
   // Android: letting 6pm keep running, and bank alerts paused while access is off.
   'capture.alerts.keepRunning':
-    'Cho 6pm chạy nền để thông báo vẫn về khi điện thoại ngủ. Một số máy gọi mục này là Tự khởi động hoặc Hoạt động nền.',
-  'capture.alerts.keepRunningChip': 'Pin → 6pm',
+    'Cho SpendMate chạy nền để thông báo vẫn về khi điện thoại ngủ. Một số máy gọi mục này là Tự khởi động hoặc Hoạt động nền.',
+  'capture.alerts.keepRunningChip': 'Pin → SpendMate',
   'capture.alerts.keepRunningOpen': 'Mở cài đặt pin',
   'capture.alerts.paused.title': 'Thông báo ngân hàng đang tạm dừng',
   'capture.alerts.paused.body':
-    '6pm không xem được thông báo của bạn. Bật lại quyền truy cập để các khoản tự ghi như trước.',
+    'SpendMate không xem được thông báo của bạn. Bật lại quyền truy cập để các khoản tự ghi như trước.',
   'capture.alerts.paused.action': 'Bật lại quyền truy cập',
   'capture.alerts.steps.headline': 'Chi tiêu tự ghi lại từ thông báo ngân hàng.',
   'capture.alerts.steps.addTitle': 'Thêm phím tắt',
@@ -133,7 +133,7 @@ export const viCaptureAlerts: { readonly [Key in keyof typeof enCaptureAlerts]: 
   'capture.alerts.steps.onTitle': 'Bật Tự động hóa',
   'capture.alerts.steps.onLine': 'Mở phím tắt, chạm › rồi bật Tự động hóa.',
   'capture.alerts.steps.testTitle': 'Thử xem đã chạy chưa',
-  'capture.alerts.steps.testLine': '6pm tự gửi một thông báo thử. Không ghi khoản nào.',
+  'capture.alerts.steps.testLine': 'SpendMate tự gửi một thông báo thử. Không ghi khoản nào.',
   'capture.alerts.steps.privacy': 'Dãy số dài được che trước khi máy chủ đọc.',
   'capture.alerts.steps.privacyDevice': 'Thông báo chỉ được đọc trên iPhone này.',
   'capture.alerts.steps.done': 'Xong',

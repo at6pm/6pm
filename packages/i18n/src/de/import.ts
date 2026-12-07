@@ -74,7 +74,7 @@ export const deImport: { readonly [Key in keyof typeof enImport]: Entry } = {
     other: '{n} fehlgeschlagene Zahlungen',
   },
   'import.box.otherCurrency': '{n} in anderer Währung',
-  'import.box.alreadyIn': '{n} schon in 6pm',
+  'import.box.alreadyIn': '{n} schon in SpendMate',
   'import.box.sort': 'Kategorien sortieren',
   'import.box.nothingNew': 'Nichts Neues zum Mitbringen',
   'import.box.nothingNewNote': 'Jede Zeile dieser Datei ist schon in 6pm.',

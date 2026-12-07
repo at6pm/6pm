@@ -17,7 +17,7 @@ export const koOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
 
   'onboarding.privacy.title': '내 돈은 내 폰에만 있어요.',
   'onboarding.privacy.sub':
-    '6pm은 지출 기록을 복사해 두지 않아요. 광고도 없고, 아무것도 팔지 않아요.',
+    'SpendMate은 지출 기록을 복사해 두지 않아요. 광고도 없고, 아무것도 팔지 않아요.',
   'onboarding.privacy.phone': '이 iPhone에만',
   'onboarding.privacy.phoneSub': '계정을 만들 필요도, 가입할 필요도 없어요',
   'onboarding.privacy.backup': '나만 열 수 있는 백업',
@@ -25,7 +25,7 @@ export const koOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.privacy.source': '오픈 소스',
   'onboarding.privacy.sourceSub': 'GitHub에서 코드 한 줄까지 읽어 보세요',
   'onboarding.privacy.foot':
-    '전달한 영수증 이메일, 은행 알림, 6pm에게 묻기 질문은 읽기 위해 서버를 거친 뒤 삭제돼요.',
+    '전달한 영수증 이메일, 은행 알림, SpendMate에게 묻기 질문은 읽기 위해 서버를 거친 뒤 삭제돼요.',
   'onboarding.privacy.cta': '알겠어요',
 
   'onboarding.income.title': '들어온 돈',
@@ -111,14 +111,14 @@ export const koOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.future.noteNone': '그러면 쓸 돈이 하나도 안 남아요. 조금만 줄여 볼까요?',
 
   'onboarding.wallets.title': '주로 뭘로 결제해요?',
-  'onboarding.wallets.sub': '6pm이 영수증과 QR 코드를 알아볼 수 있게요. 쓰는 건 전부 고르세요.',
+  'onboarding.wallets.sub': 'SpendMate이 영수증과 QR 코드를 알아볼 수 있게요. 쓰는 건 전부 고르세요.',
   'onboarding.wallets.cash': '현금',
 
-  'onboarding.catch.title': '6pm이 지출을 잡는 방법',
+  'onboarding.catch.title': 'SpendMate이 지출을 잡는 방법',
   'onboarding.catch.sub': '대부분은 알아서 들어와 수신함에서 기다려요. {time}에 1분만 확인하면 끝.',
   'onboarding.catch.auto.title': '결제가 알아서 기록되게 하세요',
   'onboarding.catch.auto.body':
-    '설정하고 확인하는 데 몇 단계가 필요하지만, 그만한 가치가 있어요. 6pm은 결제가 알아서 들어올 때 가장 쓸모 있어요. 며칠만 써 보면 알게 돼요.',
+    '설정하고 확인하는 데 몇 단계가 필요하지만, 그만한 가치가 있어요. SpendMate은 결제가 알아서 들어올 때 가장 쓸모 있어요. 며칠만 써 보면 알게 돼요.',
   'onboarding.catch.readyNothing': '준비 완료, 설정할 것 없음',
   'onboarding.catch.ready': '준비 완료',
   'onboarding.catch.seeHow': '방법 보기',
@@ -130,7 +130,7 @@ export const koOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.catch.share.tab': '공유',
   'onboarding.catch.share.title': '영수증 공유',
   'onboarding.catch.share.body':
-    '은행 영수증, 사진, PDF를 6pm으로 공유하세요. 여러 장도 한 번에. iPhone이 읽어 줘요.',
+    '은행 영수증, 사진, PDF를 SpendMate으로 공유하세요. 여러 장도 한 번에. iPhone이 읽어 줘요.',
   'onboarding.catch.share.receipt': '이체 영수증',
   'onboarding.catch.wallet.tab': 'Apple Pay',
   'onboarding.catch.wallet.title': 'Apple Pay 결제',
@@ -145,14 +145,14 @@ export const koOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.catch.email.tab': '이메일',
   'onboarding.catch.email.title': '영수증 메일 전달',
   'onboarding.catch.email.body':
-    'Grab, Shopee, 은행 메일을 내 6pm 주소로 전달하면 알아서 기록돼요.',
+    'Grab, Shopee, 은행 메일을 내 SpendMate 주소로 전달하면 알아서 기록돼요.',
   'onboarding.catch.email.receipt': '영수증 · {amount}',
   'onboarding.catch.email.order': '결제 완료 · {amount}',
   'onboarding.catch.email.address': 'me@at6pm.app',
   'onboarding.catch.add.tab': '말하기',
   'onboarding.catch.add.title': '입력하거나 말하거나',
   'onboarding.catch.add.body':
-    '스캔 버튼을 길게 눌러 빠른 추가를 열고 “커피 {amount}”라고 말하거나, Siri에게 “6pm에 기록해”라고 해요.',
+    '스캔 버튼을 길게 눌러 빠른 추가를 열고 “커피 {amount}”라고 말하거나, Siri에게 “SpendMate에 기록해”라고 해요.',
   'onboarding.catch.add.said': '“커피, {amount}”',
   'onboarding.catch.add.amountDong': '3만 5천 동',
   'onboarding.catch.add.item': '커피',
@@ -178,14 +178,14 @@ export const koOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
 
   'onboarding.reveal.kicker': '하루에 쓸 수 있는 돈',
   'onboarding.reveal.seeYou': '끝이에요. {time}에 만나요.',
-  'onboarding.reveal.noReminder': '알림은 꺼 뒀어요. {time}쯤 6pm을 열어 주세요.',
+  'onboarding.reveal.noReminder': '알림은 꺼 뒀어요. {time}쯤 SpendMate을 열어 주세요.',
   'onboarding.reveal.bills': '고정비',
   'onboarding.reveal.future': '미래의 나',
   'onboarding.reveal.spend': '쓸 돈',
   'onboarding.reveal.math': {
     other: '들어온 돈 {income}에서 고정비와 미래의 나를 빼고, 월급날까지 {count}일로 나눠요.',
   },
-  'onboarding.reveal.open': '6pm 열기',
+  'onboarding.reveal.open': 'SpendMate 열기',
   'onboarding.reveal.sincePayday': '{date} 월급날 이후 약 {amount} 썼어요',
   'onboarding.reveal.sincePaydayEdit': '월급날 이후 쓴 돈 고치기',
   'onboarding.reveal.sincePaydayHint': '고정비는 빼고요. 대충이면 돼요.',

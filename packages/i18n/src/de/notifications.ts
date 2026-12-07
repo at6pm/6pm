@@ -118,7 +118,7 @@ export const deNotifications: { readonly [Key in keyof typeof enNotifications]: 
   'notify.settings.turnOn': 'Einschalten',
   'notify.settings.offInSettings': 'In Einstellungen aus',
   'notify.settings.offSub': 'Bis sie an sind, kommt nichts bei dir an.',
-  'notify.settings.kinds': 'Was 6pm schickt',
+  'notify.settings.kinds': 'Was SpendMate schickt',
   'notify.kind.close': 'Abschluss-Erinnerung',
   'notify.kind.close.sub': 'Jeden Tag um {time}, mit dem Neuen vom Tag',
   'notify.kind.payday': 'Zahltag',

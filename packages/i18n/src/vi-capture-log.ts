@@ -4,7 +4,7 @@ import type { enCaptureLog } from './en-capture-log';
 // A catch is "bắt khoản" (see vi-first-catch.ts); the log is "nhật ký".
 export const viCaptureLog: { readonly [Key in keyof typeof enCaptureLog]: Entry } = {
   'captureLog.title': 'Giữ nhật ký bắt khoản',
-  'captureLog.off': 'Mỗi khoản 6pm nhận được gì, và đã làm gì',
+  'captureLog.off': 'Mỗi khoản SpendMate nhận được gì, và đã làm gì',
   'captureLog.on': 'Bật từ {date} · 14 ngày, chỉ trên máy này',
   'captureLog.confirmOff': 'Tắt và xoá nhật ký?',
   'captureLog.private': 'Đếm trên máy. Không gì rời máy, trừ khi bạn gửi nhật ký.',

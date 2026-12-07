@@ -15,7 +15,7 @@ export const idTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.intro.sub':
     'Bagikan toples dengan orang yang menabung bersamamu. Kalian berdua mengisinya, dan masing-masing bisa melihat siapa menyetor berapa. Hari-harimu sendiri tetap di ponselmu.',
   'together.intro.note':
-    'Masuk dengan Apple hanya dipakai untuk Anggaran bersama. 6pm hanya meminta nama depanmu, tidak pernah emailmu.',
+    'Masuk dengan Apple hanya dipakai untuk Anggaran bersama. SpendMate hanya meminta nama depanmu, tidak pernah emailmu.',
   'together.signIn.failed': 'Gagal masuk dengan Apple. Coba lagi.',
   'together.signIn.unavailable': 'Masuk dengan Apple tidak tersedia di iPhone ini.',
 
@@ -26,7 +26,7 @@ export const idTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.paired.sub': { other: '{count} toples bersama' },
   'together.invite': 'Ajak seseorang',
   'together.invite.again': 'Kirim tautan undangan baru',
-  'together.invite.message': 'Yuk menabung bareng di 6pm: {url}',
+  'together.invite.message': 'Yuk menabung bareng di SpendMate: {url}',
   'together.invite.note': 'Tautan undangan hanya berlaku sekali, selama 7 hari.',
   'together.offline': 'Sedang offline. Ini yang terakhir kamu lihat.',
 
@@ -63,7 +63,7 @@ export const idTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.deleteAccount': 'Hapus akun Anggaran bersama',
   'together.deleteConfirm': 'Ketuk lagi untuk menghapus akunmu',
   'together.delete.note':
-    'Menghapus info masukmu dan semua yang kamu bagikan, serta memberi tahu Apple bahwa 6pm tidak lagi memakai Apple ID-mu. Hari-harimu sendiri tetap di ponsel ini.',
+    'Menghapus info masukmu dan semua yang kamu bagikan, serta memberi tahu Apple bahwa SpendMate tidak lagi memakai Apple ID-mu. Hari-harimu sendiri tetap di ponsel ini.',
   'together.kept.title': 'Tersimpan di iPhone ini',
   'together.kept.sub':
     'Setoranmu ke toples bersama: {amount}. Tetap di sini meski toplesnya sudah tidak ada.',

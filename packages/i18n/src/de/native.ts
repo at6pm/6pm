@@ -4,19 +4,19 @@ import type { enNative } from '../en-native';
 // Permission prompts follow iOS's German register; App Shortcut phrases are spoken commands.
 export const deNative: { readonly [Key in keyof typeof enNative]: Entry } = {
   'native.permission.camera':
-    '6pm verwendet die Kamera, um die QR-Codes und Belege zu lesen, die du scannst, und um das Foto aufzunehmen, das du zu einer Ausgabe behältst. Fotos bleiben auf deinem iPhone, bis auf einen Beleg, der genauer gelesen werden muss, und dein verschlüsseltes Backup.',
+    'SpendMate verwendet die Kamera, um die QR-Codes und Belege zu lesen, die du scannst, und um das Foto aufzunehmen, das du zu einer Ausgabe behältst. Fotos bleiben auf deinem iPhone, bis auf einen Beleg, der genauer gelesen werden muss, und dein verschlüsseltes Backup.',
   'native.permission.microphone':
-    '6pm hört zu, während du eine Ausgabe sagst. Deine Stimme wird zum Verschriftlichen an einen Spracherkennungsdienst gesendet oder bleibt im Modus „Auf dem Gerät“ auf diesem iPhone.',
-  'native.permission.speech': '6pm macht aus dem, was du sagst, einen Betrag und einen Namen.',
+    'SpendMate hört zu, während du eine Ausgabe sagst. Deine Stimme wird zum Verschriftlichen an einen Spracherkennungsdienst gesendet oder bleibt im Modus „Auf dem Gerät“ auf diesem iPhone.',
+  'native.permission.speech': 'SpendMate macht aus dem, was du sagst, einen Betrag und einen Namen.',
   'native.permission.photos':
-    '6pm sichert nur deinen Tagesbeleg und dein Geldtagebuch in Fotos. Deine Mediathek wird nie durchsucht.',
+    'SpendMate sichert nur deinen Tagesbeleg und dein Geldtagebuch in Fotos. Deine Mediathek wird nie durchsucht.',
   'native.permission.photosAdd':
-    '6pm sichert deinen Tagesbeleg und dein Geldtagebuch in Fotos, wenn du das möchtest.',
+    'SpendMate sichert deinen Tagesbeleg und dein Geldtagebuch in Fotos, wenn du das möchtest.',
   'native.permission.location':
-    '6pm prüft, in welchem Land du bist, damit sich der Reisemodus im Ausland von selbst einschaltet.',
+    'SpendMate prüft, in welchem Land du bist, damit sich der Reisemodus im Ausland von selbst einschaltet.',
   'native.surfaces.safeToday.name': 'Heute verfügbar',
   'native.surfaces.safeToday.description': 'Was du heute ausgeben kannst, auf einen Blick.',
-  'native.surfaces.setUp': '6pm zum Einrichten öffnen',
+  'native.surfaces.setUp': 'SpendMate zum Einrichten öffnen',
   'native.surfaces.markPaid.title': 'Bezahlt',
   'native.surfaces.jar.name': 'Ein Glas',
   'native.surfaces.jar.description': 'Ein Glas, das bis zu seinem Tag herunterzählt.',
@@ -34,7 +34,7 @@ export const deNative: { readonly [Key in keyof typeof enNative]: Entry } = {
   'native.surfaces.receipt.description': 'Was du heute ausgibst, gedruckt, sobald es erfasst ist.',
   'native.surfaces.todayList.name': 'Heute',
   'native.surfaces.todayList.description': 'Was du heute ausgegeben hast, Neuestes zuerst.',
-  'native.share.title': 'Zu 6pm hinzufügen',
+  'native.share.title': 'Zu SpendMate hinzufügen',
   'native.share.readFromBank': 'Auf diesem iPhone aus deinem Beleg von {bank} gelesen',
   'native.share.readHere': 'Auf diesem iPhone aus deinem Beleg gelesen',
   'native.share.unreadable': 'Dieser Beleg ließ sich nicht lesen. Gib den Betrag ein.',
@@ -55,22 +55,22 @@ export const deNative: { readonly [Key in keyof typeof enNative]: Entry } = {
   'native.share.checkCurrency': 'Währung prüfen',
   'native.share.inDong': 'ca. {amount}',
   'native.share.noRate':
-    'Noch kein Kurs. 6pm rechnet zum Kurs dieses Tages um, sobald es einen gibt.',
+    'Noch kein Kurs. SpendMate rechnet zum Kurs dieses Tages um, sobald es einen gibt.',
   'native.share.unknownCurrency': 'Währung nicht erkannt. Gib den Betrag in Đồng ein.',
   'native.share.unknownCurrencyIn': 'Währung nicht erkannt. Gib den Betrag in {currency} ein.',
   'native.share.looking': 'Wird genauer gelesen …',
   'native.share.step': '{n} von {total}',
   'native.share.skip': 'Überspringen',
-  'native.intents.logSpend.title': 'In 6pm erfassen',
+  'native.intents.logSpend.title': 'In SpendMate erfassen',
   'native.intents.logSpend.amount': 'Betrag',
   'native.intents.logSpend.merchant': 'Wo',
   'native.intents.logSpend.description':
-    'Erfasse eine Ausgabe in 6pm: Apple Pay-Zahlungen aus Wallet oder was du Siri sagst.',
+    'Erfasse eine Ausgabe in SpendMate: Apple Pay-Zahlungen aus Wallet oder was du Siri sagst.',
   'native.intents.logSpend.short': 'Ausgabe erfassen',
   'native.intents.logSpend.askAmount': 'Wie viel war es?',
   'native.intents.logSpend.logged': 'Erfasst.',
   'native.intents.logSpend.failed':
-    '6pm konnte das nicht erfassen. Öffne 6pm und nutze „Schnell erfassen“.',
+    'SpendMate konnte das nicht erfassen. Öffne SpendMate und nutze „Schnell erfassen“.',
   'native.intents.scan.title': 'QR scannen',
   'native.intents.scan.description': 'Öffne „Scannen & zahlen“ in 6pm.',
   'native.intents.quickAdd.title': 'Schnell erfassen',

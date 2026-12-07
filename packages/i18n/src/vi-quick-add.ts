@@ -9,7 +9,7 @@ export const viQuickAdd: { readonly [Key in keyof typeof enQuickAdd]: Entry } = 
   'quick.tool.jar': 'Từ hũ',
   'quick.tool.noJar': 'Không lấy từ hũ',
   'quick.todayStays': 'HÔM NAY CÒN {amount}',
-  'quick.in.ticket': '6pm · Tiền vào',
+  'quick.in.ticket': 'SpendMate · Tiền vào',
   'quick.in.whoFrom': 'Ai trả',
   'quick.in.name': 'Tên',
   'quick.in.who': 'Tiền của ai?',

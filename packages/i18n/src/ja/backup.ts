@@ -15,10 +15,10 @@ export const jaBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
 
   'backup.status.on': '最終バックアップ：{when}',
   'backup.status.sub': {
-    other: 'iCloud · {count}件 · 暗号化済み。なくても6pmは使えます。',
+    other: 'iCloud · {count}件 · 暗号化済み。なくてもSpendMateは使えます。',
   },
   'backup.status.never': '準備ができたらいつでも。',
-  'backup.status.neverSub': 'iCloud · 暗号化。なくても6pmは使えます。',
+  'backup.status.neverSub': 'iCloud · 暗号化。なくてもSpendMateは使えます。',
   'backup.off.title': '毎日の記録を、ずっと残そう。',
   'backup.off.sub':
     'iPhoneから出る前に暗号化されます。鍵はあなたのiCloudキーチェーンに保管されるので、私たちには何も読めません。',
@@ -37,7 +37,7 @@ export const jaBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
   'backup.deleteConfirm': 'もう一度タップしてバックアップを削除',
   'backup.deleting': '削除中…',
   'backup.deletePending':
-    '6pmがオンラインになり次第、バックアップを削除します。それまでは何も送信しません。',
+    'SpendMateがオンラインになり次第、バックアップを削除します。それまでは何も送信しません。',
 
   'backup.found.title': 'iCloudにすでにバックアップがあります。',
   'backup.found.sub':
@@ -60,11 +60,11 @@ export const jaBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
   'backup.restore.looking': 'バックアップを探しています…',
   'backup.restore.none': 'このiCloudキーチェーンにはバックアップが見つかりません。',
   'backup.restore.unsupported':
-    'このバックアップは新しいバージョンの6pmで作られています。アプリをアップデートしてから復元してください。',
+    'このバックアップは新しいバージョンのSpendMateで作られています。アプリをアップデートしてから復元してください。',
   'backup.restore.wrongKey': 'このiPhoneの鍵ではこのバックアップを開けません。',
   'backup.restore.damaged': 'このバックアップは破損しているため復元できません。',
 
-  'backup.error.network': '6pmに接続できませんでした。少ししてからもう一度お試しください。',
+  'backup.error.network': 'SpendMateに接続できませんでした。少ししてからもう一度お試しください。',
   'backup.error.keychain':
     'iCloudキーチェーンに鍵を保存できなかったため、バックアップしていません。「設定」でオンになっているか確認してください。',
   'backup.error.tooLarge':

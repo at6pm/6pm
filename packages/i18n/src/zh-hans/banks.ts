@@ -3,7 +3,7 @@ import type { enBanks } from '../en-banks';
 
 export const zhHansBanks: { readonly [Key in keyof typeof enBanks]: Entry } = {
   'banks.title': '银行和钱包',
-  'banks.sub': '这样 6pm 才认得它们的小票和二维码。用到的都选上。',
+  'banks.sub': '这样 SpendMate 才认得它们的小票和二维码。用到的都选上。',
   'banks.search': '搜索银行和钱包',
   'banks.clear': '清除搜索',
   'banks.suggested': '为你推荐',

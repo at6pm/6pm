@@ -19,7 +19,7 @@ export const idAskActions: { readonly [Key in keyof typeof enAskActions]: Entry 
   'ask.action.showMe': 'Tunjukkan caranya',
   'ask.action.openQuickAdd': 'Buka Tambah cepat',
   'ask.howTo.ways':
-    'Enam jalan masuk: Tambah cepat (diketik atau diucapkan), membagikan struk bank ke 6pm, meneruskan email struk, memindai VietQR untuk bayar, ketukan Apple Pay yang masuk sendiri, serta widget dan kontrol. Yang ditangkap 6pm menunggu di Kotak masuk sampai tutup hari.',
+    'Enam jalan masuk: Tambah cepat (diketik atau diucapkan), membagikan struk bank ke SpendMate, meneruskan email struk, memindai VietQR untuk bayar, ketukan Apple Pay yang masuk sendiri, serta widget dan kontrol. Yang ditangkap SpendMate menunggu di Kotak masuk sampai tutup hari.',
   'ask.howTo.quickAdd':
     'Tambah cepat menerima pengeluaran yang diketik atau diucapkan, misalnya “trà sữa 45k”. Atau bilang saja ke aku di sini: “vừa ăn phở 50k”.',
   'ask.howTo.dailyNumber':
@@ -27,9 +27,9 @@ export const idAskActions: { readonly [Key in keyof typeof enAskActions]: Entry 
   'ask.howTo.negative':
     'Angkanya jadi minus kalau pengeluaran siklus ini melebihi uang bebasnya. Tidak ada yang rusak: rencananya menyebarkan selisih itu ke hari-hari tersisa. Kurangi belanja beberapa hari, atau ambil sedikit dari toples.',
   'ask.howTo.pot':
-    'Toples adalah uang yang disisihkan untuk satu hal, seperti liburan atau HP baru. 6pm mengisinya sedikit tiap gajian dan memisahkannya dari angka harianmu, jadi uangnya ada saat dibutuhkan.',
+    'Toples adalah uang yang disisihkan untuk satu hal, seperti liburan atau HP baru. SpendMate mengisinya sedikit tiap gajian dan memisahkannya dari angka harianmu, jadi uangnya ada saat dibutuhkan.',
   'ask.howTo.close':
     'Jam 6 sore kamu tutup hari: simpan atau lewati yang tertangkap, lalu lihat posisimu. Terlewat pun tidak ada yang hilang; pengeluaran yang tertangkap menunggu, dan tetap dihitung, sampai kamu memutuskan.',
   'ask.howTo.budget':
-    '6pm tidak punya anggaran per kategori. Angka harianmu adalah anggarannya: tagihan, kamu di masa depan, dan toples sudah disisihkan. Untuk mengurangi belanja sesuatu, mulai toples baru atau beri kamu di masa depan lebih banyak.',
+    'SpendMate tidak punya anggaran per kategori. Angka harianmu adalah anggarannya: tagihan, kamu di masa depan, dan toples sudah disisihkan. Untuk mengurangi belanja sesuatu, mulai toples baru atau beri kamu di masa depan lebih banyak.',
 };

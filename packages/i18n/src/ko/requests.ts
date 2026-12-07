@@ -39,8 +39,8 @@ export const koRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'request.remind.edit': '메시지, 고칠 수 있어요',
   'request.remind.sendZalo': 'Zalo로 보내기',
   'request.remind.send': '보내기',
-  'request.remind.footZalo': '내 Zalo에서, 내 이름으로. 6pm은 누구에게도 메시지를 보내지 않아요.',
-  'request.remind.foot': '내 휴대폰에서, 내 이름으로. 6pm은 누구에게도 메시지를 보내지 않아요.',
+  'request.remind.footZalo': '내 Zalo에서, 내 이름으로. SpendMate은 누구에게도 메시지를 보내지 않아요.',
+  'request.remind.foot': '내 휴대폰에서, 내 이름으로. SpendMate은 누구에게도 메시지를 보내지 않아요.',
   'request.close.paid': '{name}님이 {job} 금액을 보냈어요.',
   'request.close.paidNoJob': '{name}님이 보냈어요.',
   'request.close.byCode': '코드로 찾았어요. 쪽지대로 일한 돈이에요.',
@@ -80,6 +80,6 @@ export const koRequests: { readonly [Key in keyof typeof enRequests]: Entry } = 
   'heldBack.type': '직접 입력',
   'heldBack.typePlaceholder': '원천징수 금액',
   'heldBack.foot':
-    '고객이 세금으로 떼어 간 돈은 하루하루에 들어오지 않아요. 6pm은 한 해 기록에 남기고, 증명서를 아직 안 준 고객도 보여줘요.',
+    '고객이 세금으로 떼어 간 돈은 하루하루에 들어오지 않아요. SpendMate은 한 해 기록에 남기고, 증명서를 아직 안 준 고객도 보여줘요.',
   'heldBack.pill': '원천징수됐나요? 10% 추가',
 };

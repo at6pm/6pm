@@ -16,7 +16,7 @@ export const thOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.welcome.start': 'เริ่มเลย',
 
   'onboarding.privacy.title': 'เงินของคุณอยู่บนโทรศัพท์ของคุณเท่านั้น',
-  'onboarding.privacy.sub': '6pm ไม่เก็บสำเนารายจ่ายของคุณไว้เลย ไม่มีโฆษณา ไม่ขายอะไรทั้งนั้น',
+  'onboarding.privacy.sub': 'SpendMate ไม่เก็บสำเนารายจ่ายของคุณไว้เลย ไม่มีโฆษณา ไม่ขายอะไรทั้งนั้น',
   'onboarding.privacy.phone': 'บน iPhone เครื่องนี้เท่านั้น',
   'onboarding.privacy.phoneSub': 'ไม่ต้องสร้างบัญชี ไม่ต้องสมัครอะไร',
   'onboarding.privacy.backup': 'ข้อมูลสำรองที่คุณเปิดได้คนเดียว',
@@ -24,7 +24,7 @@ export const thOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.privacy.source': 'โอเพนซอร์ส',
   'onboarding.privacy.sourceSub': 'อ่านโค้ดทุกบรรทัดได้บน GitHub',
   'onboarding.privacy.foot':
-    'อีเมลใบเสร็จที่ส่งต่อมา แจ้งเตือนธนาคาร และคำถามที่ถาม 6pm จะผ่านเซิร์ฟเวอร์ของเราเพื่ออ่าน แล้วก็ถูกลบทิ้ง',
+    'อีเมลใบเสร็จที่ส่งต่อมา แจ้งเตือนธนาคาร และคำถามที่ถาม SpendMate จะผ่านเซิร์ฟเวอร์ของเราเพื่ออ่าน แล้วก็ถูกลบทิ้ง',
   'onboarding.privacy.cta': 'เข้าใจแล้ว',
 
   'onboarding.income.title': 'เงินเข้า',
@@ -109,14 +109,14 @@ export const thOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.future.noteNone': 'แบบนี้จะไม่เหลือเงินให้ใช้เลย ลองกันไว้น้อยลงหน่อย',
 
   'onboarding.wallets.title': 'คุณจ่ายด้วยอะไร?',
-  'onboarding.wallets.sub': 'เพื่อให้ 6pm อ่านใบเสร็จและคิวอาร์โค้ดได้ เลือกทุกอันที่ใช้',
+  'onboarding.wallets.sub': 'เพื่อให้ SpendMate อ่านใบเสร็จและคิวอาร์โค้ดได้ เลือกทุกอันที่ใช้',
   'onboarding.wallets.cash': 'เงินสด',
 
-  'onboarding.catch.title': '6pm จับรายจ่ายยังไง',
+  'onboarding.catch.title': 'SpendMate จับรายจ่ายยังไง',
   'onboarding.catch.sub': 'ส่วนใหญ่เข้ามาเอง แล้วรอใน Inbox ให้คุณเช็กหนึ่งนาทีตอน {time}',
   'onboarding.catch.auto.title': 'ให้รายการจ่ายบันทึกเอง',
   'onboarding.catch.auto.body':
-    'ต้องตั้งค่าและตรวจสอบไม่กี่ขั้นตอน แต่คุ้มค่า 6pm มีประโยชน์ที่สุดเมื่อรายการจ่ายเข้ามาเอง ลองใช้สักสองสามวันแล้วคุณจะเห็นเอง',
+    'ต้องตั้งค่าและตรวจสอบไม่กี่ขั้นตอน แต่คุ้มค่า SpendMate มีประโยชน์ที่สุดเมื่อรายการจ่ายเข้ามาเอง ลองใช้สักสองสามวันแล้วคุณจะเห็นเอง',
   'onboarding.catch.readyNothing': 'พร้อมแล้ว ไม่ต้องตั้งค่าอะไร',
   'onboarding.catch.ready': 'พร้อมแล้ว',
   'onboarding.catch.seeHow': 'ดูวิธี',
@@ -128,7 +128,7 @@ export const thOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.catch.share.tab': 'แชร์',
   'onboarding.catch.share.title': 'แชร์ใบเสร็จ',
   'onboarding.catch.share.body':
-    'แชร์ใบเสร็จธนาคาร รูป หรือ PDF มาที่ 6pm ได้ทีละหลายใบ iPhone ของคุณอ่านให้เอง',
+    'แชร์ใบเสร็จธนาคาร รูป หรือ PDF มาที่ SpendMate ได้ทีละหลายใบ iPhone ของคุณอ่านให้เอง',
   'onboarding.catch.share.receipt': 'ใบเสร็จการโอนเงิน',
   'onboarding.catch.wallet.tab': 'Apple Pay',
   'onboarding.catch.wallet.title': 'แตะจ่าย Apple Pay',
@@ -143,14 +143,14 @@ export const thOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.catch.email.tab': 'อีเมล',
   'onboarding.catch.email.title': 'ส่งต่ออีเมลใบเสร็จ',
   'onboarding.catch.email.body':
-    'อีเมลจาก Grab, Shopee และธนาคารที่ส่งต่อมาที่อีเมล 6pm ของคุณเองจะจดให้เอง',
+    'อีเมลจาก Grab, Shopee และธนาคารที่ส่งต่อมาที่อีเมล SpendMate ของคุณเองจะจดให้เอง',
   'onboarding.catch.email.receipt': 'ใบเสร็จของคุณ · {amount}',
   'onboarding.catch.email.order': 'ชำระคำสั่งซื้อแล้ว · {amount}',
   'onboarding.catch.email.address': 'khun@at6pm.app',
   'onboarding.catch.add.tab': 'พูด',
   'onboarding.catch.add.title': 'พิมพ์หรือพูดก็ได้',
   'onboarding.catch.add.body':
-    'กดปุ่มสแกนค้างไว้เพื่อเพิ่มด่วน แล้วพูดว่า “กาแฟ {amount}” หรือบอก Siri ว่า “จดใน 6pm”',
+    'กดปุ่มสแกนค้างไว้เพื่อเพิ่มด่วน แล้วพูดว่า “กาแฟ {amount}” หรือบอก Siri ว่า “จดใน SpendMate”',
   'onboarding.catch.add.said': '“กาแฟ {amount}”',
   'onboarding.catch.add.amountDong': '35,000',
   'onboarding.catch.add.item': 'กาแฟ',
@@ -175,14 +175,14 @@ export const thOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
 
   'onboarding.reveal.kicker': 'ใช้ได้ในแต่ละวัน',
   'onboarding.reveal.seeYou': 'แค่นี้เอง เจอกันตอน {time}',
-  'onboarding.reveal.noReminder': 'ไม่ได้ตั้งเตือนไว้ เปิด 6pm ราวๆ {time} นะ',
+  'onboarding.reveal.noReminder': 'ไม่ได้ตั้งเตือนไว้ เปิด SpendMate ราวๆ {time} นะ',
   'onboarding.reveal.bills': 'บิลประจำ',
   'onboarding.reveal.future': 'ตัวคุณในอนาคต',
   'onboarding.reveal.spend': 'ไว้ใช้',
   'onboarding.reveal.math': {
     other: 'เงินเข้า {income} หักบิลและตัวคุณในอนาคต แล้วแบ่งให้ {count} วันจนถึงวันเงินเดือนออก',
   },
-  'onboarding.reveal.open': 'เปิด 6pm',
+  'onboarding.reveal.open': 'เปิด SpendMate',
   'onboarding.reveal.sincePayday': 'ตั้งแต่เงินเดือนออกเมื่อ {date} ใช้ไปราว {amount}',
   'onboarding.reveal.sincePaydayEdit': 'เปลี่ยนยอดที่ใช้ไปตั้งแต่เงินเดือนออก',
   'onboarding.reveal.sincePaydayHint': 'ไม่นับบิลประจำ ตัวเลขคร่าวๆ ก็พอ',

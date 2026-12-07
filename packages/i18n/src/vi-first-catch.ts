@@ -28,15 +28,15 @@ export const viFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'firstCatch.path.wallet': 'Wallet',
   'firstCatch.path.receipt': 'Biên lai',
   'firstCatch.path.share': 'Chia sẻ',
-  'firstCatch.path.app': '6pm',
+  'firstCatch.path.app': 'SpendMate',
   'firstCatch.stuck.alerts':
     'Chưa có gì đến 6pm. Nếu thông báo đã đến, có thể phím tắt chưa chuyển nó cho 6pm.',
   'firstCatch.stuck.alertsAccess':
-    'Chưa có gì đến 6pm. Nếu thông báo đã đến, hãy xem 6pm còn quyền truy cập thông báo không.',
+    'Chưa có gì đến 6pm. Nếu thông báo đã đến, hãy xem SpendMate còn quyền truy cập thông báo không.',
   'firstCatch.stuck.alertSkipped':
     'Phím tắt đã chuyển một thông báo, nhưng đó không phải là một khoản chi.',
   'firstCatch.stuck.wallet':
-    'Chưa có gì đến 6pm. Nếu bạn đã trả, hãy xem tự động hoá có chạy Ghi vào 6pm không.',
+    'Chưa có gì đến 6pm. Nếu bạn đã trả, hãy xem tự động hoá có chạy Ghi vào SpendMate không.',
   'firstCatch.stuck.share': 'Chưa có gì đến. Chia sẻ ảnh chụp biên lai từ Ảnh và chọn 6pm.',
   'firstCatch.fix.shortcut': 'Sửa phím tắt',
   'firstCatch.fix.access': 'Xem quyền truy cập',
@@ -72,7 +72,7 @@ export const viFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'catch.health.quiet': { other: 'Im lặng {days} ngày nay, sau {count} lần bắt được.' },
   'catch.health.why.shortcut': 'iOS đôi khi tắt tự động hoá sau một lần cập nhật.',
   'catch.health.why.access': 'Android đôi khi tắt quyền truy cập thông báo sau một lần cập nhật.',
-  'catch.health.why.email': 'Xem hộp thư của bạn còn chuyển tiếp biên lai đến 6pm không.',
+  'catch.health.why.email': 'Xem hộp thư của bạn còn chuyển tiếp biên lai đến SpendMate không.',
   'catch.health.check.shortcut': 'Kiểm tra phím tắt',
   'catch.health.check.access': 'Xem quyền truy cập',
   'catch.health.check.email': 'Xem chuyển tiếp',
@@ -91,18 +91,18 @@ export const viFirstCatch: { readonly [Key in keyof typeof enFirstCatch]: Entry 
   'testAlert.send': 'Gửi thử một thông báo',
   'testAlert.sent': 'Đã gửi. Đang chờ nó về…',
   'testAlert.works': 'Chạy rồi. Thông báo ngân hàng thật cũng sẽ về như vậy.',
-  'testAlert.nothing': 'Chưa thấy gì. Kiểm tra xem 6pm còn quyền truy cập thông báo không.',
+  'testAlert.nothing': 'Chưa thấy gì. Kiểm tra xem SpendMate còn quyền truy cập thông báo không.',
   'testAlert.nothingShortcut':
-    'Chưa thấy gì. Trong Phím tắt, kiểm tra xem tự động hóa đã bật chưa và 6pm có trong danh sách ứng dụng không.',
-  'testAlert.blocked': '6pm chưa được phép gửi thông báo nên chưa gửi thử được.',
+    'Chưa thấy gì. Trong Phím tắt, kiểm tra xem tự động hóa đã bật chưa và SpendMate có trong danh sách ứng dụng không.',
+  'testAlert.blocked': 'SpendMate chưa được phép gửi thông báo nên chưa gửi thử được.',
   'testAlert.failed': 'Chưa gửi thử được. Thử lại lần nữa nhé.',
   'testAlert.retry': 'Gửi lại',
-  'testAlert.notice.title': '6pm · thông báo thử',
+  'testAlert.notice.title': 'SpendMate · thông báo thử',
   'testAlert.notice.body': 'Thử: đã thanh toán {amount}. Đây không phải giao dịch thật.',
   'testAlert.channel': 'Thông báo thử',
   'testAlert.slip.note': 'Chỉ là thử, không phải thanh toán. Không có gì được ghi thêm.',
   'testAlert.firstTry':
     'Chưa thấy gì. iPhone đôi khi lỡ lần thử đầu sau khi cài hoặc cập nhật, gửi lại nhé.',
   'testAlert.stillNothing':
-    'Vẫn chưa có? Trong Phím tắt, kiểm tra Tự động hóa đã bật và 6pm có trong danh sách ứng dụng.',
+    'Vẫn chưa có? Trong Phím tắt, kiểm tra Tự động hóa đã bật và SpendMate có trong danh sách ứng dụng.',
 };

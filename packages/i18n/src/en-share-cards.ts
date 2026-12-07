@@ -23,7 +23,7 @@ export const enShareCards = {
   'shareCards.split.bills': 'Bills',
   'shareCards.split.free': 'Free money',
   'shareCards.year.title': 'My {year}, itemised.',
-  'shareCards.year.receipt': '6pm · year',
+  'shareCards.year.receipt': 'SpendMate · year',
   'shareCards.year.no': 'Nº {year}',
   'shareCards.year.closed': 'Evenings closed',
   'shareCards.year.noSpend': 'No-spend days',

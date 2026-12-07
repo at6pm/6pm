@@ -38,7 +38,7 @@ export const deWorkYear: { readonly [Key in keyof typeof enWorkYear]: Entry } = 
   'yearFiles.more': { one: '… {count} WEITERE ZEILE', other: '… {count} WEITERE ZEILEN' },
   'yearFiles.sub':
     'Eine Zeile für jede Arbeitseinnahme, mit dem Einbehalt und wann die Bescheinigung kam. Die Kosten stehen auf einem zweiten Blatt.',
-  'yearFiles.nothing': '6pm reicht nichts ein und stellt keine Rechnungen aus.',
+  'yearFiles.nothing': 'SpendMate reicht nichts ein und stellt keine Rechnungen aus.',
   'yearFiles.share': 'Liste teilen',
   'yearFiles.incomeFile': 'arbeit-{year}.csv',
   'yearFiles.costsFile': 'arbeitskosten-{year}.csv',

@@ -18,4 +18,13 @@ export const frPhoto: { readonly [Key in keyof typeof enPhoto]: Entry } = {
   'photo.clipOne': 'ATTACHE-EN UNE',
   'photo.cameraOff': 'L’appareil photo est désactivé pour 6pm. Active-le dans Réglages.',
   'photo.failed': 'Impossible de garder cette photo.',
+  'photo.menu.title': "Ajouter une photo",
+  'photo.menu.hint': "Choisir comment ajouter une transaction",
+  'photo.menu.camera': "Photographier une dépense",
+  'photo.menu.cameraHint': "Enregistrer une dépense en photo",
+  'photo.menu.qr': "Scanner VietQR",
+  'photo.menu.qrHint': "Scanner un QR code bancaire",
+  'photo.menu.library': "Choisir dans la galerie",
+  'photo.menu.libraryHint': "Ajouter une photo du téléphone",
+  'photo.menu.cancel': "Annuler",
 };

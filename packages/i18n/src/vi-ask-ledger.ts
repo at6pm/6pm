@@ -34,7 +34,7 @@ export const viAskLedger: { readonly [Key in keyof typeof enAskLedger]: Entry } 
   'ask.answer.noSuchCategory': 'Mình không thấy danh mục {category}. Hỏi về danh mục của bạn nha.',
   'ask.answer.noRange': 'Chưa có gì để xem cho khoảng đó.',
   'ask.answer.chat': 'Có gì cứ hỏi mình nha, lúc nào cũng được.',
-  'ask.answer.partial': 'Chỉ tính những gì 6pm có từ {since}.',
+  'ask.answer.partial': 'Chỉ tính những gì SpendMate có từ {since}.',
   'ask.row.total': 'Tổng',
   'ask.row.before': 'Trước đó',
   'ask.answer.goalPace.months': {

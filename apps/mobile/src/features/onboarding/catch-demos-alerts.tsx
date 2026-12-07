@@ -53,7 +53,7 @@ export function AlertsDemo() {
       <Animated.View style={[banner, caught]}>
         <AppIconImage size={28} radius={14} />
         <View style={{ flex: 1 }}>
-          <Text style={{ ...body(11.5, 700), color: DEMO.paperInk }}>6pm</Text>
+          <Text style={{ ...body(11.5, 700), color: DEMO.paperInk }}>SpendMate</Text>
           <Text numberOfLines={1} style={{ ...body(11.5), color: DEMO.paperInk, opacity: 0.75 }}>
             {t('surfaces.context.alertCaught', { amount, name: SAMPLE.alertMerchant })}
           </Text>

@@ -19,10 +19,10 @@ export const enAndroid = {
   // Backup: the key is kept on this phone only, so a backup opens only here.
   'backup.row.on': 'Encrypted · {when}',
   'backup.status.sub': {
-    one: '{count} item · encrypted. 6pm still works without it.',
-    other: '{count} items · encrypted. 6pm still works without it.',
+    one: '{count} item · encrypted. SpendMate still works without it.',
+    other: '{count} items · encrypted. SpendMate still works without it.',
   },
-  'backup.status.neverSub': 'Encrypted. 6pm still works without it.',
+  'backup.status.neverSub': 'Encrypted. SpendMate still works without it.',
   'backup.off.sub':
     'Sealed on this phone before it leaves. The key stays on this phone, so we can’t read a thing.',
   'backup.tooLarge': 'The last backup was too big to send. Everything is still on this phone.',
@@ -60,14 +60,14 @@ export const enAndroid = {
 
   // Where AI runs, and privacy.
   'privacy.ai.device.title': 'Only on this phone',
-  'privacy.ai.device.unavailable': 'On Android, 6pm has no model to run on the phone.',
+  'privacy.ai.device.unavailable': 'On Android, SpendMate has no model to run on the phone.',
   'settings.ai.device': 'On this phone',
   'privacy.leaves.device.none': 'Nothing AI. Everything is worked out on this phone.',
   'receiptEmail.deviceMode': 'Off while AI stays on this phone',
   'receiptEmail.deviceMode.body':
-    'Receipt email needs our server to read your mail, so it’s off while 6pm keeps AI on this phone. Scan the receipt instead.',
+    'Receipt email needs our server to read your mail, so it’s off while SpendMate keeps AI on this phone. Scan the receipt instead.',
   'settings.privacyBody':
-    'Your money stays on this phone, encrypted. To read your Ask questions and write your companion’s lines, 6pm sends Anthropic, an AI service, the question or a few facts about your day: amounts, places and category names, never your list of spends. A receipt photo your phone can’t read goes there too. Anthropic doesn’t train on them and deletes them within 30 days. When you say a spend, your voice goes to Deepgram to become text. Under AI, above, you can keep all of this on this phone. Backup leaves only if you turn it on, end-to-end encrypted. Crash reports go to Sentry without amounts, names or notes, and RevenueCat handles purchases.',
+    'Your money stays on this phone, encrypted. To read your Ask questions and write your companion’s lines, SpendMate sends Anthropic, an AI service, the question or a few facts about your day: amounts, places and category names, never your list of spends. A receipt photo your phone can’t read goes there too. Anthropic doesn’t train on them and deletes them within 30 days. When you say a spend, your voice goes to Deepgram to become text. Under AI, above, you can keep all of this on this phone. Backup leaves only if you turn it on, end-to-end encrypted. Crash reports go to Sentry without amounts, names or notes, and RevenueCat handles purchases.',
 
   // Scan's bank hand-off, and pictures saved to the phone.
   'scan.handoff.store': '{wallet} isn’t on this phone',
@@ -85,15 +85,15 @@ export const enAndroid = {
 
   // Bank alerts: read by the notification listener, turned on under Notification access.
   'capture.alerts.time': 'Ten seconds, once',
-  'capture.alerts.step1': 'Turn on 6pm under Notification access',
-  'capture.alerts.step1Chip': 'Notification access → 6pm',
+  'capture.alerts.step1': 'Turn on SpendMate under Notification access',
+  'capture.alerts.step1Chip': 'Notification access → SpendMate',
   'capture.alerts.step2': 'Keep your bank and wallet apps’ notifications on',
   'capture.alerts.step3': 'Each payment waits in your Inbox for the close',
   'capture.alerts.step3Chip': 'Inbox',
   'capture.alerts.tip':
     'Codes, failed payments and promos are skipped. A payment an email already caught isn’t added twice.',
   'capture.alerts.privacy':
-    'Read on this phone first. 6pm reads only your banks’ and wallets’ notifications. Each is then read a second time on our server, which gets its words and amounts, the balance too if it prints one. Long numbers such as accounts, cards and phones are hidden first.',
+    'Read on this phone first. SpendMate reads only your banks’ and wallets’ notifications. Each is then read a second time on our server, which gets its words and amounts, the balance too if it prints one. Long numbers such as accounts, cards and phones are hidden first.',
   // Android has no model to keep on the phone, so the step's card does not offer that.
   'onboarding.catch.alerts.body':
     'Your bank and wallet notifications log what moved. They’re read on this phone, then once more on our server.',
@@ -117,11 +117,11 @@ export const enAndroid = {
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft':
-    'Nothing from {way} in {count} days. Does 6pm still have notification access?',
+    'Nothing from {way} in {count} days. Does SpendMate still have notification access?',
   'notify.quiet.cheeky':
-    'Nothing from {way} in {count} days. Very calm, or did 6pm lose notification access?',
+    'Nothing from {way} in {count} days. Very calm, or did SpendMate lose notification access?',
   'notify.quiet.roast':
-    'Nothing from {way} in {count} days. Either you’re a saint or 6pm lost notification access.',
+    'Nothing from {way} in {count} days. Either you’re a saint or SpendMate lost notification access.',
   'notify.quiet.plain':
-    'Nothing from {way} in {count} days. Check that 6pm still has notification access.',
+    'Nothing from {way} in {count} days. Check that SpendMate still has notification access.',
 } as const satisfies Variants;

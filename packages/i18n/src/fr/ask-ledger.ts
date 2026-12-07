@@ -52,7 +52,7 @@ export const frAskLedger: { readonly [Key in keyof typeof enAskLedger]: Entry } 
     'Je ne trouve pas de catégorie {category}. Demande-moi pour l’une des tiennes.',
   'ask.answer.noRange': 'Il n’y a encore rien à regarder pour ça.',
   'ask.answer.chat': 'Quand tu veux. Pose-moi tes questions d’argent quand ça te chante.',
-  'ask.answer.partial': 'Ce calcul compte ce que 6pm garde depuis le {since}.',
+  'ask.answer.partial': 'Ce calcul compte ce que SpendMate garde depuis le {since}.',
   'ask.row.total': 'Total',
   'ask.row.before': 'Avant',
   'ask.answer.goalPace.months': {

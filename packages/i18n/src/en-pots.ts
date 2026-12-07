@@ -8,7 +8,7 @@ export const enPots = {
   'pots.all.title': 'Pots',
   'pots.all.line': '{amount} into pots\neach payday',
   'pots.all.new': 'New jar',
-  'pots.all.bank': 'The money stays in your bank. 6pm keeps count.',
+  'pots.all.bank': 'The money stays in your bank. SpendMate keeps count.',
   'pots.list.each': '{amount} each payday',
   'pots.list.eachDate': '{amount} each payday · {date}',
   'pots.list.eachAlone': 'Each payday',

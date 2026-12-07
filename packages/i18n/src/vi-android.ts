@@ -3,7 +3,7 @@ import type { enAndroid } from './en-android';
 
 export const viAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'ask.howTo.ways':
-    'Có ba cách: Thêm nhanh (gõ hoặc nói), quét mã QR hoặc hoá đơn, và chuyển tiếp email hóa đơn. Những gì 6pm tự bắt được sẽ chờ trong Inbox tới lúc chốt ngày.',
+    'Có ba cách: Thêm nhanh (gõ hoặc nói), quét mã QR hoặc hoá đơn, và chuyển tiếp email hóa đơn. Những gì SpendMate tự bắt được sẽ chờ trong Inbox tới lúc chốt ngày.',
   'capture.share.headline':
     'Lưu biên lai thành ảnh, rồi chọn ảnh đó trong Quét. Mình sẽ đọc số tiền.',
   'capture.wallet.headline':
@@ -12,8 +12,8 @@ export const viAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
     'Giữ một chỗ trống trên màn hình chính, chạm Tiện ích rồi thêm 6pm. Quét QR và Thêm nhanh cũng có ô trong Cài đặt nhanh.',
 
   'backup.row.on': 'Đã mã hoá, {when}',
-  'backup.status.sub': { other: '{count} mục · đã mã hóa. 6pm vẫn chạy tốt khi không có nó.' },
-  'backup.status.neverSub': 'Đã mã hóa. 6pm vẫn chạy tốt khi không có nó.',
+  'backup.status.sub': { other: '{count} mục · đã mã hóa. SpendMate vẫn chạy tốt khi không có nó.' },
+  'backup.status.neverSub': 'Đã mã hóa. SpendMate vẫn chạy tốt khi không có nó.',
   'backup.off.sub':
     'Được niêm phong ngay trên điện thoại trước khi gửi đi. Khóa nằm lại trên máy này, nên chúng tôi không đọc được gì.',
   'backup.tooLarge':
@@ -50,21 +50,21 @@ export const viAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'max.welcome.win.more': 'Hũ, du lịch và Sách năm',
 
   'privacy.ai.device.title': 'Chỉ trên điện thoại này',
-  'privacy.ai.device.unavailable': 'Trên Android, 6pm không có mô hình chạy ngay trên máy.',
+  'privacy.ai.device.unavailable': 'Trên Android, SpendMate không có mô hình chạy ngay trên máy.',
   'settings.ai.device': 'Trên điện thoại này',
   'privacy.leaves.device.none':
     'Không gì liên quan AI. Mọi thứ được tính ngay trên điện thoại này.',
   'receiptEmail.deviceMode': 'Tắt khi AI chạy ngay trên điện thoại',
   'receiptEmail.deviceMode.body':
-    'Biên lai qua email cần máy chủ của chúng tôi đọc thư, nên tính năng này tắt khi 6pm giữ AI ngay trên điện thoại. Bạn có thể quét biên lai thay thế.',
+    'Biên lai qua email cần máy chủ của chúng tôi đọc thư, nên tính năng này tắt khi SpendMate giữ AI ngay trên điện thoại. Bạn có thể quét biên lai thay thế.',
   'settings.privacyBody':
-    'Tiền của bạn nằm trên điện thoại này, được mã hoá. Để đọc câu hỏi Ask và viết lời của bạn đồng hành, 6pm gửi tới Anthropic, một dịch vụ AI, câu hỏi hoặc vài thông tin về ngày của bạn: số tiền, tên nơi chi và danh mục, không bao giờ cả danh sách khoản chi. Ảnh biên lai mà điện thoại không đọc được cũng gửi tới đó. Anthropic không dùng chúng để huấn luyện và xoá trong vòng 30 ngày. Khi bạn đọc một khoản chi, giọng nói được gửi tới Deepgram để chuyển thành chữ. Ở mục AI phía trên, bạn có thể giữ tất cả những điều này trên điện thoại. Bản sao lưu chỉ rời máy khi bạn bật, và được mã hoá đầu cuối. Báo cáo sự cố gửi đến Sentry, không kèm số tiền, tên hay ghi chú; RevenueCat xử lý việc mua.',
+    'Tiền của bạn nằm trên điện thoại này, được mã hoá. Để đọc câu hỏi Ask và viết lời của bạn đồng hành, SpendMate gửi tới Anthropic, một dịch vụ AI, câu hỏi hoặc vài thông tin về ngày của bạn: số tiền, tên nơi chi và danh mục, không bao giờ cả danh sách khoản chi. Ảnh biên lai mà điện thoại không đọc được cũng gửi tới đó. Anthropic không dùng chúng để huấn luyện và xoá trong vòng 30 ngày. Khi bạn đọc một khoản chi, giọng nói được gửi tới Deepgram để chuyển thành chữ. Ở mục AI phía trên, bạn có thể giữ tất cả những điều này trên điện thoại. Bản sao lưu chỉ rời máy khi bạn bật, và được mã hoá đầu cuối. Báo cáo sự cố gửi đến Sentry, không kèm số tiền, tên hay ghi chú; RevenueCat xử lý việc mua.',
 
   'scan.handoff.store': 'Điện thoại này chưa có {wallet}',
   'scan.handoff.savedQr':
     'Đã lưu mã QR vào thư viện ảnh: quét từ ảnh trong app ngân hàng nhé. Quay lại mình hỏi.',
   'sharing.saved': 'Đã lưu vào thư viện ảnh.',
-  'sharing.photosOff': '6pm chưa được lưu vào thư viện ảnh.',
+  'sharing.photosOff': 'SpendMate chưa được lưu vào thư viện ảnh.',
 
   'startup.failedSub': 'Không mất gì đâu. Thử lại nhé, nếu vẫn vậy thì khởi động lại điện thoại.',
   'voice.unavailable': 'Giọng nói cần tính năng đọc chính tả {language} trên điện thoại này',
@@ -73,15 +73,15 @@ export const viAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
   'onboarding.privacy.backupSub': 'Khoá bằng chìa không bao giờ rời máy này',
 
   'capture.alerts.time': 'Mười giây, một lần',
-  'capture.alerts.step1': 'Bật 6pm trong Quyền truy cập thông báo',
-  'capture.alerts.step1Chip': 'Quyền truy cập thông báo → 6pm',
+  'capture.alerts.step1': 'Bật SpendMate trong Quyền truy cập thông báo',
+  'capture.alerts.step1Chip': 'Quyền truy cập thông báo → SpendMate',
   'capture.alerts.step2': 'Để thông báo của ứng dụng ngân hàng và ví luôn bật',
   'capture.alerts.step3': 'Mỗi khoản chờ trong Hộp thư đến lúc chốt',
   'capture.alerts.step3Chip': 'Hộp thư',
   'capture.alerts.tip':
     'Mã OTP, giao dịch không thành công và khuyến mãi được bỏ qua. Khoản đã bắt qua email sẽ không bị ghi hai lần.',
   'capture.alerts.privacy':
-    'Đọc trên máy trước. 6pm chỉ đọc thông báo của ngân hàng và ví của bạn. Sau đó máy chủ của 6pm đọc lại lần nữa: chữ và số tiền trong thông báo, cả số dư nếu có in. Các dãy số dài như số tài khoản, số thẻ, số điện thoại được che trước khi gửi.',
+    'Đọc trên máy trước. SpendMate chỉ đọc thông báo của ngân hàng và ví của bạn. Sau đó máy chủ của SpendMate đọc lại lần nữa: chữ và số tiền trong thông báo, cả số dư nếu có in. Các dãy số dài như số tài khoản, số thẻ, số điện thoại được che trước khi gửi.',
   // Android has no model to keep on the phone, so the step's card does not offer that.
   'onboarding.catch.alerts.body':
     'Thông báo của ngân hàng và ví tự ghi lại khoản tiền đi. Đọc trên máy trước, rồi máy chủ đọc lại lần nữa.',
@@ -105,11 +105,11 @@ export const viAndroid: { readonly [Key in keyof typeof enAndroid]: Entry } = {
 
   // Capture: Android reads bank alerts through Notification access, not a Shortcuts automation.
   'notify.quiet.soft':
-    '{count} ngày nay không có gì từ {way}. 6pm còn quyền truy cập thông báo không?',
+    '{count} ngày nay không có gì từ {way}. SpendMate còn quyền truy cập thông báo không?',
   'notify.quiet.cheeky':
-    '{count} ngày nay {way} im re. Bạn tiết kiệm, hay 6pm mất quyền truy cập thông báo?',
+    '{count} ngày nay {way} im re. Bạn tiết kiệm, hay SpendMate mất quyền truy cập thông báo?',
   'notify.quiet.roast':
-    '{count} ngày nay {way} im re. Hoặc bạn là thánh, hoặc 6pm mất quyền truy cập thông báo rồi.',
+    '{count} ngày nay {way} im re. Hoặc bạn là thánh, hoặc SpendMate mất quyền truy cập thông báo rồi.',
   'notify.quiet.plain':
-    '{count} ngày nay không có gì từ {way}. Kiểm tra quyền truy cập thông báo của 6pm.',
+    '{count} ngày nay không có gì từ {way}. Kiểm tra quyền truy cập thông báo của SpendMate.',
 };

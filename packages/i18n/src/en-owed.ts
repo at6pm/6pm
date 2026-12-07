@@ -54,7 +54,7 @@ export const enOwed = {
   'owed.ask.message':
     'Your share of {spend} is {amount}. Scan the code in your bank app to pay me back.',
   'owed.ask.messagePlain': 'Your share of {spend} is {amount}.',
-  'owed.ask.madeWith': 'made with 6pm',
+  'owed.ask.madeWith': 'made with SpendMate',
   'owed.ask.noAccount': 'Where should it be paid? Add your account first.',
   'owed.ask.badAccount': 'This account can’t make a VietQR. Check it in Settings.',
 

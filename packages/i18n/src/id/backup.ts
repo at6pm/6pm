@@ -15,10 +15,10 @@ export const idBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
 
   'backup.status.on': 'Dicadangkan {when}.',
   'backup.status.sub': {
-    other: 'iCloud · {count} item · terenkripsi. 6pm tetap jalan tanpanya.',
+    other: 'iCloud · {count} item · terenkripsi. SpendMate tetap jalan tanpanya.',
   },
   'backup.status.never': 'Siap kapan pun kamu mau.',
-  'backup.status.neverSub': 'iCloud · terenkripsi. 6pm tetap jalan tanpanya.',
+  'backup.status.neverSub': 'iCloud · terenkripsi. SpendMate tetap jalan tanpanya.',
   'backup.off.title': 'Simpan setiap hari, selamanya.',
   'backup.off.sub':
     'Disegel di iPhone ini sebelum dikirim. Kuncinya ada di Rantai Kunci iCloud-mu, jadi kami tidak bisa membaca apa pun.',
@@ -36,7 +36,7 @@ export const idBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
   'backup.deleteConfirm': 'Ketuk lagi untuk menghapus cadanganmu',
   'backup.deleting': 'Menghapus…',
   'backup.deletePending':
-    'Cadanganmu akan dihapus begitu 6pm online. Sementara itu tidak ada lagi yang dikirim.',
+    'Cadanganmu akan dihapus begitu SpendMate online. Sementara itu tidak ada lagi yang dikirim.',
 
   'backup.found.title': 'Sudah ada cadangan di iCloud-mu.',
   'backup.found.sub':
@@ -57,7 +57,7 @@ export const idBackup: { readonly [Key in keyof typeof enBackup]: Entry } = {
   'backup.restore.looking': 'Mencari cadanganmu…',
   'backup.restore.none': 'Tidak ada cadangan untuk Rantai Kunci iCloud ini.',
   'backup.restore.unsupported':
-    'Cadangan ini dibuat oleh 6pm versi lebih baru. Perbarui app untuk memulihkannya.',
+    'Cadangan ini dibuat oleh SpendMate versi lebih baru. Perbarui app untuk memulihkannya.',
   'backup.restore.wrongKey': 'Kunci di iPhone ini tidak bisa membuka cadangan ini.',
   'backup.restore.damaged': 'Cadangan ini rusak dan tidak bisa dipulihkan.',
 

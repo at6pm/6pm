@@ -16,7 +16,7 @@ export const jaOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.welcome.start': 'はじめる',
 
   'onboarding.privacy.title': 'お金のデータは、あなたのスマホの中だけ。',
-  'onboarding.privacy.sub': '6pmは支出のコピーを持ちません。広告なし、何も売りません。',
+  'onboarding.privacy.sub': 'SpendMateは支出のコピーを持ちません。広告なし、何も売りません。',
   'onboarding.privacy.phone': 'このiPhoneの中だけ',
   'onboarding.privacy.phoneSub': 'アカウント作成も登録もいりません',
   'onboarding.privacy.backup': 'あなたにしか開けないバックアップ',
@@ -24,7 +24,7 @@ export const jaOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.privacy.source': 'オープンソース',
   'onboarding.privacy.sourceSub': 'GitHubで全行を読めます',
   'onboarding.privacy.foot':
-    '転送したレシートメール、銀行の通知、「6pmに聞く」の質問は、読むためにサーバーを通り、そのあと削除されます。',
+    '転送したレシートメール、銀行の通知、「SpendMateに聞く」の質問は、読むためにサーバーを通り、そのあと削除されます。',
   'onboarding.privacy.cta': 'わかった',
 
   'onboarding.income.title': '入金',
@@ -111,15 +111,15 @@ export const jaOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
 
   'onboarding.wallets.title': '何で支払っていますか？',
   'onboarding.wallets.sub':
-    '6pmがレシートやQRコードを読めるように。当てはまるものを全部選んでください。',
+    'SpendMateがレシートやQRコードを読めるように。当てはまるものを全部選んでください。',
   'onboarding.wallets.cash': '現金',
 
-  'onboarding.catch.title': '6pmが支出をキャッチするしくみ',
+  'onboarding.catch.title': 'SpendMateが支出をキャッチするしくみ',
   'onboarding.catch.sub':
     'ほとんどは自動で届き、インボックスで待っています。{time}に1分でチェック。',
   'onboarding.catch.auto.title': '支払いを自動で記録しよう',
   'onboarding.catch.auto.body':
-    '設定と確認に少し手順がかかりますが、その価値はあります。6pmは、支払いが自動で届くときにいちばん役立ちます。数日使えば実感できます。',
+    '設定と確認に少し手順がかかりますが、その価値はあります。SpendMateは、支払いが自動で届くときにいちばん役立ちます。数日使えば実感できます。',
   'onboarding.catch.readyNothing': '準備OK、設定は不要',
   'onboarding.catch.ready': '準備OK',
   'onboarding.catch.seeHow': '見てみる',
@@ -131,7 +131,7 @@ export const jaOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.catch.share.tab': '共有',
   'onboarding.catch.share.title': 'レシートを共有',
   'onboarding.catch.share.body':
-    '銀行の明細、写真、PDFを6pmに共有。まとめてでもOK。iPhoneが読み取ります。',
+    '銀行の明細、写真、PDFをSpendMateに共有。まとめてでもOK。iPhoneが読み取ります。',
   'onboarding.catch.share.receipt': '振込明細',
   'onboarding.catch.wallet.tab': 'Apple Pay',
   'onboarding.catch.wallet.title': 'Apple Payのタッチ',
@@ -146,14 +146,14 @@ export const jaOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.catch.email.tab': 'メール',
   'onboarding.catch.email.title': 'レシートメールを転送',
   'onboarding.catch.email.body':
-    'Grab、Shopee、銀行からのメールを自分専用の6pmアドレスに転送すれば、自動で記録されます。',
+    'Grab、Shopee、銀行からのメールを自分専用のSpendMateアドレスに転送すれば、自動で記録されます。',
   'onboarding.catch.email.receipt': 'レシート · {amount}',
   'onboarding.catch.email.order': 'お支払い完了 · {amount}',
   'onboarding.catch.email.address': 'you@at6pm.app',
   'onboarding.catch.add.tab': '話す',
   'onboarding.catch.add.title': '入力でも、声でも',
   'onboarding.catch.add.body':
-    'スキャンボタンを長押しでクイック追加。「コーヒー {amount}」と話すか、Siriに「6pmで記録」と頼んでください。',
+    'スキャンボタンを長押しでクイック追加。「コーヒー {amount}」と話すか、Siriに「SpendMateで記録」と頼んでください。',
   'onboarding.catch.add.said': '「コーヒー、{amount}」',
   'onboarding.catch.add.amountDong': '3万5千',
   'onboarding.catch.add.item': 'コーヒー',
@@ -179,14 +179,14 @@ export const jaOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
 
   'onboarding.reveal.kicker': '1日に使えるお金',
   'onboarding.reveal.seeYou': 'これで完了。{time}にまた会いましょう。',
-  'onboarding.reveal.noReminder': '通知はオフです。{time}ごろに6pmを開いてください。',
+  'onboarding.reveal.noReminder': '通知はオフです。{time}ごろにSpendMateを開いてください。',
   'onboarding.reveal.bills': '固定費',
   'onboarding.reveal.future': '未来の自分',
   'onboarding.reveal.spend': '使えるお金',
   'onboarding.reveal.math': {
     other: '入金{income}から固定費と未来の自分の分を引き、給料日までの{count}日で割った額です。',
   },
-  'onboarding.reveal.open': '6pmを開く',
+  'onboarding.reveal.open': 'SpendMateを開く',
   'onboarding.reveal.sincePayday': '{date}の給料日から、約{amount}使いました',
   'onboarding.reveal.sincePaydayEdit': '給料日から使った額を変更',
   'onboarding.reveal.sincePaydayHint': '固定費は含めません。だいたいでOK。',

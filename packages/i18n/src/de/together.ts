@@ -17,7 +17,7 @@ export const deTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.intro.sub':
     'Teil ein Glas mit der Person, mit der du sparst. Ihr zahlt beide ein, und jeder sieht, wer was beigesteuert hat. Deine eigenen Tage bleiben auf deinem Handy.',
   'together.intro.note':
-    '„Mit Apple anmelden“ brauchst du nur für „Gemeinsam budgetieren“. 6pm fragt nach deinem Vornamen, nie nach deiner E-Mail.',
+    '„Mit Apple anmelden“ brauchst du nur für „Gemeinsam budgetieren“. SpendMate fragt nach deinem Vornamen, nie nach deiner E-Mail.',
   'together.signIn.failed': 'Anmelden mit Apple hat nicht geklappt. Versuch es noch mal.',
   'together.signIn.unavailable': '„Mit Apple anmelden“ ist auf diesem iPhone nicht verfügbar.',
 
@@ -28,7 +28,7 @@ export const deTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.paired.sub': { one: '1 gemeinsames Glas', other: '{count} gemeinsame Gläser' },
   'together.invite': 'Jemanden einladen',
   'together.invite.again': 'Neuen Einladungslink senden',
-  'together.invite.message': 'Spar mit mir in 6pm: {url}',
+  'together.invite.message': 'Spar mit mir in SpendMate: {url}',
   'together.invite.note': 'Ein Einladungslink funktioniert einmal, 7 Tage lang.',
   'together.offline': 'Offline. Das hast du zuletzt gesehen.',
 
@@ -66,14 +66,14 @@ export const deTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
   'together.deleteAccount': 'Konto für „Gemeinsam budgetieren“ löschen',
   'together.deleteConfirm': 'Noch mal tippen, um dein Konto zu löschen',
   'together.delete.note':
-    'Löscht deine Anmeldung und alles, was du teilst, und teilt Apple mit, dass 6pm deinen Apple Account nicht mehr nutzt. Deine eigenen Tage bleiben auf diesem Handy.',
+    'Löscht deine Anmeldung und alles, was du teilst, und teilt Apple mit, dass SpendMate deinen Apple Account nicht mehr nutzt. Deine eigenen Tage bleiben auf diesem Handy.',
   'together.kept.title': 'Auf diesem iPhone behalten',
   'together.kept.sub':
     'Was du in gemeinsame Gläser eingezahlt hast: {amount}. Das bleibt hier, auch wenn ein Glas weg ist.',
 
   'together.join.title': '„Gemeinsam budgetieren“ beitreten',
   'together.join.sub':
-    'Jemand hat dich eingeladen, in 6pm Gläser zu teilen. Melde dich mit Apple an, um mitzumachen. Deine eigenen Tage bleiben auf deinem Handy.',
+    'Jemand hat dich eingeladen, in SpendMate Gläser zu teilen. Melde dich mit Apple an, um mitzumachen. Deine eigenen Tage bleiben auf deinem Handy.',
   'together.join.button': 'Beitreten',
   'together.join.expired': 'Diese Einladung ist abgelaufen. Frag nach einem neuen Link.',
   'together.join.used': 'Diese Einladung wurde schon benutzt. Frag nach einem neuen Link.',
@@ -84,7 +84,7 @@ export const deTogether: { readonly [Key in keyof typeof enTogether]: Entry } = 
     'Du teilst schon Gläser. Verlass zuerst „Gemeinsam budgetieren“ und öffne den Link dann noch mal.',
   'together.join.missing': 'Dieser Einladungslink funktioniert nicht. Frag nach einem neuen.',
 
-  'together.error.offline': '6pm war nicht erreichbar. Nichts wurde geändert.',
+  'together.error.offline': 'SpendMate war nicht erreichbar. Nichts wurde geändert.',
   'together.error.failed': 'Das hat nicht geklappt. Nichts wurde geändert.',
   'together.ended':
     '„Gemeinsam budgetieren“ ist beendet. Was du eingezahlt hast, bleibt auf diesem Handy.',

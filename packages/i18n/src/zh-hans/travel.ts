@@ -22,8 +22,8 @@ export const zhHansTravel: { readonly [Key in keyof typeof enTravel]: Entry } = 
   'travel.quick.underneathStale': '约 {amount} · {date} 的汇率',
   'travel.quick.currency': '切换币种',
   'travel.scan.body':
-    '用你的银行 App 付款：多数越南银行都支持这个码。6pm 以 {symbol} 记录，下方显示 ₫。',
-  'travel.scan.bodyAway': '按当地的方式付款就好。6pm 以 {symbol} 记录，下方显示 {home}。',
+    '用你的银行 App 付款：多数越南银行都支持这个码。SpendMate 以 {symbol} 记录，下方显示 ₫。',
+  'travel.scan.bodyAway': '按当地的方式付款就好。SpendMate 以 {symbol} 记录，下方显示 {home}。',
   'travel.scan.keep': '已付 · 记下 {amount}',
   'travel.scan.logIn': '以 {symbol} 记录',
 };

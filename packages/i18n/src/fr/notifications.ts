@@ -122,7 +122,7 @@ export const frNotifications: { readonly [Key in keyof typeof enNotifications]: 
   'notify.settings.turnOn': 'Activer',
   'notify.settings.offInSettings': 'Coupées dans Réglages',
   'notify.settings.offSub': 'Rien ne t’arrive tant qu’elles sont coupées.',
-  'notify.settings.kinds': 'Ce que 6pm envoie',
+  'notify.settings.kinds': 'Ce que SpendMate envoie',
   'notify.kind.close': 'Rappel de clôture',
   'notify.kind.close.sub': 'Chaque jour à {time}, avec les nouvelles du jour',
   'notify.kind.payday': 'Jour de paie',

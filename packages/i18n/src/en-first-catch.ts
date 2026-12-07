@@ -30,9 +30,9 @@ export const enFirstCatch = {
   'firstCatch.path.wallet': 'Wallet',
   'firstCatch.path.receipt': 'Receipt',
   'firstCatch.path.share': 'Share',
-  'firstCatch.path.app': '6pm',
+  'firstCatch.path.app': 'SpendMate',
   'firstCatch.stuck.alerts':
-    'Nothing has reached 6pm yet. If the alert came, the Shortcut may not be passing it on.',
+    'Nothing has reached SpendMate yet. If the alert came, the Shortcut may not be passing it on.',
   'firstCatch.stuck.alertsAccess':
     'Nothing has reached 6pm yet. If the alert came, check that 6pm still has Notification access.',
   'firstCatch.stuck.alertSkipped': 'The Shortcut passed an alert on, but it wasn’t a payment.',
@@ -101,13 +101,13 @@ export const enFirstCatch = {
   'testAlert.send': 'Send a test alert',
   'testAlert.sent': 'Sent. Watching for it…',
   'testAlert.works': 'It works. Real bank alerts will arrive the same way.',
-  'testAlert.nothing': 'Nothing arrived. Check that 6pm still has notification access.',
+  'testAlert.nothing': 'Nothing arrived. Check that SpendMate still has notification access.',
   'testAlert.nothingShortcut':
     'Nothing arrived. In Shortcuts, check that the automation is on and that 6pm is among its apps.',
-  'testAlert.blocked': '6pm isn’t allowed to send notifications, so the test can’t go out.',
+  'testAlert.blocked': 'SpendMate isn’t allowed to send notifications, so the test can’t go out.',
   'testAlert.failed': 'The test couldn’t be sent. Try once more.',
   'testAlert.retry': 'Send again',
-  'testAlert.notice.title': '6pm · test alert',
+  'testAlert.notice.title': 'SpendMate · test alert',
   'testAlert.notice.body': 'Test: {amount} paid. This is not a real payment.',
   'testAlert.channel': 'Test alerts',
   'testAlert.slip.note': 'A test, not a payment. Nothing was added.',
@@ -115,5 +115,5 @@ export const enFirstCatch = {
   'testAlert.firstTry':
     'Nothing arrived. iPhone can miss the first try after an install or update, so send it again.',
   'testAlert.stillNothing':
-    'Still nothing? In Shortcuts, check that Automation is on and 6pm is among its apps.',
+    'Still nothing? In Shortcuts, check that Automation is on and SpendMate is among its apps.',
 } as const;

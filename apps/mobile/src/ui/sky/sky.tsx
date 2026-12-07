@@ -23,6 +23,7 @@ import { SkyHalftone } from './sky-halftone';
 import type { SkyLayerProps } from './sky-layer-props';
 import { SkyLeak } from './sky-leak';
 import { useSkyClock } from './sky-motion';
+import { ScreenActivityProvider, useScreenActive } from './screen-activity';
 import type { SkyHeader } from './sky-header';
 import { SIGN, SkySign } from './sky-sign';
 import { SLOT } from './sky-slots';
@@ -41,8 +42,8 @@ import { WeatherMiddle, WeatherTop } from './scenes/weather/weather-scene';
 const TRANSITION = { duration: 1000, easing: Easing.bezier(0.25, 0.1, 0.25, 1) };
 const BOKEH_PARALLAX = 0.2;
 /** The sky's slow drifts step 30 times a second; falling rain needs 60 to read as a fall. */
-const DRIFT_STEP_MS = 1000 / 30;
-const RAIN_STEP_MS = 1000 / 60;
+const DRIFT_STEP_MS = 1000 / 20;
+const RAIN_STEP_MS = 1000 / 30;
 
 export interface SkyProps {
   readonly look: LookId;
@@ -132,6 +133,13 @@ function useParallax(scrollY: SharedValue<number>, rate: number) {
  * 1 s on the UI thread, and drifts, twinkles and grain run on the UI thread too (held still under
  * Reduce Motion). The living scenes follow the phone's tilt when their "sense" switch is on.
  */
+function ActiveSceneMotionDriver(
+  props: React.ComponentProps<typeof SceneMotionDriver>,
+) {
+  const active = useScreenActive();
+  return active ? <SceneMotionDriver {...props} /> : null;
+}
+
 function SkyView({
   look,
   config,
@@ -239,7 +247,13 @@ function SkyView({
         styles.passThrough,
       ]}
     >
-      {senses ? <SceneMotionDriver motion={sensed} time={time} /> : null}
+      {senses ? (
+        active ? (
+          <ScreenActivityProvider active={active}>
+            <ActiveSceneMotionDriver motion={sensed} time={time} />
+          </ScreenActivityProvider>
+        ) : <SceneMotionDriver motion={sensed} time={time} />
+      ) : null}
       <Canvas
         // Android keeps a canvas's first surface when the window changes size under it (a folding
         // phone opening): the sky stayed as wide as the cover screen. A new window, a new canvas.
