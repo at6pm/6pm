@@ -167,7 +167,7 @@ describe('completeOnboarding', () => {
     }
   });
 
-  it('keeps each bill’s due day and counts the ones already due before today as paid', async () => {
+  it('keeps each bill’s due day without assuming overdue bills are paid', async () => {
     const store = openStore('2026-10-10');
     await completeOnboarding(
       store,
@@ -183,7 +183,7 @@ describe('completeOnboarding', () => {
     );
     const snap = store.getSnapshot();
     expect(snap.bills.map((b) => [b.name, b.dueDay, b.paidCycle])).toEqual([
-      ['Rent', 5, snap.cycle.start],
+      ['Rent', 5, null],
       ['Power', 20, null],
       ['Gym', 10, null],
     ]);
@@ -197,7 +197,7 @@ describe('completeOnboarding', () => {
         ...answers,
         bills: [
           { name: 'Card', icon: 'credit_card', hue: 280, amount: 2_000_000, kind: 'card' },
-          // Due on the 5th, already gone by: this cycle's payment is made, 12 are still to go.
+          // Due on the 5th, still unpaid: this cycle is included in the 12 remaining payments.
           {
             name: 'Phone',
             icon: 'shopping_bag',
@@ -221,7 +221,7 @@ describe('completeOnboarding', () => {
     // Payday the 25th: 25 Sep → 25 Oct is October's cycle.
     expect(store.getSnapshot().bills.map((b) => [b.name, b.kind, b.lastMonth])).toEqual([
       ['Card', 'card', null],
-      ['Phone', 'other', '2027-10'],
+      ['Phone', 'other', '2027-09'],
       ['Bike', 'other', '2026-12'],
     ]);
   });
