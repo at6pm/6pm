@@ -61,7 +61,7 @@ jobs:
 
           s = s.replace(
               "name: '6pm Dev'",
-              "name: '6pm Personal'"
+              "name: 'Ví Nhỏ'"
           )
 
           s = s.replace(
@@ -92,15 +92,31 @@ jobs:
       - name: Build unsigned app
         working-directory: apps/mobile/ios
         run: |
-          WORKSPACE=$(find . -maxdepth 1 -name "*.xcworkspace" | head -1)
+          WORKSPACE=$(find . -maxdepth 1 -name "*.xcworkspace" -print -quit)
+
+          test -n "$WORKSPACE"
 
           SCHEME=$(basename "$WORKSPACE" .xcworkspace)
 
-                echo "Available schemes:"
-                xcodebuild -workspace "$WORKSPACE" -list
-
           echo "Workspace: $WORKSPACE"
-          echo "Scheme: $SCHEME"
+          echo "Expected scheme: $SCHEME"
+
+          xcodebuild -workspace "$WORKSPACE" -list -json > "$RUNNER_TEMP/schemes.json"
+
+          cat "$RUNNER_TEMP/schemes.json"
+
+          python3 - "$RUNNER_TEMP/schemes.json" "$SCHEME" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1]) as f:
+              schemes = json.load(f)["workspace"]["schemes"]
+
+          if sys.argv[2] not in schemes:
+              raise SystemExit(
+                  f"Main scheme not found. Available schemes: {schemes}"
+              )
+          PY
 
           set -o pipefail
 
@@ -117,13 +133,26 @@ jobs:
             DEVELOPMENT_TEAM="" \
             build 2>&1 | tee "$RUNNER_TEMP/build.log"
 
-            - name: Package IPA
+      - name: Package IPA
         run: |
-          echo "Available build products:"
-          find "$RUNNER_TEMP/build/Build/Products" -name "*.app"
+          echo "Available application bundles:"
 
-          APP=$(find "$RUNNER_TEMP/build/Build/Products/Release-iphoneos" \
-            -maxdepth 1 -type d -name "*.app" -print -quit)
+          find "$RUNNER_TEMP/build/Build/Products" \
+            -type d -name "*.app"
+
+          APP=""
+
+          while IFS= read -r CANDIDATE; do
+            BUNDLE_ID=$(/usr/libexec/PlistBuddy \
+              -c "Print :CFBundleIdentifier" \
+              "$CANDIDATE/Info.plist" 2>/dev/null || true)
+
+            if [ "$BUNDLE_ID" = "com.nbhoang100.sixpm" ]; then
+              APP="$CANDIDATE"
+              break
+            fi
+          done < <(find "$RUNNER_TEMP/build/Build/Products/Release-iphoneos" \
+            -maxdepth 1 -type d -name "*.app")
 
           if [ -z "$APP" ]; then
             echo "::error::Main application bundle not found"
@@ -134,6 +163,7 @@ jobs:
 
           mkdir -p Payload
           cp -R "$APP" Payload/
+
           zip -qry ViNho-2.2.3.ipa Payload
 
           ls -lh ViNho-2.2.3.ipa
@@ -141,13 +171,14 @@ jobs:
       - name: Upload IPA
         uses: actions/upload-artifact@v5
         with:
-          name: 6PM-2.2.3-iOS
-          path: 6PM-2.2.3.ipa
-          retention-days: 14
-
-           - name: Upload IPA
-        uses: actions/upload-artifact@v5
-        with:
           name: ViNho-2.2.3-iOS
           path: ViNho-2.2.3.ipa
           retention-days: 14
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: Build-Log
+          path: ${{ runner.temp }}/build.log
+          if-no-files-found: ignore
