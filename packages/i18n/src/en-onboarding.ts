@@ -8,10 +8,10 @@ export const enOnboarding = {
   'onboarding.continue': 'Continue',
   'onboarding.progress': 'Step {step} of {total}',
 
-  'onboarding.welcome.title': 'Close your day at six.',
-  'onboarding.welcome.catch': 'Catch spending as it happens',
-  'onboarding.welcome.swipe': 'At six, swipe through your day',
-  'onboarding.welcome.wake': 'Wake up to one number',
+  'onboarding.welcome.title': 'Welcome to SpendMate',
+  'onboarding.welcome.catch': 'Track income and expenses easily',
+  'onboarding.welcome.swipe': 'Manage recurring bills',
+  'onboarding.welcome.wake': 'Understand your daily spending',
   'onboarding.welcome.start': 'Get started',
 
   'onboarding.privacy.title': 'Your money stays on your phone.',
