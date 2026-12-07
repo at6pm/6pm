@@ -9,12 +9,12 @@ export const viOnboarding: { readonly [Key in keyof typeof enOnboarding]: Entry 
   'onboarding.continue': 'Tiếp tục',
   'onboarding.progress': 'Bước {step} / {total}',
 
-  'onboarding.welcome.title': 'Sáu giờ, chốt ngày.',
-  'onboarding.welcome.catch': 'Tiêu tới đâu, ghi tới đó',
-  'onboarding.welcome.swipe': 'Sáu giờ, lướt lại cả ngày',
-  'onboarding.welcome.wake': 'Sáng ra chỉ cần nhìn một con số',
+  'onboarding.welcome.title': 'Chào mừng đến với SpendMate',
+  'onboarding.welcome.catch': 'Ghi lại thu chi dễ dàng',
+  'onboarding.welcome.swipe': 'Quản lý hóa đơn cố định',
+  'onboarding.welcome.wake': 'Hiểu rõ chi tiêu mỗi ngày',
   'onboarding.welcome.start': 'Bắt đầu thôi',
-
+  
   'onboarding.privacy.title': 'Tiền của bạn, chỉ trên máy bạn.',
   'onboarding.privacy.sub':
     '6pm không giữ bản sao chi tiêu nào. Không quảng cáo, không bán dữ liệu.',
