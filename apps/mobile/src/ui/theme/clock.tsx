@@ -1,80 +1,115 @@
+
 import { createContext, use, useEffect, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 
-import { hourOf, moneyDayOf, moneyHourOf, type LocalDate } from '@6pm/domain';
+import { hourOf, localDateOf, type LocalDate } from '@6pm/domain';
 
 export interface Clock {
   readonly now: Date;
-  /** The money day: the phone's day, except before 04:00, when it is still yesterday. */
+
+  /** The current calendar day in the phone's local time zone. */
   readonly today: LocalDate;
-  /** Noon on the money day, for printing its weekday and date. */
+
+  /** Noon on the current day, for printing its weekday and date. */
   readonly dayDate: Date;
-  /** Decimal hour on the phone's clock: the sky and the companion follow it. */
+
+  /** Decimal hour used by the dynamic sky and Companion. */
   readonly hour: number;
-  /** The hour on the money day's clock (01:30 is 25.5), for how late tonight's close is. */
+
+  /** Retained for compatibility with existing screens. */
   readonly closeHour: number;
 }
 
 function read(now: Date): Clock {
-  const today = moneyDayOf(now);
+  const today = localDateOf(now);
+  const hour = hourOf(now);
+
   return {
     now,
     today,
     dayDate: new Date(`${today}T12:00:00`),
-    hour: hourOf(now),
-    closeHour: moneyHourOf(now),
+    hour,
+    closeHour: hour,
   };
 }
 
 const ClockContext = createContext<Clock>(read(new Date()));
 
 /**
- * Developer builds can pin the clock (e.g. to 18:07, the time every design render shows) so a
- * screen can be compared with its render. Null follows the real time.
+ * Developer builds can pin the clock for previews and testing.
+ * Null follows the real time.
  */
 let pinned: Date | null = null;
+
 const pinListeners = new Set<() => void>();
+
 export function pinClock(at: Date | null): void {
   pinned = at;
-  for (const listener of pinListeners) listener();
+
+  for (const listener of pinListeners) {
+    listener();
+  }
 }
 
-/** Now, on the clock the app shows: the pinned time in a developer build that pinned one. */
+/** Current time, including a pinned developer clock. */
 export function clockNow(): Date {
   return pinned ?? new Date();
 }
 
-/** The time the clock is pinned to, or null while it follows the real time. */
+/** Returns the pinned time, or null when following real time. */
 export function pinnedClock(): Date | null {
   return pinned;
 }
 
 /**
- * The phone's clock, ticking on each minute boundary and refreshed when the app comes back, so the
- * sky, the daily number and the close follow the real time of day.
+ * SpendMate follows the phone's local calendar.
+ *
+ * A new day starts automatically at 00:00.
+ * The clock refreshes every minute and when the app returns
+ * to the foreground.
  */
-export function ClockProvider({ children }: { readonly children: ReactNode }) {
-  const [clock, setClock] = useState(() => read(new Date()));
+export function ClockProvider({
+  children,
+}: {
+  readonly children: ReactNode;
+}) {
+  const [clock, setClock] = useState(() => read(clockNow()));
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
+
     const tick = () => {
-      const now = pinned ?? new Date();
+      const now = clockNow();
+
       setClock(read(now));
-      timer = setTimeout(tick, 60_000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 50);
+
+      timer = setTimeout(
+        tick,
+        60_000 -
+          (now.getSeconds() * 1000 + now.getMilliseconds()) +
+          50,
+      );
     };
+
     tick();
-    const subscription = AppState.addEventListener('change', (state) => {
-      if (state === 'active') {
-        clearTimeout(timer);
-        tick();
-      }
-    });
+
+    const subscription = AppState.addEventListener(
+      'change',
+      (state) => {
+        if (state === 'active') {
+          clearTimeout(timer);
+          tick();
+        }
+      },
+    );
+
     const onPin = () => {
       clearTimeout(timer);
       tick();
     };
+
     pinListeners.add(onPin);
+
     return () => {
       clearTimeout(timer);
       subscription.remove();
@@ -82,7 +117,11 @@ export function ClockProvider({ children }: { readonly children: ReactNode }) {
     };
   }, []);
 
-  return <ClockContext value={clock}>{children}</ClockContext>;
+  return (
+    <ClockContext value={clock}>
+      {children}
+    </ClockContext>
+  );
 }
 
 export function useClock(): Clock {
