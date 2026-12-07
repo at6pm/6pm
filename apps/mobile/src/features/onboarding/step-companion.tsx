@@ -7,7 +7,7 @@ import { Companion } from '../../ui/companion/companion';
 import type { CompanionForm } from '../../ui/companion/companion-mood';
 import { BalancedText } from '../../ui/type/balanced-text';
 import { body, display, leading } from '../../ui/type/fonts';
-import { CompanionStrip } from '../companion/companion-strip';
+import { CompanionStrip } from '../settings/companion-strip';
 import { popEntering, riseEntering } from './onboarding-motion';
 import type { OnboardingPalette } from './onboarding-palette';
 
@@ -53,7 +53,8 @@ export function StepCompanion({
         <Text
           style={{
             ...body(16, 500),
-            color: pal.inkSoft,
+            color: pal.ink,
+            opacity: 0.8,
           }}
         >
           {vi
@@ -123,7 +124,8 @@ export function StepCompanion({
       <Text
         style={{
           ...body(13, 500),
-          color: pal.inkSoft,
+          color: pal.ink,
+          opacity: 0.7,
           textAlign: 'center',
         }}
       >
