@@ -13,7 +13,11 @@ import { AppState, Platform } from 'react-native';
 
 import type { LookId } from '@6pm/theme';
 
-import { DEV_MAX_KEY, withDevMax } from '../dev/dev-max';
+import {
+  DEV_MAX_KEY,
+  PERSONAL_BUILD,
+  withDevMax,
+} from '../dev/dev-max';
 import { CUSTOMER_KEY, parseCustomer, serializeCustomer } from './customer-memory';
 import { canUseLook } from './entitlement';
 import { setMaxChannelReader } from '../funnel/funnel-sync';
@@ -57,6 +61,7 @@ let defaultPort: PurchasesPort | null = null;
 
 /** RevenueCat with the platform's public SDK key; without one, the port that says no. */
 function appPort(): PurchasesPort {
+  if (PERSONAL_BUILD) return unavailablePurchases;
   defaultPort ??=
     Platform.OS === 'ios'
       ? revenueCatPurchases(process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY)
