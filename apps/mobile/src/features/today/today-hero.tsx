@@ -55,7 +55,7 @@ export function TodayHero({
   readonly under?: { readonly node: ReactNode; readonly height: number } | null;
 }) {
   const { palette } = useTheme();
-  const heroSize = parseFloat(palette.heroSize) || 92;
+  const heroSize = Math.min(parseFloat(palette.heroSize) || 92, 56);
   const heroGlows = useMemo(() => textShadows(palette.heroGlow), [palette.heroGlow]);
   const { dayDate } = useClock();
   const { t, weekday, dayMonth } = useI18n();
@@ -88,21 +88,17 @@ export function TodayHero({
             line: money.short(day.line),
           })
         : t('today.meterNothing');
-  // Past the plan, or with nothing left for tomorrow, "Tomorrow ≈ 0k" says nothing new.
-  const right =
-    cycleOver || day.tomorrow <= 0
-      ? null
-      : t('today.tomorrowAbout', { amount: money.short(day.tomorrow) });
 
   return (
     <View
       onLayout={measure.layout('block')}
       style={{
-        height: top(400) + (empty === null ? (under?.height ?? 0) : 0),
-        paddingTop: top(60),
-        paddingHorizontal: 22,
-        paddingBottom: 40,
+        minHeight: top(280) + (empty === null ? (under?.height ?? 0) : 0),
+        paddingTop: top(50),
+        paddingHorizontal: 20,
+        paddingBottom: 24,
         justifyContent: 'space-between',
+        gap: 20,
       }}
     >
       <View
@@ -140,7 +136,7 @@ export function TodayHero({
               <Text
                 onLayout={measure.layout('day')}
                 onTextLayout={measure.lines('day')}
-                style={{ ...body(22, 700, -0.02), color: palette.ink }}
+                style={{ ...body(18, 700, -0.02), color: palette.ink }}
               >
                 {dayMonth(dayDate)}
               </Text>
@@ -220,11 +216,7 @@ export function TodayHero({
               }}
             >
               <Text style={{ ...body(13.5, 500), ...tabular, color: palette.inkSoft }}>{left}</Text>
-              {right === null ? null : (
-                <Text style={{ ...body(13.5, 500), ...tabular, color: palette.inkSoft }}>
-                  {right}
-                </Text>
-              )}
+
             </View>
             {under === null ? null : <View style={{ paddingTop: 6 }}>{under.node}</View>}
           </View>
