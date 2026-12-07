@@ -101,10 +101,10 @@ describe('importEmailCaptures', () => {
     expect((await store.tables.spends.get(receipt().id))?.direction ?? null).toBeNull();
   });
 
-  it('files a receipt paid before 04:00 under the day before', async () => {
+  it('files a receipt paid after midnight on the same calendar day', async () => {
     const late = receipt({ at: new Date(2026, 9, 11, 2, 15).toISOString() });
     await run(server([late]).source);
-    expect((await store.tables.spends.get(late.id))?.day).toBe('2026-10-10');
+    expect((await store.tables.spends.get(late.id))?.day).toBe('2026-10-11');
   });
 
   it('keeps the transfer’s memo apart from the user’s note, and a capture before memos had none', async () => {
