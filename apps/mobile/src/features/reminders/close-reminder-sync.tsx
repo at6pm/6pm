@@ -16,10 +16,10 @@ import { useI18n, type I18n } from '../../i18n/i18n';
 import { useMoneyFormat } from '../../money/use-money-format';
 import { clockNow } from '../../ui/theme/clock';
 import { useLastAlert } from '../capture-guide/last-alert';
-import { CLOSE_REMINDER_PREFIX, channelNames } from '../onboarding/close-reminder';
+import { channelNames } from '../onboarding/close-reminder';
 import { useNewYear } from '../pots/use-new-year';
 import { nativeReach } from '../surfaces/native-reach';
-import { activityRingsFor, setCloseAlert } from './close-alert';
+import { setCloseAlert } from './close-alert';
 import { memoryAfter, paydayOf, plannedNotifications, quietWaysOf } from './notification-inputs';
 import { useNotificationSettings } from './notification-prefs';
 import { scheduleNotifications, type NotificationRequest } from './notification-schedule';
@@ -180,15 +180,12 @@ async function rebuild(
       ...(data ? { data } : {}),
     };
   });
-  const todays = requests.find(
-    (r) => r.kind === 'close' && r.id === `${CLOSE_REMINDER_PREFIX}${snapshot.today}`,
-  );
-  setCloseAlert(todays ? { id: todays.id, day: snapshot.today, body: todays.body } : null);
-  // The close's Live Activity rings for today with the same words where iOS starts it by itself.
-  const ringing = todays !== undefined && (await activityRingsFor(snapshot.today));
+  setCloseAlert(null);
+
   if (!live()) return;
+
   await scheduleNotifications(
-    ringing ? requests.filter((r) => r !== todays) : requests,
+    requests.filter((r) => r.kind !== 'close'),
     channelNames(i18n.language),
   );
   const next = memoryAfter(memory, planned, now);
