@@ -1,0 +1,76 @@
+
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - spendmate-v2.3.0
+    paths:
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Build Android test APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.21.0
+          cache: pnpm
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Expo prebuild Android
+        run: |
+          pnpm --filter @6pm/mobile exec expo prebuild -p android --clean --no-install
+
+      - name: Build ARM64 debug APK
+        working-directory: apps/mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug \
+            -PreactNativeArchitectures=arm64-v8a \
+            --console=plain \
+            -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=2g"
+
+      - name: Package APK
+        run: |
+          mkdir -p dist
+          cp apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk \
+            dist/SpendMate-Android-Test.apk
+          ls -lh dist
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v5
+        with:
+          name: SpendMate-Android-Test
+          path: dist/SpendMate-Android-Test.apk
+          retention-days: 14
+          if-no-files-found: error
