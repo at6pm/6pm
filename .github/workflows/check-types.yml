@@ -3,6 +3,11 @@ name: Check SpendMate TypeScript
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - spendmate-v2.3.0
+    paths:
+      - '.github/workflows/check-types.yml'
 
 permissions:
   contents: read
