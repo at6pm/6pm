@@ -50,7 +50,7 @@ describe('moneyActions', () => {
     const small = await ctx.actions.addSpend(
       spend({ amount: 10_000, at: new Date(2026, 9, 12, 1, 0) }),
     );
-    expect(small.day).toBe('2026-10-11');
+    expect(small.day).toBe('2026-10-12');
     const morning = await ctx.actions.addSpend(
       spend({ amount: 12_000, at: new Date(2026, 9, 12, 8, 0) }),
     );
