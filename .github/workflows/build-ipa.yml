@@ -94,10 +94,10 @@ jobs:
         run: |
           WORKSPACE=$(find . -maxdepth 1 -name "*.xcworkspace" | head -1)
 
-          SCHEME=$(xcodebuild \
-            -workspace "$WORKSPACE" \
-            -list -json | python3 -c \
-            'import json,sys; print(json.load(sys.stdin)["workspace"]["schemes"][0])')
+          SCHEME=$(basename "$WORKSPACE" .xcworkspace)
+
+                echo "Available schemes:"
+                xcodebuild -workspace "$WORKSPACE" -list
 
           echo "Workspace: $WORKSPACE"
           echo "Scheme: $SCHEME"
@@ -117,18 +117,26 @@ jobs:
             DEVELOPMENT_TEAM="" \
             build 2>&1 | tee "$RUNNER_TEMP/build.log"
 
-      - name: Package IPA
+            - name: Package IPA
         run: |
-          APP=$(find "$RUNNER_TEMP/build/Build/Products/Release-iphoneos" \
-            -maxdepth 1 -name "*.app" | head -1)
+          echo "Available build products:"
+          find "$RUNNER_TEMP/build/Build/Products" -name "*.app"
 
-          test -n "$APP"
+          APP=$(find "$RUNNER_TEMP/build/Build/Products/Release-iphoneos" \
+            -maxdepth 1 -type d -name "*.app" -print -quit)
+
+          if [ -z "$APP" ]; then
+            echo "::error::Main application bundle not found"
+            exit 1
+          fi
+
+          echo "Packaging: $APP"
 
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -qry 6PM-2.2.3.ipa Payload
+          zip -qry ViNho-2.2.3.ipa Payload
 
-          ls -lh 6PM-2.2.3.ipa
+          ls -lh ViNho-2.2.3.ipa
 
       - name: Upload IPA
         uses: actions/upload-artifact@v5
@@ -137,10 +145,9 @@ jobs:
           path: 6PM-2.2.3.ipa
           retention-days: 14
 
-      - name: Upload build log
-        if: always()
+           - name: Upload IPA
         uses: actions/upload-artifact@v5
         with:
-          name: Build-Log
-          path: ${{ runner.temp }}/build.log
-          if-no-files-found: ignore
+          name: ViNho-2.2.3-iOS
+          path: ViNho-2.2.3.ipa
+          retention-days: 14
