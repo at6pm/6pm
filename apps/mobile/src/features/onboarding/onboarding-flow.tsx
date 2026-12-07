@@ -11,7 +11,6 @@ import Animated, {
 
 import {
   configFor,
-  lookById,
   type LookId,
 } from '@6pm/theme';
 
@@ -88,8 +87,8 @@ import {
 } from './use-onboarding';
 
 /**
- * Preserve the original companion dialogue for income
- * and fixed bills.
+ * Preserve the original companion dialogue for
+ * income and fixed bills.
  */
 function stepLine(
   o: Onboarding,
@@ -116,7 +115,8 @@ function stepLine(
 }
 
 /**
- * Keep the original income dialogue and follow-up pages.
+ * Keep the original income dialogue and
+ * follow-up pages.
  */
 function moneyLine(
   o: Onboarding,
@@ -213,7 +213,14 @@ export function OnboardingFlow({
 }: {
   readonly startStep?: number;
 }) {
-  const o = useOnboarding(startStep);
+  const safeStartStep = Number.isFinite(startStep)
+    ? Math.max(
+        WELCOME_STEP,
+        Math.min(LAST_STEP, Math.trunc(startStep)),
+      )
+    : WELCOME_STEP;
+
+  const o = useOnboarding(safeStartStep);
 
   const i18n = useI18n();
   const reduceMotion = useReducedMotion();
@@ -225,19 +232,16 @@ export function OnboardingFlow({
   const pal = onboardingPalette(o.step);
   const cta = ctaFor(o, i18n);
 
-  // Use the existing Max entitlement.
-  const customer = useEntitlement();
+  // The entitlement hook returns an object
+  // containing the actual customer state.
+  const { customer } = useEntitlement();
 
-  // Use the existing theme settings and persistence.
   const lookSettings = useLookSettings();
   const lookStore = useLookSettingsStore();
 
-  // Use the existing companion settings and persistence.
   const companionSettings = useCompanionSettings();
   const companionStore = useCompanionSettingsStore();
 
-  // Keep choices local until the corresponding step
-  // is confirmed.
   const [selectedLook, setSelectedLook] =
     useState<LookId>(() => {
       const worn = resolveLook(
@@ -292,8 +296,8 @@ export function OnboardingFlow({
   };
 
   /**
-   * Confirm the selected theme or companion using the
-   * original settings stores.
+   * Confirm the selected appearance using the
+   * existing settings stores.
    */
   const next = () => {
     if (o.leaving) return;
@@ -323,15 +327,15 @@ export function OnboardingFlow({
         allowedCompanion,
       );
 
-      // Do not change the app icon or its follow setting.
+      // Preserve the existing app icon settings.
     }
 
     o.next();
   };
 
   /**
-   * Skipping an appearance step keeps the existing
-   * settings instead of saving an unconfirmed choice.
+   * Skip without saving an unconfirmed
+   * appearance selection.
    */
   const skip = () => {
     if (o.leaving) return;
@@ -433,7 +437,7 @@ export function OnboardingFlow({
             hour={hour}
             getConfig={(look) =>
               configFor(
-                lookById(look),
+                look,
                 lookSettings.config[look],
               )
             }
@@ -457,17 +461,13 @@ export function OnboardingFlow({
     }
   })();
 
-  // Income follow-up pages retain their original
-  // sideways transitions.
   const paged = o.step === MONEY_IN_STEP;
 
-  // These screens provide their own entrance animation.
   const ownEntrance =
     o.step === WELCOME_STEP ||
     o.step === LOOK_STEP ||
     o.step === COMPANION_STEP;
 
-  // Welcome already includes its own primary button.
   const ownButton = o.step === WELCOME_STEP;
 
   const showSkip =
@@ -595,7 +595,7 @@ export function OnboardingFlow({
         >
           <View
             style={{
-              backgroundColor: pal.cell,
+              backgroundColor: pal.btnBg,
               borderRadius: 24,
               paddingHorizontal: 30,
               paddingVertical: 24,
@@ -605,13 +605,13 @@ export function OnboardingFlow({
           >
             <ActivityIndicator
               size="large"
-              color={pal.accent}
+              color={pal.btnFg}
             />
 
             <Text
               style={{
                 ...textBody(16, 600),
-                color: pal.ink,
+                color: pal.btnFg,
                 textAlign: 'center',
               }}
             >
