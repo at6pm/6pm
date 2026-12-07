@@ -10,8 +10,6 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { clockOf, hourOf, type DailyNumber } from '@6pm/domain';
-import { inSentence, localeOf } from '@6pm/i18n';
-
 import { useMoney, useMoneyActions } from '../../data/money-provider';
 import { useI18n } from '../../i18n/i18n';
 import { useClock } from '../../ui/theme/clock';
@@ -23,7 +21,6 @@ import { useHomePageShown } from '../home/home-page';
 import { useHomePageScroll, useHomeScroll } from '../home/home-scroll';
 import { PullDetector, useOverscrollPull } from '../home/overscroll-pull';
 import { CompanionGreeting } from './companion-greeting';
-import { requestDiaryDay } from './diary-request';
 import { AlertsPausedCard } from './alerts-paused-card';
 import { FirstCatchCard } from './first-catch-card';
 import { PullToAdd, usePullToAdd } from './pull-to-add';
@@ -31,7 +28,6 @@ import { TodayHero } from './today-hero';
 import { TodayList } from './today-list';
 import { spreadYesterdayOf, todayView, type WeekDay } from './today-view';
 import { useSpendLabels } from './use-spend-rows';
-import { TonightCard } from './tonight-card';
 import { useOpenAsk, useOpenSpend } from '../duo/spread-pane';
 import { useTryingOn } from '../looks/look-settings-provider';
 import { JarShelf } from '../pots/shelf';
@@ -170,7 +166,7 @@ export function TodayPage({
             ]}
           >
             <HoaMai />
-            {snap.plan && !cardSpeaks ? (
+            {snap.plan ? (
               <CompanionGreeting
                 day={day}
                 plan={snap.plan}
@@ -210,22 +206,6 @@ export function TodayPage({
             <AlertsPausedCard />
             <FirstCatchCard />
             <NewYearOfferCard />
-            <TonightCard
-              moment={view.moment}
-              closeAt={snap.plan?.closeAt ?? '18:00'}
-              toConfirm={view.queue.length}
-              day={day}
-              week={view.week}
-              closedThisMonth={view.closedThisMonth}
-              daysThisMonth={view.daysThisMonth}
-              paused={parked === null ? null : parked.state.step === 'cards' ? 'cards' : 'later'}
-              closedStamp={view.closedAt === null ? null : clockOf(hourOf(new Date(view.closedAt)))}
-              monthName={monthName}
-              companion={cardSpeaks}
-              onClose={() => router.push('/close')}
-              onOpenDay={openWeekDay}
-              onOpenReceipt={() => showDiary(snap.today)}
-            />
             <YearOnToday />
             {ask.shown ? <AskReachCard onPutAway={ask.putAway} /> : null}
             <JarShelf />
