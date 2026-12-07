@@ -42,12 +42,6 @@ import { requestWorkDiary } from '../work/work-diary-request';
 import { GOT_PAID, MoneyCameInCard } from './money-came-in-card';
 import { useFirstCatchRating } from '../rating/use-first-catch-rating';
 
-/**
- * Today: the hero over the sky, then the sheet that holds the companion, tonight's card, the week
- * and the list. As the page scrolls the hero drifts at half speed, shrinks a touch toward its
- * bottom edge and fades out by 300 pt, as in the prototype. While a look is tried on the sheet
- * fades away (`App:155`), so the sky and the number are seen in the look above the Looks sheet.
- */
 export function TodayPage({
   day,
   scrollRef,
@@ -59,7 +53,6 @@ export function TodayPage({
   readonly scrollRef: AnimatedRef<Animated.ScrollView>;
   readonly onSettings: () => void;
   readonly onQuickAdd: () => void;
-  /** Switches the home surface to the Diary tab; the day to show is already requested. */
   readonly onOpenDiary?: () => void;
 }) {
   const { palette } = useTheme();
@@ -80,23 +73,27 @@ export function TodayPage({
   const shown = useHomePageShown();
   const view = todayView(snap, closeHour, day.spent, useSpendLabels());
   const income = useIncomeToday(snap, day);
-  // A seller's work today: its rows fold into one, which opens the Diary on Work.
   const work = workTodayOf(snap);
   const ask = useAskReach();
   const spreadYesterday = spreadYesterdayOf(snap);
-  // The first spend caught by itself, seen here, is the moment the store's rating prompt asks.
+
   useFirstCatchRating();
+
   const { y } = useHomeScroll();
+
   const parallax = useAnimatedStyle(() => ({
     transformOrigin: '50% 100%',
     opacity: Math.max(0, Math.min(1, 1 - y.value / 300)),
-    transform: [{ translateY: y.value * 0.5 }, { scale: 1 - Math.min(y.value, 320) / 3200 }],
+    transform: [
+      { translateY: y.value * 0.5 },
+      { scale: 1 - Math.min(y.value, 320) / 3200 },
+    ],
   }));
 
   const trying = useTryingOn();
   const sheetShown = useSharedValue(trying ? 0 : 1);
+
   useEffect(() => {
-    // Out quickly, so it has gone before the look's sky lands over it; back in at ease.
     sheetShown.set(
       withTiming(trying ? 0 : 1, {
         duration: trying ? 150 : 300,
@@ -104,7 +101,10 @@ export function TodayPage({
       }),
     );
   }, [trying, sheetShown]);
-  const sheetFade = useAnimatedStyle(() => ({ opacity: sheetShown.get() }));
+
+  const sheetFade = useAnimatedStyle(() => ({
+    opacity: sheetShown.get(),
+  }));
 
   return (
     <View style={{ flex: 1 }}>
@@ -128,6 +128,7 @@ export function TodayPage({
               under={income.under}
             />
           </Animated.View>
+
           <Animated.View
             style={[
               {
@@ -136,52 +137,16 @@ export function TodayPage({
                 borderTopRightRadius: 24,
                 backgroundColor: palette.sheet,
                 boxShadow: 'inset 0 1px 0 rgba(255,255,255,.06)',
-                // The companion's greeting keeps its own room under it.
                 paddingTop: 16,
                 paddingHorizontal: 16,
                 paddingBottom: 110,
-                gap: 16,
+                gap: 12,
               },
               sheetFade,
             ]}
           >
             <HoaMai />
-            <View style={{ flexDirection: 'row', gap: 10 }}>
-  {([
-    { label: 'Thêm thu', icon: '+', color: '#22a06b', route: '/quick-add?face=in' },
-    { label: 'Thêm chi', icon: '−', color: '#e05a5a', route: '/quick-add?face=out' },
-    { label: 'Chụp ảnh', icon: '▣', color: '#528bd5', route: '/scan' },
-  ] as const).map((item) => (
-    <Pressable
-      key={item.label}
-      accessibilityRole="button"
-      onPress={() => router.push(item.route)}
-      style={{
-        flex: 1,
-        backgroundColor: palette.cell,
-        borderRadius: 16,
-        paddingVertical: 14,
-        alignItems: 'center',
-        gap: 6,
-      }}
-    >
-      <Text style={{
-        fontSize: 26,
-        fontWeight: '700',
-        color: item.color,
-      }}>
-        {item.icon}
-      </Text>
-      <Text style={{
-        fontSize: 13,
-        fontWeight: '600',
-        color: palette.ink,
-      }}>
-        {item.label}
-      </Text>
-    </Pressable>
-  ))}
-</View>
+
             {snap.plan ? (
               <CompanionGreeting
                 day={day}
@@ -194,8 +159,9 @@ export function TodayPage({
                       ? 'paused'
                       : view.moment === 'late'
                         ? 'late'
-                        : // Before anything has landed there is no number to be past.
-                          income.empty === null && day.overspent && day.spent > 0
+                        : income.empty === null &&
+                            day.overspent &&
+                            day.spent > 0
                           ? 'pastPlan'
                           : income.empty === null && day.safe < 0
                             ? 'replan'
@@ -206,10 +172,125 @@ export function TodayPage({
                                 : 'idle'
                 }
                 festival={season.festival}
-                say={income.say ?? (ask.shown ? t('companion.income.askReach') : null)}
+                say={
+                  income.say ??
+                  (ask.shown ? t('companion.income.askReach') : null)
+                }
                 onPress={() => openAsk()}
               />
             ) : null}
+
+            <View
+              style={{
+                flexDirection: 'row',
+                gap: 10,
+              }}
+            >
+              {([
+                {
+                  label: 'Thêm thu',
+                  icon: '+',
+                  color: '#22a06b',
+                  route: '/quick-add?face=in',
+                },
+                {
+                  label: 'Thêm chi',
+                  icon: '−',
+                  color: '#e05a5a',
+                  route: '/quick-add?face=out',
+                },
+                {
+                  label: 'Chụp ảnh',
+                  icon: 'camera',
+                  color: '#528bd5',
+                  route: '/scan',
+                },
+              ] as const).map((item) => (
+                <Pressable
+                  key={item.label}
+                  accessibilityRole="button"
+                  accessibilityLabel={item.label}
+                  onPress={() => router.push(item.route)}
+                  style={({ pressed }) => ({
+                    flex: 1,
+                    minHeight: 80,
+                    backgroundColor: palette.cell,
+                    borderRadius: 16,
+                    paddingVertical: 12,
+                    paddingHorizontal: 4,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 6,
+                    opacity: pressed ? 0.7 : 1,
+                  })}
+                >
+                  <View
+                    style={{
+                      height: 30,
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                    }}
+                  >
+                    {item.icon === 'camera' ? (
+                      <View
+                        style={{
+                          width: 26,
+                          height: 20,
+                          borderWidth: 2,
+                          borderColor: item.color,
+                          borderRadius: 5,
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <View
+                          style={{
+                            position: 'absolute',
+                            top: -5,
+                            left: 6,
+                            width: 10,
+                            height: 5,
+                            backgroundColor: item.color,
+                            borderTopLeftRadius: 2,
+                            borderTopRightRadius: 2,
+                          }}
+                        />
+                        <View
+                          style={{
+                            width: 10,
+                            height: 10,
+                            borderWidth: 2,
+                            borderColor: item.color,
+                            borderRadius: 5,
+                          }}
+                        />
+                      </View>
+                    ) : (
+                      <Text
+                        style={{
+                          fontSize: 28,
+                          fontWeight: '700',
+                          color: item.color,
+                        }}
+                      >
+                        {item.icon}
+                      </Text>
+                    )}
+                  </View>
+
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      fontWeight: '600',
+                      color: palette.ink,
+                    }}
+                  >
+                    {item.label}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+
             {income.gotPaid ? (
               <MoneyCameInCard
                 bg={palette.cell}
@@ -219,15 +300,25 @@ export function TodayPage({
                 onGotPaid={() => router.push(GOT_PAID)}
               />
             ) : null}
+
             <AlertsPausedCard />
             <FirstCatchCard />
             <NewYearOfferCard />
             <YearOnToday />
-            {ask.shown ? <AskReachCard onPutAway={ask.putAway} /> : null}
+
+            {ask.shown ? (
+              <AskReachCard onPutAway={ask.putAway} />
+            ) : null}
+
             <JarShelf />
             <OwedRow />
+
             <TodayList
-              rows={work === null ? view.rows : view.rows.filter((r) => !work.hidden.has(r.id))}
+              rows={
+                work === null
+                  ? view.rows
+                  : view.rows.filter((r) => !work.hidden.has(r.id))
+              }
               work={
                 work?.costs
                   ? {
@@ -243,10 +334,17 @@ export function TodayPage({
               spentLabel={view.spentLabel}
               onOpenInbox={() => router.push('/inbox')}
               onOpenSpend={openSpend}
-              onConfirm={(id) => void run(() => actions.setStatus(id, 'kept'))}
+              onConfirm={(id) =>
+                void run(() => actions.setStatus(id, 'kept'))
+              }
               onDelete={(id) => {
-                const name = snap.cycleSpends.find((s) => s.id === id)?.merchant ?? '';
-                void run(() => actions.setStatus(id, 'deleted')).then((saved) => {
+                const name =
+                  snap.cycleSpends.find((s) => s.id === id)?.merchant ??
+                  '';
+
+                void run(() =>
+                  actions.setStatus(id, 'deleted'),
+                ).then((saved) => {
                   if (saved) {
                     offerUndo(
                       t('undo.deleted', { name }),
@@ -260,10 +358,13 @@ export function TodayPage({
           </Animated.View>
         </Animated.ScrollView>
       </PullDetector>
+
       <PullToAdd
         pull={pulling.pull}
         leave={leave}
-        heading={t('quick.ticket', { no: String(snap.cycleSpends.length + 1).padStart(3, '0') })}
+        heading={t('quick.ticket', {
+          no: String(snap.cycleSpends.length + 1).padStart(3, '0'),
+        })}
         pullLabel={t('today.pull.add')}
         releaseLabel={t('today.pull.release')}
       />
