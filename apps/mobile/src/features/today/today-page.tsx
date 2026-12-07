@@ -15,7 +15,6 @@ import { useClock } from '../../ui/theme/clock';
 import { useOfferUndo } from '../../ui/undo/undo-host';
 import { useTheme } from '../../ui/theme/theme';
 import { useRunAction } from '../companion/use-run-action';
-import { useParkedClose } from '../close/close-session';
 import { useHomePageShown } from '../home/home-page';
 import { useHomePageScroll, useHomeScroll } from '../home/home-scroll';
 import { PullDetector, useOverscrollPull } from '../home/overscroll-pull';
@@ -65,7 +64,6 @@ export function TodayPage({
   const run = useRunAction();
   const offerUndo = useOfferUndo();
   const { t } = useI18n();
-  const parked = useParkedClose(snap.today);
   const season = useNewYear();
   const { pulling, leave } = usePullToAdd(onQuickAdd);
   const onScroll = useHomePageScroll('today', pulling);
@@ -153,23 +151,17 @@ export function TodayPage({
                 plan={snap.plan}
                 spread={spreadYesterday}
                 event={
-                  view.moment === 'closed'
-                    ? 'closedIdle'
-                    : parked
-                      ? 'paused'
-                      : view.moment === 'late'
-                        ? 'late'
-                        : income.empty === null &&
-                            day.overspent &&
-                            day.spent > 0
-                          ? 'pastPlan'
-                          : income.empty === null && day.safe < 0
-                            ? 'replan'
-                            : season.day?.kind === 'countdown'
-                              ? 'seasonCountdown'
-                              : season.day?.kind === 'holiday'
-                                ? 'seasonHoliday'
-                                : 'idle'
+                  income.empty === null &&
+                  day.overspent &&
+                  day.spent > 0
+                    ? 'pastPlan'
+                    : income.empty === null && day.safe < 0
+                      ? 'replan'
+                      : season.day?.kind === 'countdown'
+                        ? 'seasonCountdown'
+                        : season.day?.kind === 'holiday'
+                          ? 'seasonHoliday'
+                          : 'idle'
                 }
                 festival={season.festival}
                 say={
