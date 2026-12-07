@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
-import { View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import Animated, {
   ReduceMotion,
   useAnimatedStyle,
@@ -146,6 +146,42 @@ export function TodayPage({
             ]}
           >
             <HoaMai />
+            <View style={{ flexDirection: 'row', gap: 10 }}>
+  {([
+    { label: 'Thêm thu', icon: '+', color: '#22a06b', route: '/quick-add?face=in' },
+    { label: 'Thêm chi', icon: '−', color: '#e05a5a', route: '/quick-add?face=out' },
+    { label: 'Chụp ảnh', icon: '▣', color: '#528bd5', route: '/scan' },
+  ] as const).map((item) => (
+    <Pressable
+      key={item.label}
+      accessibilityRole="button"
+      onPress={() => router.push(item.route)}
+      style={{
+        flex: 1,
+        backgroundColor: palette.cell,
+        borderRadius: 16,
+        paddingVertical: 14,
+        alignItems: 'center',
+        gap: 6,
+      }}
+    >
+      <Text style={{
+        fontSize: 26,
+        fontWeight: '700',
+        color: item.color,
+      }}>
+        {item.icon}
+      </Text>
+      <Text style={{
+        fontSize: 13,
+        fontWeight: '600',
+        color: palette.ink,
+      }}>
+        {item.label}
+      </Text>
+    </Pressable>
+  ))}
+</View>
             {snap.plan ? (
               <CompanionGreeting
                 day={day}
